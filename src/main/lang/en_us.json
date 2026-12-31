@@ -1112,7 +1112,6 @@
   "settings.epos.section.map": "Map",
   "settings.epos.section.combat": "Combat",
   "settings.epos.hit_strip": "Strip of each blow through the layers",
-  "settings.epos.doll": "Wound figure at the bottom left",
   "settings.epos.section.timing": "Interactions",
   "settings.epos.section.timing_server": "Interactions (set by the server)",
   "settings.epos.fog_theme": "Paper style",

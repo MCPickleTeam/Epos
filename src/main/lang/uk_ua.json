@@ -1112,7 +1112,6 @@
   "settings.epos.section.map": "Мапа",
   "settings.epos.section.combat": "Бій",
   "settings.epos.hit_strip": "Стрічка удару крізь шари",
-  "settings.epos.doll": "Фігурка ран унизу зліва",
   "settings.epos.section.timing": "Взаємодії",
   "settings.epos.section.timing_server": "Взаємодії (визначає сервер)",
   "settings.epos.fog_theme": "Стиль паперу",

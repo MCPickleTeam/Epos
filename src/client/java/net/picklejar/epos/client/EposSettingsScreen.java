@@ -123,8 +123,6 @@ public class EposSettingsScreen extends Screen {
         y += 16;
         y = add(y, "settings.epos.hit_strip", true, () -> yesNo(ClientSettings.showHitStrip),
                 () -> ClientSettings.showHitStrip = !ClientSettings.showHitStrip);
-        y = add(y, "settings.epos.doll", true, () -> yesNo(ClientSettings.showDoll),
-                () -> ClientSettings.showDoll = !ClientSettings.showDoll);
         if (minecraft.player != null && Features.on(Features.Feature.GUIDE)) {
             y = add(y, "settings.epos.guide", true, () -> yesNo(!GuideS2C.shown.skipped()),
                     () -> minecraft.player.connection.sendCommand(GuideS2C.shown.skipped() ? "epos guide resume" : "epos guide skip"));

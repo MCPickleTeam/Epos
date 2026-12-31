@@ -13,8 +13,6 @@ import net.picklejar.epos.network.StatusS2C;
 
 public final class StatusHud {
     static final Identifier ICONS = Identifier.fromNamespaceAndPath(Epos.MODID, "textures/gui/hud/status_icons.png");
-    static final Identifier DOLL = Identifier.fromNamespaceAndPath(Epos.MODID, "textures/gui/hud/condition.png");
-    private static final long DOLL_AFTER_CHANGE_MS = 8000;
 
     public enum Icon {
         BLEEDING, FRACTURE, BRUISE, COLD, HEAT, WET, DIRTY, EXHAUSTED, NOISY, HIDDEN, SPOTTED, BURDEN, BLOODY;
@@ -27,19 +25,12 @@ public final class StatusHud {
     public record Shown(Icon icon, boolean alarm) {}
 
     private static StatusS2C status;
-    private static long changedAt;
 
     private StatusHud() {
     }
 
     public static void install() {
-        StatusS2C.clientHandler = packet -> {
-            StatusS2C old = status;
-            status = packet;
-            if (old == null || woundScore(old) != woundScore(packet)) {
-                changedAt = System.currentTimeMillis();
-            }
-        };
+        StatusS2C.clientHandler = packet -> status = packet;
     }
 
     public static StatusS2C status() {
@@ -48,14 +39,6 @@ public final class StatusHud {
 
     public static void clear() {
         status = null;
-    }
-
-    private static int woundScore(StatusS2C s) {
-        int score = s.bleeding() * 100;
-        for (int zone = 0; zone < s.bruises().length; zone++) {
-            score += s.bruises()[zone] + s.cuts()[zone] * 3 + s.fractures()[zone] * 9;
-        }
-        return score;
     }
 
     public static List<Shown> statuses() {
@@ -130,11 +113,6 @@ public final class StatusHud {
             }
             x += 17;
         }
-        boolean wounded = woundScore(s) > 0;
-        boolean recent = System.currentTimeMillis() - changedAt < DOLL_AFTER_CHANGE_MS;
-        if (ClientSettings.showDoll && (wounded || recent && woundScore(s) > 0)) {
-            doll(graphics, 6, graphics.guiHeight() - 54, s);
-        }
     }
 
     public static int zoneState(StatusS2C s, int zone) {
@@ -145,25 +123,5 @@ public final class StatusHud {
             return 2;
         }
         return s.bruises()[zone] > 0 ? 1 : 0;
-    }
-
-    public static void doll(GuiGraphicsExtractor graphics, int x, int y, StatusS2C s) {
-        graphics.fill(x - 3, y - 3, x + 47, y + 48, 0xA01A120C);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, DOLL, x, y, 40, 0, 20, 45, 256, 256);
-        int[] overlayY = {24, 70, 116, 162, 208};
-        for (int zone = 0; zone < 5; zone++) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, DOLL, x, y, zoneState(s, zone) * 21, overlayY[zone], 20, 45,
-                    256, 256);
-        }
-        int[] pipY = {3, 13, 21, 30, 40};
-        int[] pipU = {0, 0, 7, 14, 21};
-        for (int zone = 0; zone < 5; zone++) {
-            for (int layer = 0; layer < 3; layer++) {
-                int condition = s.layers()[zone * 3 + layer];
-                int u = condition == 0 ? 28 : pipU[condition];
-                graphics.blit(RenderPipelines.GUI_TEXTURED, DOLL, x + 23 + layer * 7, y + pipY[zone] - 3, u, layer * 7,
-                        6, 6, 256, 256);
-            }
-        }
     }
 }

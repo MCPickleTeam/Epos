@@ -21,7 +21,6 @@ public final class ClientSettings {
     public static boolean showSpheres;
     public static final java.util.Set<String> hiddenSpheres = new java.util.TreeSet<>();
     public static boolean showHitStrip;
-    public static boolean showDoll = true;
     public static boolean showNotices = true;
     public static boolean menuNotes = true;
     public static boolean mainMenu = true;
@@ -64,7 +63,6 @@ public final class ClientSettings {
         hiddenSpheres.clear();
         java.util.Arrays.stream(properties.getProperty("hidden_spheres", "").split(",")).filter(id -> !id.isBlank()).forEach(hiddenSpheres::add);
         showHitStrip = flag(properties, "show_hit_strip", showHitStrip);
-        showDoll = flag(properties, "show_doll", showDoll);
         showNotices = flag(properties, "show_notices", showNotices);
         menuNotes = flag(properties, "menu_notes", menuNotes);
         mainMenu = flag(properties, "main_menu", mainMenu);
@@ -92,7 +90,6 @@ public final class ClientSettings {
         properties.setProperty("show_spheres", Boolean.toString(showSpheres));
         properties.setProperty("hidden_spheres", String.join(",", hiddenSpheres));
         properties.setProperty("show_hit_strip", Boolean.toString(showHitStrip));
-        properties.setProperty("show_doll", Boolean.toString(showDoll));
         properties.setProperty("show_notices", Boolean.toString(showNotices));
         properties.setProperty("menu_notes", Boolean.toString(menuNotes));
         properties.setProperty("main_menu", Boolean.toString(mainMenu));
