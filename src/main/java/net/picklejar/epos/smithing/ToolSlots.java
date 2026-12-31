@@ -51,6 +51,10 @@ public final class ToolSlots {
         return sorted;
     }
 
+    static java.util.Set<String> ids() {
+        return byId.keySet();
+    }
+
     public static Slot of(String id) {
         return byId.get(id);
     }

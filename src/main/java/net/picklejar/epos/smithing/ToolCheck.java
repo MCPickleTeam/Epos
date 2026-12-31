@@ -1,0 +1,37 @@
+package net.picklejar.epos.smithing;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import net.minecraft.resources.Identifier;
+
+final class ToolCheck {
+    private ToolCheck() {
+    }
+
+    static List<String> problems(Collection<ModularTools.Module> modules, Map<String, Identifier> files,
+            Set<String> slots, Collection<HeadKinds.Kind> kinds, Set<String> materials) {
+        Set<String> kindIds = new TreeSet<>();
+        kinds.forEach(kind -> kindIds.add(kind.id()));
+        List<String> found = new ArrayList<>();
+        for (ModularTools.Module module : modules) {
+            String where = files.containsKey(module.item()) ? files.get(module.item()).toString() : module.item();
+            unknown(found, where, "slot", module.slot(), slots);
+            if (module.slot().equals(ToolSlots.HEAD)) {
+                unknown(found, where, "kind", module.kind(), kindIds);
+                unknown(found, where, "material", module.material(), materials);
+            }
+        }
+        found.sort(null);
+        return found;
+    }
+
+    private static void unknown(List<String> found, String where, String field, String value, Set<String> known) {
+        if (!known.contains(value)) {
+            found.add(where + ": unknown " + field + " \"" + value + "\", known: " + String.join(", ", new TreeSet<>(known)));
+        }
+    }
+}

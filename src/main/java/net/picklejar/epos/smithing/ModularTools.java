@@ -50,6 +50,7 @@ public final class ModularTools {
     private static final Map<String, Module> KEYS = new HashMap<>();
     private static final Map<String, Module> PLAIN = new HashMap<>();
     private static final Map<String, ToolMaterial> MATERIALS = new HashMap<>();
+    private static final Map<String, Identifier> FILES = new HashMap<>();
 
     private ModularTools() {
     }
@@ -84,6 +85,10 @@ public final class ModularTools {
 
     public static double training(Module head) {
         return material(head).training();
+    }
+
+    static void check() {
+        ToolCheck.problems(MODULES.values(), FILES, ToolSlots.ids(), HeadKinds.all(), MATERIALS.keySet()).forEach(Epos.LOGGER::warn);
     }
 
     public static List<Module> modules(String slot) {
@@ -932,6 +937,7 @@ public final class ModularTools {
     abstract static class Loader<T> extends SimplePreparableReloadListener<Map<String, T>> {
         private final String folder;
         private final Map<String, T> target;
+        final Map<String, Identifier> files = new HashMap<>();
 
         Loader(String folder, Map<String, T> target) {
             this.folder = folder;
@@ -945,10 +951,12 @@ public final class ModularTools {
         @Override
         protected Map<String, T> prepare(ResourceManager resources, ProfilerFiller profiler) {
             Map<String, T> found = new HashMap<>();
+            files.clear();
             for (var file : resources.listResources(folder, path -> path.getPath().endsWith(".json")).entrySet()) {
                 try (Reader reader = file.getValue().openAsReader()) {
                     T value = parse(JsonParser.parseReader(reader).getAsJsonObject());
                     found.put(key(value), value);
+                    files.put(key(value), file.getKey());
                 } catch (Exception exception) {
                     Epos.LOGGER.warn("Bad " + folder + " " + file.getKey() + ": " + exception.getMessage());
                 }
@@ -1012,6 +1020,8 @@ public final class ModularTools {
         @Override
         protected void apply(Map<String, Module> loaded, ResourceManager resources, ProfilerFiller profiler) {
             super.apply(loaded, resources, profiler);
+            FILES.clear();
+            FILES.putAll(files);
             KEYS.clear();
             PLAIN.clear();
             loaded.values().stream().filter(module -> !module.becomes().isEmpty()).forEach(module -> PLAIN.put(module.becomes(), module));

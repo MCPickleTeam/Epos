@@ -33,6 +33,10 @@ public final class HeadKinds {
         return java.util.Set.copyOf(KINDS.keySet());
     }
 
+    static java.util.List<Kind> all() {
+        return java.util.List.copyOf(KINDS.values());
+    }
+
     public static Kind of(String kind) {
         Kind found = KINDS.get(kind);
         return found != null ? found : new Kind(kind, 1.0F, 1.0F, -2.8, "none", null, "tang", false, null, null, null, false, "", 1.0F);

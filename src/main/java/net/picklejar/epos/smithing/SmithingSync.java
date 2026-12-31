@@ -22,6 +22,7 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.network.SmithingDataS2C;
@@ -34,6 +35,7 @@ public final class SmithingSync {
 
     static void register() {
         NeoForge.EVENT_BUS.addListener(SmithingSync::onSync);
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> ModularTools.check());
     }
 
     static Map<Identifier, PreparableReloadListener> loaders() {
@@ -64,6 +66,9 @@ public final class SmithingSync {
     }
 
     private static void onSync(OnDatapackSyncEvent event) {
+        if (event.getPlayer() == null) {
+            ModularTools.check();
+        }
         var remote = event.getRelevantPlayers().filter(player -> !player.connection.getConnection().isMemoryConnection()).toList();
         if (!remote.isEmpty()) {
             var packet = new SmithingDataS2C(collect(event.getPlayerList().getServer().getResourceManager()));

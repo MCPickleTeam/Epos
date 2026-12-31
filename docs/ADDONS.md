@@ -17,6 +17,9 @@ Each world keeps its own `gameplay.yml`, `timing.yml` and `ores.yml` in `<world>
 Metals, tool parts, anvil forms, bench work, knowledge, quests and hints are data: see `src/main/resources/data/epos/`.
 A datapack can add its own the same way.
 
+A tool part is `smithing/modules/<name>.json`, its material `smithing/tool_materials/<name>.json`, a kind of head `smithing/kinds/<name>.json`,
+a place on the tool `smithing/slots/<name>.json`. A part that names something that is not there gets a line in the log with its file.
+
 Lands work like that too: a landform is a density function in the tag `epos:relief_forms`, `epos/biome` gives a biome its ground and mixes
 landforms, `epos/biome_template` holds ready ones to build on, `epos/land` puts biomes on the map.
 
