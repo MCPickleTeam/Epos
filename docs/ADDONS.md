@@ -58,63 +58,6 @@ The big title of the main menu is `assets/epos/epos_menu/branding/logo.png`: a r
 
 To use another main menu, put `main_menu=false` in `config/epos-client.properties`: the vanilla menu comes back, and menu mods work with it. A menu that another mod opens itself is never replaced.
 
-## Animals and monsters
-
-The moose, the rearer, the bison and the red deer are files. A datapack changes them or adds a new one, a resource pack gives it its body. No code is needed.
-
-| File | What it holds |
-| --- | --- |
-| `data/<ns>/epos/creature/<id>.json` | health, damage, size, moves, voice, behaviour |
-| `data/<ns>/epos/creature_variant/<any>.json` | one coat or build of a creature and where it lives |
-| `assets/<ns>/mob_looks/<id>.json` | which model, texture and steps |
-| `assets/<ns>/mob_models/<name>.bbmodel` | the Blockbench file as it is, Box UV only |
-| `assets/<ns>/mob_animations/<name>.json` | animations exported from Blockbench: `<id>_idle`, `<id>_walk`, `<id>_run` and one for every move |
-| `assets/<ns>/textures/<name>.png` | textures, written without `textures/` and `.png`: `myaddon:entity/wolf` |
-
-A new creature that borrows everything from the bison but hunts players:
-
-```json
-{
-  "parent": "epos:bison",
-  "size": { "width": 0.8, "height": 1.1 },
-  "attributes": { "minecraft:max_health": 14, "minecraft:attack_damage": 3 },
-  "acts": {
-    "warn": { "type": "epos:nothing" },
-    "hunt": { "type": "epos:hunt", "who": ["minecraft:player"], "within": 20 }
-  }
-}
-```
-
-Its spawn egg appears in the creatures tab by itself; its name is `entity.<ns>.<id>`, its loot `<ns>:entities/<id>`, and the command is `/summon epos:creature ~ ~ ~ {creature:"<ns>:<id>"}`.
-Without its own look it takes the look of its `parent`. `template: true` marks a file that is only a parent. To change an animal of the mod, put a file with the same path in your pack: it replaces the whole file.
-Creature files are read when the world opens, looks and models with F3+T.
-
-`moves`: `animation`, `ticks`, `hits_at` (the tick of the blow, 0 for none), `reach`, `rest`, `direction` (`top`, `left`, `right`, `thrust`), `sound`.
-`sounds`: `ambient`, `hurt`, `death`, `step`. `calls_every` is in ticks. `egg_model` gives the egg another item model.
-
-`acts` have a `priority`, 0 first. An act of the same name replaces the inherited one, `epos:nothing` removes it:
-
-| Type | What it does | Settings |
-| --- | --- | --- |
-| `epos:swim`, `epos:look_around` | | |
-| `epos:look_at_players` | | `within` |
-| `epos:stroll` | walks about | `speed` |
-| `epos:graze` | plays a move on the right ground | `move`, `chance`, `on` |
-| `epos:herd` | keeps near its own kind | `within`, `apart`, `speed` |
-| `epos:wary` | someone came close: warns, then answers | `who`, `within`, `sneaking_within`, `move`, `sound`, `then` (`flee`, `attack`, `nothing`), `for`, `every`, `herd_within` |
-| `epos:flee` | runs when hurt or frightened, may kick | `for`, `speed`, `herd_within`, `kick`, `kick_within` |
-| `epos:fight_back` | gets angry when hurt | `for`, `herd_within` |
-| `epos:hunt` | looks for prey | `who`, `within`, `every`, `for` |
-| `epos:attack` | runs at whoever it is angry with and hits | `moves`, `speed`, `starts_within` |
-
-`fight_back`, `hunt` and `wary` with `attack` only make it angry: they need `epos:attack` too, and `wary` with `flee` needs `epos:flee`.
-
-A variant names its `creature` and may set `texture`, `glow`, `model`, `sounds`, `attributes` (`minecraft:scale` for size), `hides` (bones, such as antlers), `biomes`, `climates`, `priority` and `weight`.
-Of the variants that suit the place the highest `priority` wins, equal ones are drawn by `weight`. A new variant needs no change to the creature itself.
-
-From code: a new kind of act is a `CreatureAct` in the registry `epos:creature_act`. An entity type of your own can be made from `Creature::new` with `Creature.createAttributes()` and `CreatureRenderer::new`;
-it takes the creature file with its own id. Creatures do not spawn in the world yet.
-
 ## Java API
 
 From code, use `net.picklejar.epos.api`:
