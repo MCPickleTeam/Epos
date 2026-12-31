@@ -78,6 +78,8 @@ public final class SmithingClient {
 
     public static void registerProperties(RegisterConditionalItemModelPropertyEvent event) {
         event.register(Identifier.fromNamespaceAndPath(Epos.MODID, "crucible_filled"), Filled.MAP_CODEC);
+        event.register(Identifier.fromNamespaceAndPath(Epos.MODID, "pole"), Pole.MAP_CODEC);
+        event.register(Identifier.fromNamespaceAndPath(Epos.MODID, "blade"), Blade.MAP_CODEC);
     }
 
     public static void onClientTick(ClientTickEvent.Post event) {
@@ -146,6 +148,34 @@ public final class SmithingClient {
 
         @Override
         public MapCodec<Filled> type() {
+            return MAP_CODEC;
+        }
+    }
+
+    public record Pole() implements ConditionalItemModelProperty {
+        public static final MapCodec<Pole> MAP_CODEC = MapCodec.unit(new Pole());
+
+        @Override
+        public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext context) {
+            return ModularTools.isPole(stack);
+        }
+
+        @Override
+        public MapCodec<Pole> type() {
+            return MAP_CODEC;
+        }
+    }
+
+    public record Blade() implements ConditionalItemModelProperty {
+        public static final MapCodec<Blade> MAP_CODEC = MapCodec.unit(new Blade());
+
+        @Override
+        public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext context) {
+            return ModularTools.isBlade(stack);
+        }
+
+        @Override
+        public MapCodec<Blade> type() {
             return MAP_CODEC;
         }
     }

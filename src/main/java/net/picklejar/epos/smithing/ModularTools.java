@@ -57,7 +57,7 @@ public final class ModularTools {
 
     public record Module(String item, String slot, String key, String kind, String material, int durability, float speed,
             String style, float damage, int sides, String length, String holds,
-            String becomes, List<String> madeWith, boolean retired, String knowledge, float clasp, Pair pair) {
+            String becomes, List<String> madeWith, boolean retired, String knowledge, float clasp, Pair pair, String look) {
     }
 
     public record Pair(String becomes, String with) {
@@ -627,6 +627,23 @@ public final class ModularTools {
         return handle != null && handle.length().equals("long");
     }
 
+    public static boolean isBlade(ItemStack tool) {
+        Module head = moduleIn(tool, ToolSlots.HEAD);
+        return head != null && HeadKinds.of(head.kind()).blade();
+    }
+
+    public static ItemStack ownLook(ItemStack tool, String slot) {
+        Module part = moduleIn(tool, slot);
+        if (part == null || part.look().isEmpty() && part.item().startsWith(Epos.MODID + ":")) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack look = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(part.item())));
+        if (!part.look().isEmpty()) {
+            look.set(DataComponents.ITEM_MODEL, Identifier.parse(part.look()));
+        }
+        return look;
+    }
+
     public static boolean finished(ItemStack tool) {
         if (in(tool, ToolSlots.HEAD) == null && !isPair(tool) || in(tool, ToolSlots.HANDLE) == null) {
             return false;
@@ -988,7 +1005,8 @@ public final class ModularTools {
                     json.has("becomes") ? json.get("becomes").getAsString() : "", strings(json, "made_with"),
                     json.has("retired") && json.get("retired").getAsBoolean(),
                     json.has("knowledge") ? Identifier.parse(json.get("knowledge").getAsString()).toString() : "",
-                    json.has("clasp") ? json.get("clasp").getAsFloat() : 0, pair(json));
+                    json.has("clasp") ? json.get("clasp").getAsFloat() : 0, pair(json),
+                    json.has("look") ? Identifier.parse(json.get("look").getAsString()).toString() : "");
         }
 
         private static Pair pair(JsonObject json) {

@@ -37,8 +37,8 @@ public abstract class ItemStackRenderStateMixin implements HeatGlow, PieceLayers
     }
 
     @Override
-    public void epos$place(ItemTransform transform, Matrix4fc at) {
-        for (int i = 0; i < activeLayerCount; i++) {
+    public void epos$place(int from, ItemTransform transform, Matrix4fc at) {
+        for (int i = from; i < activeLayerCount; i++) {
             layers[i].setItemTransform(transform);
             layers[i].setLocalTransform(new Matrix4f(at).mul(((ItemLayerInvoker) layers[i]).epos$localTransform()));
         }

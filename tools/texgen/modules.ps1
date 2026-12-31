@@ -434,15 +434,16 @@ foreach ($gd in ($mods | Where-Object { $_.slot -eq "guard" })) {
 }
 $zip.Dispose()
 
-$empty = "{ `"type`": `"minecraft:empty`" }"
+$bases = @{ "tool" = "minecraft:item/handheld"; "large" = "epos:item/part/large_base"; "pole" = "epos:item/part/pole_base" }
 function Sel($slot, $place) {
   $cases = @()
   foreach ($md in ($mods | Where-Object { $_.slot -eq $slot })) {
     if ($made[$place].Contains($md.name)) { $cases += "{ `"when`": `"$($md.key)`", `"model`": { `"type`": `"minecraft:model`", `"model`": `"epos:item/part/$place/$($md.name)`" } }" }
   }
   if ($slot -eq "handle" -and $made[$place].Contains("tool_handle")) { $cases += "{ `"when`": `"stick`", `"model`": { `"type`": `"minecraft:model`", `"model`": `"epos:item/part/$place/tool_handle`" } }" }
-  if ($cases.Count -eq 0) { return $empty }
-  return "{ `"type`": `"minecraft:select`", `"property`": `"epos:part`", `"slot`": `"$slot`", `"cases`": [ " + ($cases -join ", ") + " ], `"fallback`": $empty }"
+  $own = "{ `"type`": `"epos:own_part`", `"slot`": `"$slot`", `"base`": `"$($bases[$place])`" }"
+  if ($cases.Count -eq 0) { return $own }
+  return "{ `"type`": `"minecraft:select`", `"property`": `"epos:part`", `"slot`": `"$slot`", `"cases`": [ " + ($cases -join ", ") + " ], `"fallback`": $own }"
 }
 function Layers($handle, $head, $rest) {
   return "{ `"type`": `"minecraft:composite`", `"models`": [ $(Sel 'handle' $handle), $(Sel 'wrap' $rest), $(Sel 'head' $head), $(Sel 'binding' $rest), $(Sel 'guard' $rest) ] }"
@@ -451,9 +452,8 @@ $toolLook = Layers "tool" "tool" "tool"
 $largeLook = Layers "large" "large" "large"
 $poleHead = "{ `"type`": `"minecraft:composite`", `"models`": [ $(Sel 'head' 'pole') ], `"transformation`": { `"translation`": [0.5, 0.5, 0.25], `"left_rotation`": [0, 0, 0, 1], `"scale`": [0.5, 0.5, 0.5], `"right_rotation`": [0, 0, 0, 1] } }"
 $poleLook = "{ `"type`": `"minecraft:composite`", `"models`": [ $(Sel 'handle' 'pole'), $(Sel 'wrap' 'pole'), $poleHead ] }"
-$bladeKeys = @($mods | Where-Object { $_.slot -eq "head" -and $swords.Contains((KindOf $_)) } | ForEach-Object { "`"$($_.key)`"" })
-$byHead = "{ `"type`": `"minecraft:select`", `"property`": `"epos:part`", `"slot`": `"head`", `"cases`": [ { `"when`": [ $($bladeKeys -join ', ') ], `"model`": $largeLook } ], `"fallback`": $toolLook }"
-$tool = "{ `"model`": { `"type`": `"minecraft:select`", `"property`": `"epos:part`", `"slot`": `"handle`", `"cases`": [ { `"when`": `"haft`", `"model`": $poleLook } ], `"fallback`": $byHead } }"
+$byHead = "{ `"type`": `"minecraft:condition`", `"property`": `"epos:blade`", `"on_true`": $largeLook, `"on_false`": $toolLook }"
+$tool = "{ `"model`": { `"type`": `"minecraft:condition`", `"property`": `"epos:pole`", `"on_true`": $poleLook, `"on_false`": $byHead } }"
 Set-Content -Path "$assets\items\modular_tool.json" -Value $tool -Encoding ascii
 "parts done"
 . "$PSScriptRoot\tongs.ps1"

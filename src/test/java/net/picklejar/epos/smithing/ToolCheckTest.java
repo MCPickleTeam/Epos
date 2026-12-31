@@ -103,6 +103,15 @@ class ToolCheckTest {
     }
 
     @Test
+    void everyPartOfOursHasItsLook() throws IOException {
+        String looks = Files.readString(Path.of("src/main/resources/assets/epos/items/modular_tool.json"));
+        for (ModularTools.Module part : modules()) {
+            assertEquals("", part.look(), part.item());
+            assertTrue(!part.slot().equals(ToolSlots.HEAD) || looks.contains("\"when\": \"" + part.key() + "\""), part.key());
+        }
+    }
+
+    @Test
     void addonsBringTheirOwnHold() throws IOException {
         assertTrue(HeadKinds.fits("socket", "socket"));
         assertFalse(HeadKinds.fits("socket", "tang"));

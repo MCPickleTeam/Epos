@@ -7,7 +7,7 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 public interface PieceLayers {
     int epos$count();
 
-    void epos$place(net.minecraft.client.resources.model.cuboid.ItemTransform transform, org.joml.Matrix4fc at);
+    void epos$place(int from, net.minecraft.client.resources.model.cuboid.ItemTransform transform, org.joml.Matrix4fc at);
 
     void epos$quads(BiConsumer<PoseStack.Pose, BakedQuad> into);
 

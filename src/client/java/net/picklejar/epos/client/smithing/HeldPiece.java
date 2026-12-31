@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 public record HeldPiece(ItemTransforms transforms, Matrix4fc jaws) implements ItemModel {
     public static void register(RegisterItemModelsEvent event) {
         event.register(Identifier.fromNamespaceAndPath(Epos.MODID, "held_piece"), Unbaked.MAP_CODEC);
+        event.register(Identifier.fromNamespaceAndPath(Epos.MODID, "own_part"), OwnPart.Unbaked.MAP_CODEC);
     }
 
     @Override
@@ -36,7 +37,7 @@ public record HeldPiece(ItemTransforms transforms, Matrix4fc jaws) implements It
             return;
         }
         resolver.appendItemLayers(output, held, ItemDisplayContext.NONE, level, owner, seed);
-        ((PieceLayers) output).epos$place(transforms.getTransform(context), jaws);
+        ((PieceLayers) output).epos$place(0, transforms.getTransform(context), jaws);
         if (held.has(Smithing.HEAT.get())) {
             output.setAnimated();
         }

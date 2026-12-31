@@ -23,6 +23,8 @@ A tool part is `smithing/modules/<name>.json`, its material `smithing/tool_mater
 a place on the tool `smithing/slots/<name>.json`. A part that names something that is not there gets a line in the log with its file.
 `holds` in a kind says how the head sits: `eye`, `tang` or a word of your own. A part with the same `holds` fits it, a part with `any` fits every head.
 `"hammer": true` in a kind lets the tool work at the anvil and the benches. A hammer that is not assembled goes into the item tag `c:tools/hammer`.
+A part looks on the tool like its own item, put where ours are: draw a head 16×16 in the corner of the tool, a blade 32×32. `"look": "<addon>:<name>"` takes the item model `assets/<addon>/items/<name>.json` instead,
+and `key` of a part Epos has borrows its look.
 `handle` in a kind is the length JEI shows it with: `short`, `normal`, `long` or the `length` of your own handle. Without it blades get `short`, the rest `normal`.
 
 Lands work like that too: a landform is a density function in the tag `epos:relief_forms`, `epos/biome` gives a biome its ground and mixes
