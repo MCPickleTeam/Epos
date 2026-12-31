@@ -69,5 +69,35 @@ class ToolCheckTest {
         assertTrue(found.get(0).startsWith("trial:smithing/modules/head.json: unknown kind \"axxe\""));
         assertTrue(found.get(1).startsWith("trial:smithing/modules/head.json: unknown material \"irn\""));
         assertEquals(1, check("{\"item\":\"trial:head\",\"slot\":\"hed\"}").size());
+        assertEquals(1, check("{\"item\":\"trial:head\",\"slot\":\"handle\",\"holds\":\"tnag\"}").size());
+    }
+
+    @Test
+    void ownPartsHoldAsBefore() throws IOException {
+        for (ModularTools.Module module : modules()) {
+            for (HeadKinds.Kind kind : kinds()) {
+                boolean eye = kind.holds().equals("eye");
+                boolean before = switch (module.holds()) {
+                    case "eye" -> eye;
+                    case "tang" -> !eye;
+                    case "pair" -> false;
+                    default -> true;
+                };
+                assertEquals(before, HeadKinds.fits(module.holds(), kind.holds()), module.item() + " on " + kind.id());
+            }
+        }
+    }
+
+    @Test
+    void addonsBringTheirOwnHold() throws IOException {
+        assertTrue(HeadKinds.fits("socket", "socket"));
+        assertFalse(HeadKinds.fits("socket", "tang"));
+        assertFalse(HeadKinds.fits("tang", "socket"));
+        List<HeadKinds.Kind> kinds = new ArrayList<>(kinds());
+        kinds.add(HeadKinds.parse("lance", JsonParser.parseString("{\"holds\":\"socket\"}").getAsJsonObject()));
+        assertEquals(1, check(modules(), kinds).size());
+        List<ModularTools.Module> modules = new ArrayList<>(modules());
+        modules.add(new ModularTools.ModuleLoader().parse(JsonParser.parseString("{\"item\":\"trial:pole\",\"slot\":\"handle\",\"holds\":\"socket\"}").getAsJsonObject()));
+        assertEquals(List.of(), check(modules, kinds));
     }
 }

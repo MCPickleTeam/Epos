@@ -18,10 +18,6 @@ public final class HeadKinds {
         public boolean weapon() {
             return mines.equals("none");
         }
-
-        public boolean eyed() {
-            return holds.equals("eye");
-        }
     }
 
     private static final Map<String, Kind> KINDS = new HashMap<>();
@@ -31,6 +27,10 @@ public final class HeadKinds {
 
     public static java.util.Set<String> ids() {
         return java.util.Set.copyOf(KINDS.keySet());
+    }
+
+    static boolean fits(String part, String head) {
+        return part.equals("any") || !part.equals("pair") && part.equals(head);
     }
 
     static java.util.List<Kind> all() {

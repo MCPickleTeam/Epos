@@ -369,21 +369,12 @@ public final class ModularTools {
         return HeadKinds.of(kind).blade();
     }
 
-    public static boolean isEyed(String kind) {
-        return HeadKinds.of(kind).eyed();
-    }
-
     public static boolean isWeapon(String kind) {
         return HeadKinds.of(kind).weapon();
     }
 
     private static boolean holds(String holds, String kind) {
-        return switch (holds) {
-            case "eye" -> isEyed(kind);
-            case "tang" -> !isEyed(kind);
-            case "pair" -> false;
-            default -> true;
-        };
+        return HeadKinds.fits(holds, HeadKinds.of(kind).holds());
     }
 
     public static ItemStack asTool(ItemStack stack) {

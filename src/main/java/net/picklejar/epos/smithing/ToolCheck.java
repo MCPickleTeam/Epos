@@ -16,15 +16,21 @@ final class ToolCheck {
             Set<String> slots, Collection<HeadKinds.Kind> kinds, Set<String> materials) {
         Set<String> kindIds = new TreeSet<>();
         kinds.forEach(kind -> kindIds.add(kind.id()));
+        Set<String> heads = new TreeSet<>(Set.of("any", "eye", "pair", "tang"));
+        kinds.forEach(kind -> heads.add(kind.holds()));
+        Set<String> parts = new TreeSet<>(Set.of("eye", "tang"));
+        modules.forEach(module -> parts.add(module.holds()));
         List<String> found = new ArrayList<>();
         for (ModularTools.Module module : modules) {
             String where = files.containsKey(module.item()) ? files.get(module.item()).toString() : module.item();
             unknown(found, where, "slot", module.slot(), slots);
+            unknown(found, where, "holds", module.holds(), heads);
             if (module.slot().equals(ToolSlots.HEAD)) {
                 unknown(found, where, "kind", module.kind(), kindIds);
                 unknown(found, where, "material", module.material(), materials);
             }
         }
+        kinds.forEach(kind -> unknown(found, "smithing/kinds/" + kind.id() + ".json", "holds", kind.holds(), parts));
         found.sort(null);
         return found;
     }
