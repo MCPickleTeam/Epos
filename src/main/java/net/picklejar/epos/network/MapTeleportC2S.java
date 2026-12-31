@@ -11,6 +11,7 @@ import net.minecraft.server.permissions.Permissions;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.map.MapTravel;
+import net.picklejar.epos.worldgen.MappedLand;
 
 
 public record MapTeleportC2S(int blockX, int blockZ) implements CustomPacketPayload {
@@ -33,7 +34,7 @@ public record MapTeleportC2S(int blockX, int blockZ) implements CustomPacketPayl
                     || !player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
                 return;
             }
-            ServerLevel level = Epos.terrumbra(player.level().getServer());
+            ServerLevel level = MappedLand.level(player.level().getServer());
             if (level != null) {
                 MapTravel.arrive(player, level, packet.blockX(), packet.blockZ());
             }

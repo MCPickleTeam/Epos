@@ -43,6 +43,7 @@ import net.picklejar.epos.map.MapTravel;
 import net.picklejar.epos.worldgen.TerrumbraMapData;
 import net.picklejar.epos.worldgen.TerrumbraMapRuntime;
 import net.picklejar.epos.worldgen.settlement.Settlements;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class DebugCommands {
     private static final int NEAREST_REACH = 1000;
@@ -86,7 +87,7 @@ public final class DebugCommands {
 
     private static RequiredArgumentBuilder<CommandSourceStack, Identifier> kind() {
         return Commands.argument("kind", IdentifierArgument.id()).suggests((context, builder) -> {
-            ServerLevel level = Epos.terrumbra(context.getSource().getServer());
+            ServerLevel level = MappedLand.level(context.getSource().getServer());
             return level == null ? builder.buildFuture()
                     : SharedSuggestionProvider.suggestResource(Settlements.of(level).kinds(), builder);
         });
@@ -117,7 +118,7 @@ public final class DebugCommands {
 
     private static int toRegion(CommandSourceStack source, String region) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        ServerLevel level = Epos.terrumbra(source.getServer());
+        ServerLevel level = MappedLand.level(source.getServer());
         if (level == null) {
             return fail(source, "no_world");
         }
@@ -149,7 +150,7 @@ public final class DebugCommands {
         ServerPlayer player = source.getPlayerOrException();
         Identifier kind = IdentifierArgument.getId(context, "kind");
         MinecraftServer server = source.getServer();
-        ServerLevel level = Epos.terrumbra(server);
+        ServerLevel level = MappedLand.level(server);
         if (level == null) {
             return fail(source, "no_world");
         }
@@ -255,7 +256,7 @@ public final class DebugCommands {
     private static int note(CommandSourceStack source, String text) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         BlockPos at = player.blockPosition();
-        TerrumbraMapData.MapLocation region = Epos.isTerrumbra(player.level().dimension())
+        TerrumbraMapData.MapLocation region = MappedLand.is(player.level())
                 ? TerrumbraMapRuntime.under(player) : null;
         String version = ModList.get().getModContainerById(Epos.MODID)
                 .map(mod -> mod.getModInfo().getVersion().toString()).orElse("?");

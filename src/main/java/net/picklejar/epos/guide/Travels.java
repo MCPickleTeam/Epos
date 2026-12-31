@@ -23,6 +23,7 @@ import net.picklejar.epos.entity.Person;
 import net.picklejar.epos.worldgen.TerrumbraMapData;
 import net.picklejar.epos.worldgen.TerrumbraMapRuntime;
 import net.picklejar.epos.worldgen.settlement.Settlements;
+import net.picklejar.epos.worldgen.MappedLand;
 
 final class Travels {
     private static final TagKey<Biome> IGNORED = TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Epos.MODID, "guide_ignored"));
@@ -48,7 +49,7 @@ final class Travels {
     }
 
     private static String place(ServerPlayer player) {
-        if (Epos.isTerrumbra(player.level().dimension())) {
+        if (MappedLand.is(player.level())) {
             TerrumbraMapData.MapLocation location = TerrumbraMapRuntime.under(player);
             return location != null && location.hasBiomePack() && location.inBounds() ? "region:" + location.name() : null;
         }
@@ -74,7 +75,7 @@ final class Travels {
     }
 
     private static void land(ServerPlayer player) {
-        if (Epos.isTerrumbra(player.level().dimension()) && Hints.awaits(player, FACTION_LAND::equals)
+        if (MappedLand.is(player.level()) && Hints.awaits(player, FACTION_LAND::equals)
                 && Settlements.of(player.level()).holder(player.getBlockX(), player.getBlockZ()).isPresent()) {
             Guide.action(player, FACTION_LAND);
         }

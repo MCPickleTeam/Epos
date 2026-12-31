@@ -10,9 +10,9 @@ import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.network.chat.Component;
-import net.picklejar.epos.Epos;
 import net.picklejar.epos.common.config.OreConfig;
 import net.picklejar.epos.common.config.WorldChoice;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public interface NewWorld {
     int WIDTH = 308;
@@ -23,7 +23,7 @@ public interface NewWorld {
     WorldChoice epos$choice();
 
     static void ores(GridLayout.RowHelper rows, WorldChoice choice, WorldCreationUiState world) {
-        choice.worldType(terrumbra(world));
+        choice.worldType(mapped(world));
         Multiplier deposits = new Multiplier("deposits", 4.0, choice.getDeposits(), choice::setDeposits);
         Multiplier veins = new Multiplier("veins", 2.0, choice.getVeins(), choice::setVeins);
         Multiplier strays = new Multiplier("strays", 4.0, choice.getStrays(), choice::setStrays);
@@ -40,14 +40,14 @@ public interface NewWorld {
         sliders.addChild(strays);
         sliders.addChild(veins);
         world.addListener(state -> {
-            choice.worldType(terrumbra(state));
+            choice.worldType(mapped(state));
             modes.setValue(choice.getOres());
             deposits.visible = strays.visible = veins.visible = choice.getOres().equals("custom");
         });
     }
 
-    private static boolean terrumbra(WorldCreationUiState world) {
-        return world.getSettings().selectedDimensions().get(Epos.TERRUMBRA_STEM).isPresent();
+    private static boolean mapped(WorldCreationUiState world) {
+        return MappedLand.in(world.getSettings().selectedDimensions().dimensions().entrySet()).isPresent();
     }
 
     final class Multiplier extends AbstractSliderButton {

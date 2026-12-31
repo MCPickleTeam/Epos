@@ -47,6 +47,7 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class KnownSettlements {
     private static final int INTERVAL_TICKS = 40;
@@ -161,7 +162,7 @@ public final class KnownSettlements {
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % INTERVAL_TICKS != 0
-                || !Epos.isTerrumbra(player.level().dimension()) || LOOKING.contains(player.getUUID())) {
+                || !MappedLand.is(player.level()) || LOOKING.contains(player.getUUID())) {
             return;
         }
         ServerLevel level = player.level();

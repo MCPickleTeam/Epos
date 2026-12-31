@@ -27,6 +27,7 @@ import net.picklejar.epos.Epos;
 import net.picklejar.epos.common.map.MapDescriptor;
 import net.picklejar.epos.map.MapDescriptorLoader;
 import net.picklejar.epos.worldgen.MapDrivenBiomeSource;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class WorldSizeScreen extends Screen {
     private static final ResourceKey<WorldPreset> PRESET =
@@ -72,8 +73,7 @@ public final class WorldSizeScreen extends Screen {
     }
 
     private static Optional<MapDrivenBiomeSource> source(WorldDimensions world) {
-        return world.get(Epos.TERRUMBRA_STEM).map(stem -> stem.generator().getBiomeSource())
-                .filter(MapDrivenBiomeSource.class::isInstance).map(MapDrivenBiomeSource.class::cast);
+        return MappedLand.in(world.dimensions().entrySet()).map(MappedLand::source);
     }
 
     private static Measure measure(Identifier id) {

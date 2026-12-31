@@ -4,17 +4,21 @@ import java.util.function.Consumer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.picklejar.epos.Epos;
 
-public record MapExploredS2C(boolean reset, Identifier map, int size, int[] cells, String[] charted, String[] opened, String[] discovered) implements CustomPacketPayload {
+public record MapExploredS2C(boolean reset, ResourceKey<Level> land, Identifier map, int size, int[] cells, String[] charted, String[] opened, String[] discovered) implements CustomPacketPayload {
     public static final Type<MapExploredS2C> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(Epos.MODID, "map_explored"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, MapExploredS2C> STREAM_CODEC = StreamCodec.of(
             (buf, packet) -> {
                 buf.writeBoolean(packet.reset());
+                buf.writeResourceKey(packet.land());
                 buf.writeIdentifier(packet.map());
                 buf.writeVarInt(packet.size());
                 buf.writeVarInt(packet.cells().length);
@@ -36,6 +40,7 @@ public record MapExploredS2C(boolean reset, Identifier map, int size, int[] cell
             },
             buf -> {
                 boolean reset = buf.readBoolean();
+                ResourceKey<Level> land = buf.readResourceKey(Registries.DIMENSION);
                 Identifier map = buf.readIdentifier();
                 int size = buf.readVarInt();
                 int[] cells = new int[buf.readVarInt()];
@@ -54,7 +59,7 @@ public record MapExploredS2C(boolean reset, Identifier map, int size, int[] cell
                 for (int i = 0; i < discovered.length; i++) {
                     discovered[i] = buf.readUtf();
                 }
-                return new MapExploredS2C(reset, map, size, cells, charted, opened, discovered);
+                return new MapExploredS2C(reset, land, map, size, cells, charted, opened, discovered);
             });
 
     public static volatile Consumer<MapExploredS2C> clientHandler;

@@ -34,6 +34,7 @@ import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class KnownDeposits {
     private static final TagKey<PlacedFeature> DEPOSITS = TagKey.create(Registries.PLACED_FEATURE, id("deposits"));
@@ -74,7 +75,7 @@ public final class KnownDeposits {
             }
         });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (BreakBlockEvent event) -> {
-            if (event.getPlayer() instanceof ServerPlayer player && Epos.isTerrumbra(player.level().dimension())
+            if (event.getPlayer() instanceof ServerPlayer player && MappedLand.is(player.level())
                     && ModConfigs.getOres().deposits()) {
                 mined(player, event.getPos(), event.getState().getBlock());
             }
@@ -83,7 +84,7 @@ public final class KnownDeposits {
 
     public static Map<Identifier, DepositFeature.Config> kinds(ServerLevel level) {
         Registry<PlacedFeature> features = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
-        List<TagKey<PlacedFeature>> tags = Epos.isTerrumbra(level.dimension()) ? List.of(DEPOSITS) : List.of(DEPOSITS, VANILLA_DEPOSITS);
+        List<TagKey<PlacedFeature>> tags = MappedLand.is(level) ? List.of(DEPOSITS) : List.of(DEPOSITS, VANILLA_DEPOSITS);
         return tags.stream().flatMap(tag -> StreamSupport.stream(features.getTagOrEmpty(tag).spliterator(), false))
                 .filter(deposit -> deposit.value().feature().value().config() instanceof DepositFeature.Config)
                 .collect(Collectors.toMap(KnownDeposits::id,

@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class MapMarks {
     public static final int TEXT = 80;
@@ -120,7 +121,7 @@ public final class MapMarks {
         Sheet sheet = player.getData(SHEET.get());
         BlockPos here = player.blockPosition();
         Mark mark = change == Change.PLACE ? asked.at(here.getX(), here.getZ()) : asked;
-        if (change == Change.PLACE && !Epos.isTerrumbra(player.level().dimension())) {
+        if (change == Change.PLACE && !MappedLand.is(player.level())) {
             return;
         }
         boolean there = sheet.marks.removeIf(old -> old.x() == mark.x() && old.z() == mark.z());

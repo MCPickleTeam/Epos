@@ -24,6 +24,7 @@ import net.picklejar.epos.Epos;
 import net.picklejar.epos.common.config.ModConfigs;
 import net.picklejar.epos.faction.Unrest;
 import net.picklejar.epos.worldgen.settlement.Settlements;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public record RoadBand(Optional<Identifier> faction, Gang gang, int every, Unrest chance, int near, int far, int crowd, int settlements) {
     public static final ResourceKey<Registry<RoadBand>> REGISTRY =
@@ -50,7 +51,7 @@ public record RoadBand(Optional<Identifier> faction, Gang gang, int every, Unres
 
     private static void onTick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level && level.getGameTime() % SECOND == 0
-                && level == Epos.terrumbra(level.getServer()) && level.getDifficulty() != Difficulty.PEACEFUL) {
+                && MappedLand.is(level) && level.getDifficulty() != Difficulty.PEACEFUL) {
             long second = level.getGameTime() / SECOND;
             level.registryAccess().lookupOrThrow(REGISTRY).stream().filter(band -> second % band.every == 0)
                     .forEach(band -> level.players().stream().filter(player -> !player.isSpectator()).toList().forEach(player -> band.meet(level, player)));

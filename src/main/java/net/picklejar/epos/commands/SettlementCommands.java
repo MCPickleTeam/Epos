@@ -12,13 +12,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.picklejar.epos.Epos;
 import net.picklejar.epos.debug.DebugCommands;
 import net.picklejar.epos.map.KnownSettlements;
 import net.picklejar.epos.worldgen.TerrumbraMapRuntime;
 import net.picklejar.epos.worldgen.settlement.Settlements;
 
 import java.util.List;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class SettlementCommands {
     private static final int REACH = 4096;
@@ -37,7 +37,7 @@ public final class SettlementCommands {
 
     private static int reveal(CommandSourceStack source, String region) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        ServerLevel level = Epos.terrumbra(source.getServer());
+        ServerLevel level = MappedLand.level(source.getServer());
         TerrumbraMapRuntime.RuntimeData runtime = TerrumbraMapRuntime.current();
         if (region != null && !runtime.map().regions().contains(region)) {
             source.sendFailure(Component.translatable("commands.epos.debug.no_region", region));

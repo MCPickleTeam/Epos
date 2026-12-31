@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class RoadBook extends SavedData {
     private static final int START = Integer.BYTES * 3;
@@ -68,7 +69,7 @@ public final class RoadBook extends SavedData {
     }
 
     public static void onLoad(LevelEvent.Load event) {
-        if (event.getLevel() instanceof ServerLevel level && Epos.isTerrumbra(level.dimension())) {
+        if (event.getLevel() instanceof ServerLevel level && MappedLand.is(level)) {
             BOOKS.put(level.getChunkSource().randomState(), level.getDataStorage().computeIfAbsent(TYPE));
         }
     }

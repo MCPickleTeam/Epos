@@ -35,6 +35,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 
 public class FullMapScreen extends Screen {
     private static final Identifier MAP_TEXTURE_ID = Identifier.fromNamespaceAndPath(
@@ -52,6 +54,7 @@ public class FullMapScreen extends Screen {
     private static MapProjection projection;
     private static MapDescriptor descriptor;
     private static int size = 1;
+    private static ResourceKey<Level> land;
     private static Identifier map = MapDrivenBiomeSource.TERRAL;
     private static int mapWidth;
     private static int mapHeight;
@@ -220,7 +223,8 @@ public class FullMapScreen extends Screen {
                 : new Territories.Chart(mapPixels, pixelPack, packNames, mapWidth, mapHeight);
     }
 
-    static void show(Identifier shown, int times) {
+    static void show(ResourceKey<Level> where, Identifier shown, int times) {
+        land = where;
         size = times;
         if (!map.equals(shown)) {
             map = shown;
@@ -872,7 +876,7 @@ public class FullMapScreen extends Screen {
 
     private static boolean onTheMap() {
         var player = Minecraft.getInstance().player;
-        return player != null && Epos.isTerrumbra(player.level().dimension());
+        return player != null && player.level().dimension().equals(land);
     }
 
     private boolean controlOff(MapControl control) {

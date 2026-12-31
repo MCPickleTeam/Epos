@@ -27,6 +27,7 @@ import net.picklejar.epos.common.config.WorldGameplayConfig;
 import net.picklejar.epos.entity.Person;
 import net.picklejar.epos.guide.Guide;
 import net.picklejar.epos.worldgen.TerrumbraMapRuntime;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class Reputation {
     public static final float MOST = 1000;
@@ -123,7 +124,7 @@ public final class Reputation {
     private static double reach(ServerLevel level, Factions factions, Identifier faction, Person fallen) {
         double witnessed = ModConfigs.getGameplay().getReputationWitnessShare();
         double sphere = 0;
-        if (level == Epos.terrumbra(level.getServer())) {
+        if (MappedLand.is(level)) {
             var map = TerrumbraMapRuntime.current().map().descriptor();
             sphere = factions.influence(faction, (fallen.getX() - map.originX()) / map.blocksPerPixel(),
                     (fallen.getZ() - map.originZ()) / map.blocksPerPixel());

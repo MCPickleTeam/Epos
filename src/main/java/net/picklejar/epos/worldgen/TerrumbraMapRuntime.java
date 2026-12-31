@@ -47,8 +47,7 @@ public final class TerrumbraMapRuntime {
     }
 
     private static Optional<MapDrivenBiomeSource> source(MinecraftServer server) {
-        var stem = server.getWorldGenSettings().dimensions().dimensions().get(Epos.TERRUMBRA_STEM);
-        return stem != null && stem.generator().getBiomeSource() instanceof MapDrivenBiomeSource source ? Optional.of(source) : Optional.empty();
+        return MappedLand.of(server).map(MappedLand::source);
     }
 
     public static RuntimeData current() {

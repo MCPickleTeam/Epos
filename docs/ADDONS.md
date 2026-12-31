@@ -28,6 +28,7 @@ landforms, `epos/biome_template` holds ready ones to build on, `epos/land` puts 
 
 You can bring a map of your own. It is a picture and a file like `data/epos/maps/terral_map.json`, say `data/<addon>/maps/<name>.json`, both also in `assets` for the map screen.
 The world names it in its biome source: `"type": "epos:map_biome_source", "map": "<addon>:maps/<name>"`, without `map` it is ours. `map_size` makes it bigger.
+The dimension may have any name: settlements, the map, roads and spawn go where that biome source is. There is one such land in a world, and if there are more, Terrumbra comes first.
 A land says which map it is on with `"map": "<addon>:maps/<name>"`; the lands of Terrumbra stay off yours, so colors may repeat.
 
 People are data too. `npc/<id>.json` is a person: clothes, colours, weapons, height, health, `attributes`, `faction`, `outlaw`, `behavior`.

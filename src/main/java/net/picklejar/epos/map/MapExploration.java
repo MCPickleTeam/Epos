@@ -35,8 +35,13 @@ import net.picklejar.epos.knowledge.Knowledge;
 import net.picklejar.epos.network.MapExploredS2C;
 import net.picklejar.epos.worldgen.TerrumbraMapData;
 import net.picklejar.epos.worldgen.TerrumbraMapRuntime;
+import net.picklejar.epos.worldgen.MappedLand;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.registries.Registries;
 
 public final class MapExploration {
+    private static final ResourceKey<Level> NOWHERE = Registries.levelStemToLevel(Epos.TERRUMBRA_STEM);
     private static final int UPDATE_INTERVAL_TICKS = 10;
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
@@ -82,7 +87,7 @@ public final class MapExploration {
         }
         player.setData(EXPLORED.get(), explored);
         learn(player, List.of(pack));
-        PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, TerrumbraMapRuntime.map(player.level().getServer()), size(player), new int[0], new String[] {pack}, new String[0], new String[0]));
+        PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, land(player), TerrumbraMapRuntime.map(player.level().getServer()), size(player), new int[0], new String[] {pack}, new String[0], new String[0]));
         return true;
     }
 
@@ -94,7 +99,7 @@ public final class MapExploration {
         Explored explored = player.getData(EXPLORED.get());
         explored.opened.addAll(regions);
         player.setData(EXPLORED.get(), explored);
-        PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, TerrumbraMapRuntime.map(player.level().getServer()), size(player), new int[0], new String[0],
+        PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, land(player), TerrumbraMapRuntime.map(player.level().getServer()), size(player), new int[0], new String[0],
                 regions.toArray(new String[0]), new String[0]));
     }
 
@@ -129,7 +134,7 @@ public final class MapExploration {
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % UPDATE_INTERVAL_TICKS != 0
-                || !Epos.isTerrumbra(player.level().dimension())) {
+                || !MappedLand.is(player.level())) {
             return;
         }
         MapDescriptor map = descriptor(player.level().getServer());
@@ -169,7 +174,7 @@ public final class MapExploration {
         }
         if (!added.isEmpty() || found != null) {
             player.setData(EXPLORED.get(), explored);
-            PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, TerrumbraMapRuntime.map(player.level().getServer()), map.size(), added.toIntArray(), new String[0], new String[0],
+            PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, land(player), TerrumbraMapRuntime.map(player.level().getServer()), map.size(), added.toIntArray(), new String[0], new String[0],
                     found == null ? new String[0] : new String[] {found}));
         }
     }
@@ -184,11 +189,15 @@ public final class MapExploration {
         if (entity instanceof ServerPlayer player) {
             lastCell.remove(player.getUUID());
             PacketDistributor.sendToPlayer(player,
-                    new MapExploredS2C(true, TerrumbraMapRuntime.map(player.level().getServer()), size(player), player.getData(EXPLORED.get()).cells.toIntArray(),
+                    new MapExploredS2C(true, land(player), TerrumbraMapRuntime.map(player.level().getServer()), size(player), player.getData(EXPLORED.get()).cells.toIntArray(),
                     player.getData(EXPLORED.get()).charted.toArray(new String[0]),
                     player.getData(EXPLORED.get()).opened.toArray(new String[0]),
                     player.getData(EXPLORED.get()).discovered.toArray(new String[0])));
         }
+    }
+
+    private static ResourceKey<Level> land(ServerPlayer player) {
+        return MappedLand.of(player.level().getServer()).map(MappedLand::dimension).orElse(NOWHERE);
     }
 
     private static int size(ServerPlayer player) {

@@ -107,27 +107,16 @@ import net.picklejar.epos.worldgen.ThicketBlock;
 import net.picklejar.epos.worldgen.WildBerryBlock;
 import net.picklejar.epos.worldgen.settlement.SettlementRegistration;
 import org.slf4j.LoggerFactory;
+import net.picklejar.epos.worldgen.MappedLand;
 
 @Mod(Epos.MODID)
 public class Epos {
     public static final String MODID = "epos";
     private static final String MAGICUTILS_COMMAND_REGISTRY = "MagicUtils";
     public static final LevelResource SERVER_CONFIG = new LevelResource("serverconfig");
-    public static final ResourceKey<Level> TERRUMBRA_LEVEL = ResourceKey.create(
-            Registries.DIMENSION, Identifier.fromNamespaceAndPath(MODID, "terrumbra"));
-    public static final ResourceKey<Level> LEGACY_TERRUMBRA_LEVEL = ResourceKey.create(
-            Registries.DIMENSION, Identifier.fromNamespaceAndPath(MODID, "terrubra"));
     public static final ResourceKey<LevelStem> TERRUMBRA_STEM = ResourceKey.create(
             Registries.LEVEL_STEM, Identifier.fromNamespaceAndPath(MODID, "terrumbra"));
 
-    public static boolean isTerrumbra(ResourceKey<Level> dimension) {
-        return TERRUMBRA_LEVEL.equals(dimension) || LEGACY_TERRUMBRA_LEVEL.equals(dimension);
-    }
-
-    public static ServerLevel terrumbra(MinecraftServer server) {
-        ServerLevel level = server.getLevel(TERRUMBRA_LEVEL);
-        return level != null ? level : server.getLevel(LEGACY_TERRUMBRA_LEVEL);
-    }
     public static Logger LOGGER;
 
     public Epos(@Nonnull IEventBus modEventBus, @Nonnull ModContainer modContainer) {
@@ -180,7 +169,7 @@ public class Epos {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (ServerAboutToStartEvent event) -> {
             Path configs = event.getServer().getWorldPath(SERVER_CONFIG).toAbsolutePath().normalize();
             ModConfigs.openWorld(event.getServer().getWorldPath(SERVER_CONFIG).toAbsolutePath().normalize(),
-                            event.getServer().getWorldGenSettings().dimensions().dimensions().containsKey(TERRUMBRA_STEM))
+                            MappedLand.of(event.getServer()).isPresent())
                     .forEach(w -> LOGGER.warn("[Epos config] " + w));
             applySettings();
         });
@@ -278,13 +267,16 @@ public class Epos {
 
     private static void onCreateSpawnPosition(LevelEvent.CreateSpawnPosition event) {
         if (!(event.getLevel() instanceof ServerLevel level)
-                || !Level.OVERWORLD.equals(level.dimension())
-                || !level.getServer().getWorldGenSettings().dimensions().dimensions().containsKey(TERRUMBRA_STEM)) {
+                || !Level.OVERWORLD.equals(level.dimension())) {
+            return;
+        }
+        MappedLand land = MappedLand.of(level.getServer()).orElse(null);
+        if (land == null) {
             return;
         }
 
         BlockPos position = findTerrumbraSpawn(level);
-        event.getSettings().setSpawn(LevelData.RespawnData.of(TERRUMBRA_LEVEL, position, 0.0F, 0.0F));
+        event.getSettings().setSpawn(LevelData.RespawnData.of(land.dimension(), position, 0.0F, 0.0F));
         event.setCanceled(true);
         LOGGER.info("Set Epos Terrumbra spawn from map descriptor to " + position);
     }
