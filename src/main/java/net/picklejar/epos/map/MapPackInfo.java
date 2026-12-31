@@ -3,10 +3,14 @@ package net.picklejar.epos.map;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import net.minecraft.resources.Identifier;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.common.worldgen.LandFiles;
 import net.picklejar.epos.worldgen.LandLoader;
@@ -15,6 +19,7 @@ public final class MapPackInfo {
     public record Pack(String name, String color, boolean water, double temperature, double downfall, int biomes) {}
 
     private static Map<String, Pack> packs;
+    private static final Map<Identifier, Set<String>> BY_MAP = new HashMap<>();
 
     private MapPackInfo() {
     }
@@ -25,6 +30,8 @@ public final class MapPackInfo {
             try {
                 LandFiles lands = LandLoader.shipped();
                 List<Map.Entry<String, JsonElement>> drawn = lands.maps().stream().flatMap(map -> lands.of(map).packs().entrySet().stream()).toList();
+                lands.maps().forEach(map -> lands.of(map).packs().asMap().values().forEach(pack -> BY_MAP
+                        .computeIfAbsent(Identifier.parse(map), one -> new HashSet<>()).add(pack.getAsJsonObject().get("name").getAsString())));
                 for (Map.Entry<String, JsonElement> entry : drawn) {
                     JsonObject pack = entry.getValue().getAsJsonObject();
                     JsonObject climate = pack.has("climate") ? pack.getAsJsonObject("climate") : new JsonObject();
@@ -40,6 +47,10 @@ public final class MapPackInfo {
             packs = Collections.unmodifiableMap(new LinkedHashMap<>(loaded));
         }
         return packs;
+    }
+
+    public static boolean elsewhere(Identifier map, String land) {
+        return all().containsKey(land) && !BY_MAP.getOrDefault(map, Set.of()).contains(land);
     }
 
     public static Pack get(String name) {

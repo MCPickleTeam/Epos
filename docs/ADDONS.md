@@ -65,7 +65,8 @@ An addon puts these files in its own folder. A modpack puts them in a datapack (
 - `data/<namespace>/knowledge_sources/<id>.json` is a way to learn: `type`, `when`, `grants`.
 - `assets/<namespace>/lore/<language>.json` tells about lands: `{ "<land>": "text" }`. The texts of all mods and packs are put together.
 
-`{ "enabled": false }` in place of a quest, a hint, a chapter or a way to learn turns it off. The title of the chronicle is the translation key `lore.epos.title`.
+`{ "enabled": false }` in place of a quest, a hint, a chapter or a way to learn turns it off. `"needs_map": true` hides a quest or a chapter in a world without a map.
+Factions with `lands` are seen only where one of those lands is on the map. The title of the chronicle is the translation key `lore.epos.title`.
 The whole guide or knowledge is turned off in `features` of `gameplay.yml`: `guide: false`, `knowledge: false`.
 
 ## Main menu

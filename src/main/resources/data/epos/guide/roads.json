@@ -2,6 +2,7 @@
   "quest": "epos:commoner_survival",
   "tutorial": true,
   "order": 30,
+  "needs_map": true,
   "info": "epos:roads",
   "reward": { "skill": "agility", "xp": 20 },
   "steps": [

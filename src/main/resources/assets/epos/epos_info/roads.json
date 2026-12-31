@@ -1,5 +1,6 @@
 {
   "order": 58,
+  "needs_map": true,
   "pages": [
     {
       "picture": "epos:book/roads_0",

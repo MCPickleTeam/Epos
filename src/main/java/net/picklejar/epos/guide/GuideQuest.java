@@ -17,7 +17,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.skills.Skill;
 
-public record GuideQuest(Identifier id, int order, String title, List<Step> steps, Skill skill, double xp, String info, String chain, boolean tutorial) {
+public record GuideQuest(Identifier id, int order, String title, List<Step> steps, Skill skill, double xp, String info, String chain, boolean tutorial, boolean needsMap) {
     private static String info(String raw) {
         int hash = raw.indexOf('#');
         return hash < 0 ? Identifier.parse(raw).toString() : Identifier.parse(raw.substring(0, hash)) + raw.substring(hash);
@@ -79,7 +79,8 @@ public record GuideQuest(Identifier id, int order, String title, List<Step> step
         return new GuideQuest(id, json.has("order") ? json.get("order").getAsInt() : 100, title, List.copyOf(steps), skill, xp,
                 json.has("info") ? Identifier.parse(json.get("info").getAsString()).toString() : "",
                 json.has("quest") ? Identifier.parse(json.get("quest").getAsString()).toString() : "",
-                json.has("tutorial") && json.get("tutorial").getAsBoolean());
+                json.has("tutorial") && json.get("tutorial").getAsBoolean(),
+                json.has("needs_map") && json.get("needs_map").getAsBoolean());
     }
 
     static final class Loader extends SimplePreparableReloadListener<Map<Identifier, GuideQuest>> {

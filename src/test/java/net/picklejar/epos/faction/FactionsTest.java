@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 import javax.imageio.ImageIO;
@@ -42,6 +43,18 @@ class FactionsTest {
         assertEquals(1, north.influence(0, 0));
         assertEquals(0.5, north.influence(50, 0), 1.0E-9);
         assertEquals(0, north.influence(-100, 0));
+    }
+
+    @Test
+    void factionsStayWhereTheirLandsAre() {
+        Factions some = new Factions(new TreeMap<>(Map.of(NORTH, holder("Hills"), SOUTH, holder("Coast", "Marsh"), EAST, holder())));
+        assertEquals(Set.of(SOUTH, EAST), some.within(Set.of("Hills", "Coast")::contains).all().keySet());
+        assertEquals(Set.of(EAST), some.within(land -> true).all().keySet());
+        assertEquals(some, some.within(land -> false));
+    }
+
+    private static Faction holder(String... lands) {
+        return new Faction(Component.literal("test"), 0, List.of(lands), List.of(), List.of(), Map.of());
     }
 
     @Test

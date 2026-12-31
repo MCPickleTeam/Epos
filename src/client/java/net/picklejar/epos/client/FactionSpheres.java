@@ -3,6 +3,7 @@ package net.picklejar.epos.client;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.util.Collection;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -15,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.faction.Faction;
 import net.picklejar.epos.faction.Factions;
+import net.picklejar.epos.map.MapPackInfo;
 
 final class FactionSpheres {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Epos.MODID, "dynamic/faction_spheres");
@@ -25,6 +27,7 @@ final class FactionSpheres {
     private static final int EDGE = 0xF0;
 
     private static RegistryAccess source;
+    private static Identifier land;
     private static Factions factions = new Factions(Map.of());
     private static CompletableFuture<int[]> painting;
     private static Factions chosen = factions;
@@ -37,9 +40,12 @@ final class FactionSpheres {
     static Factions factions() {
         var connection = Minecraft.getInstance().getConnection();
         RegistryAccess current = connection == null ? null : connection.registryAccess();
-        if (current != source) {
+        Identifier map = FullMapScreen.map();
+        if (current != source || !Objects.equals(map, land)) {
             source = current;
-            factions = current == null ? new Factions(Map.of()) : Factions.of(current);
+            land = map;
+            factions = current == null ? new Factions(Map.of())
+                    : Factions.of(current).within(name -> map == null || MapPackInfo.elsewhere(map, name));
             choose();
             painting = null;
             painted = null;

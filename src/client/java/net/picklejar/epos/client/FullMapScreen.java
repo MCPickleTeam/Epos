@@ -244,6 +244,10 @@ public class FullMapScreen extends Screen {
         return !MapExploration.NOWHERE.equals(land);
     }
 
+    static Identifier map() {
+        return mapped() ? map : null;
+    }
+
     private static void forget() {
         if (painting != null) {
             painting.join();

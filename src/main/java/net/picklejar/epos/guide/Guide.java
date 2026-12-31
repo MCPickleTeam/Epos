@@ -31,6 +31,7 @@ import net.picklejar.epos.Epos;
 import net.picklejar.epos.network.GuideS2C;
 import net.picklejar.epos.settings.Features;
 import net.picklejar.epos.skills.Skills;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class Guide {
     private record State(boolean skipped, Set<String> rewarded) {
@@ -105,9 +106,10 @@ public final class Guide {
         Hints.update(player);
         State state = player.getData(STATE.get());
         boolean tutorialOff = !Features.on(Features.Feature.GUIDE) || state.skipped();
+        boolean mapped = MappedLand.of(player.level().getServer()).isPresent();
         Map<String, List<Built>> chains = new LinkedHashMap<>();
         for (GuideQuest quest : GuideQuest.all()) {
-            if (quest.tutorial() && tutorialOff) {
+            if (quest.tutorial() && tutorialOff || quest.needsMap() && !mapped) {
                 continue;
             }
             List<GuideS2C.Step> steps = new ArrayList<>();

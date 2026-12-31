@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.function.Predicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -17,6 +18,12 @@ public record Factions(Map<Identifier, Faction> all) {
         registries.lookupOrThrow(Faction.REGISTRY).listElements()
                 .forEach(holder -> found.put(holder.key().identifier(), holder.value()));
         return new Factions(found);
+    }
+
+    public Factions within(Predicate<String> elsewhere) {
+        Map<Identifier, Faction> left = new TreeMap<>(all);
+        left.values().removeIf(faction -> !faction.lands().isEmpty() && faction.lands().stream().allMatch(elsewhere));
+        return new Factions(left);
     }
 
     public record Hold(Identifier id, Faction faction, double influence) {

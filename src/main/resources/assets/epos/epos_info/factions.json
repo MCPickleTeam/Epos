@@ -1,1 +1,1 @@
-{ "order": 70, "pages": [ { }, { }, { } ] }
+{ "order": 70, "needs_map": true, "pages": [ { }, { }, { } ] }

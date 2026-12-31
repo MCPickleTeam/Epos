@@ -27,7 +27,7 @@ public final class InfoChapters {
     public record Page(Picture picture, String text, Identifier recipe, String form) {
     }
 
-    public record Chapter(String id, String book, int order, String title, List<Page> pages) {
+    public record Chapter(String id, String book, int order, String title, List<Page> pages, boolean needsMap) {
     }
 
     private static volatile List<Chapter> all = List.of();
@@ -36,11 +36,11 @@ public final class InfoChapters {
     }
 
     public static List<Chapter> all() {
-        return all;
+        return FullMapScreen.mapped() ? all : all.stream().filter(chapter -> !chapter.needsMap()).toList();
     }
 
     public static Chapter get(String id) {
-        for (Chapter chapter : all) {
+        for (Chapter chapter : all()) {
             if (chapter.id().equals(id)) {
                 return chapter;
             }
@@ -93,7 +93,8 @@ public final class InfoChapters {
         }
         return new Chapter(id.toString(), json.has("book") ? Identifier.parse(json.get("book").getAsString()).toString() : DEFAULT_BOOK,
                 json.has("order") ? json.get("order").getAsInt() : 1000,
-                json.has("title") ? json.get("title").getAsString() : key(id, "title"), List.copyOf(pages));
+                json.has("title") ? json.get("title").getAsString() : key(id, "title"), List.copyOf(pages),
+                json.has("needs_map") && json.get("needs_map").getAsBoolean());
     }
 
     public static final class Loader extends SimplePreparableReloadListener<List<Chapter>> {
