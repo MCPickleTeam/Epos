@@ -556,7 +556,7 @@ public final class ModularTools {
             return false;
         }
         Module head = moduleIn(stack, "head");
-        return head != null && head.kind().equals("hammer");
+        return head != null && HeadKinds.of(head.kind()).hammer();
     }
 
     public static ItemStack remove(ItemStack tool, String slot, Consumer<ItemStack> old) {

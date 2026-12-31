@@ -20,6 +20,7 @@ A datapack can add its own the same way.
 A tool part is `smithing/modules/<name>.json`, its material `smithing/tool_materials/<name>.json`, a kind of head `smithing/kinds/<name>.json`,
 a place on the tool `smithing/slots/<name>.json`. A part that names something that is not there gets a line in the log with its file.
 `holds` in a kind says how the head sits: `eye`, `tang` or a word of your own. A part with the same `holds` fits it, a part with `any` fits every head.
+`"hammer": true` in a kind lets the tool work at the anvil and the benches. A hammer that is not assembled goes into the item tag `c:tools/hammer`.
 
 Lands work like that too: a landform is a density function in the tag `epos:relief_forms`, `epos/biome` gives a biome its ground and mixes
 landforms, `epos/biome_template` holds ready ones to build on, `epos/land` puts biomes on the map.

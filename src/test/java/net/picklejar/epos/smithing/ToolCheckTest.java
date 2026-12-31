@@ -89,6 +89,12 @@ class ToolCheckTest {
     }
 
     @Test
+    void onlyTheHammerForges() throws IOException {
+        assertEquals(List.of("hammer"), kinds().stream().filter(HeadKinds.Kind::hammer).map(HeadKinds.Kind::id).toList());
+        assertTrue(HeadKinds.parse("sledge", JsonParser.parseString("{\"hammer\":true}").getAsJsonObject()).hammer());
+    }
+
+    @Test
     void addonsBringTheirOwnHold() throws IOException {
         assertTrue(HeadKinds.fits("socket", "socket"));
         assertFalse(HeadKinds.fits("socket", "tang"));
