@@ -2,7 +2,7 @@
 
 # Epos
 
-**Version:** 0.7.8 | **Minecraft:** 26.1.2 | **Loader:** NeoForge
+**Version:** 0.7.9 | **Minecraft:** 26.1.2 | **Loader:** NeoForge
 
 Epos is a survival overhaul set in the Renaissance. It replaces vanilla combat and crafting with directional
 fighting and smithing done by hand, and adds Terrumbra, a world generated from its own map.
@@ -16,7 +16,7 @@ ideas from those same years of how it all could have been done.
 
 Needs NeoForge and Java 25. JEI is optional. Sodium is optional too, but recommended: forests and settlements draw faster with it.
 
-[Download](https://github.com/MCPickleTeam/Epos/releases) | [Discord](https://discord.gg/QtxgJPzduS) | [Configs and addons](docs/ADDONS.md) | [Issues](https://github.com/MCPickleTeam/Epos/issues)
+[Download](https://github.com/MCPickleTeam/Epos/releases) | [Discord](https://discord.gg/QtxgJPzduS) | [Configs and addons](docs/ADDONS.md) | [Addon template](https://github.com/MCPickleTeam/Epos-Addon-Template) | [Issues](https://github.com/MCPickleTeam/Epos/issues)
 
 ## Minecraft versions
 
@@ -25,6 +25,12 @@ Each Minecraft version has its own branch, and the default branch is the one we 
 | Minecraft | Loader | Branch | State |
 |---|---|---|---|
 | 26.1.2 | NeoForge | [`26.1`](https://github.com/MCPickleTeam/Epos/tree/26.1) | in development |
+
+## Addons
+
+Want to make your own ore, mob, weapon or a whole land instead of Terrumbra? Start from
+[Epos: Addon template](https://github.com/MCPickleTeam/Epos-Addon-Template), an almost empty mod with one example of each.
+Its README has the steps and the tips, and all the data formats are in [docs/ADDONS.md](docs/ADDONS.md).
 
 ## How it's made
 
