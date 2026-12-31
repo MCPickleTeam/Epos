@@ -1,0 +1,5 @@
+{
+  "settlements": [ "epos:graveluhn" ],
+  "buildings": [ "epos:barracks", "epos:manor", "epos:graveluhn_barracks" ],
+  "people": [ { "npc": "epos:graveluhn_watchman", "count": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 3 } } ]
+}

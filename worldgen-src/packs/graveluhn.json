@@ -1,0 +1,26 @@
+{
+  "pack": "Graveluhn",
+  "color": "#6A5E4C",
+  "terrain": "land",
+  "climate": { "temperature": 0.25, "downfall": 0.85 },
+  "ground": { "rock_layers": [
+    { "block": "epos:greywacke", "down_to": 10, "variation": 15, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:dark_slate", "down_to": -35, "variation": 15, "noise": "epos:terrumbra_rock" },
+    { "block": "minecraft:deepslate" } ] },
+  "biomes": {
+    "graveluhn": { "weight": 1, "template": "carpathians",
+      "ground": {
+        "strata": { "from": 40, "to": 260, "bands": [
+          { "block": "epos:greywacke", "thickness": 5 },
+          { "block": "epos:dark_slate", "thickness": 1 },
+          { "block": "epos:greywacke", "thickness": 3 },
+          { "block": "epos:dark_slate", "thickness": 2 } ] },
+        "patches": [
+        { "block": "minecraft:stone", "noise": "epos:terrumbra_surface_grain", "min_threshold": -1.0, "max_threshold": 1.0,
+          "min_neighbor_height_difference": 3 },
+        { "block": "minecraft:podzol", "noise": "epos:terrumbra_surface_variation", "min_threshold": 0.3, "max_threshold": 1.0,
+          "min_y": 106, "max_y": 148 },
+        { "block": "epos:greywacke_cobbled_mossy", "noise": "epos:terrumbra_surface_variation", "min_threshold": 0.75, "max_threshold": 1.0,
+          "min_y": 150 } ] } }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "epos:bandit",
+  "acts": {
+    "call": {
+      "type": "epos:call_gang",
+      "priority": 0,
+      "size": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+      },
+      "members": [
+        {
+          "data": "epos:bandit",
+          "weight": 1
+        }
+      ],
+      "near": 16,
+      "far": 28
+    }
+  }
+}

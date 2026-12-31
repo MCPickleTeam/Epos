@@ -1,0 +1,45 @@
+{
+  "quest": "epos:commoner_survival",
+  "tutorial": true,
+  "order": 60,
+  "info": "epos:workplace",
+  "reward": {
+    "skill": "craftsmanship",
+    "xp": 20
+  },
+  "steps": [
+    {
+      "advancement": "epos:guide/first_tools/first_axe",
+      "info": "epos:workplace#4"
+    },
+    {
+      "advancement": "epos:guide/first_tools/stump",
+      "info": "epos:forestry#2"
+    },
+    {
+      "advancement": "epos:guide/first_tools/boards",
+      "info": "epos:forestry#3"
+    },
+    {
+      "advancement": "epos:guide/first_tools/bench",
+      "info": "epos:workplace#0"
+    },
+    {
+      "advancement": "epos:guide/first_tools/patched",
+      "info": "epos:clothes#4"
+    },
+    {
+      "advancement": "epos:guide/first_tools/axe_head",
+      "info": "epos:workplace#5",
+      "parts": [
+        {
+          "text": "guide.epos.first_tools.axe_head.stuff"
+        }
+      ]
+    },
+    {
+      "advancement": "epos:guide/first_tools/axe",
+      "info": "epos:workplace#6"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "crafted": { "trigger": "epos:action", "conditions": { "action": "epos:crafted_axe" } },
+    "assembled": { "trigger": "epos:action", "conditions": { "action": "epos:assembled_axe" } }
+  },
+  "requirements": [ [ "crafted", "assembled" ] ]
+}

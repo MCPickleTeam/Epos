@@ -1,0 +1,1 @@
+{ "category": "epos:arms_and_tools", "implies": [ "epos:combo/war_hammer/normal", "epos:combo/war_hammer/long", "epos:part/lashing", "epos:part/wedge" ] }

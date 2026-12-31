@@ -1,0 +1,1 @@
+{ "type": "epos:disassemble", "when": { "work": "coif" }, "grants": [ "epos:armor/coif" ], "share": 0.6 }

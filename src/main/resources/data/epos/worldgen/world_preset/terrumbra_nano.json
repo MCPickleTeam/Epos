@@ -1,0 +1,29 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "layers": [],
+          "biome": "minecraft:the_void",
+          "features": false,
+          "lakes": false,
+          "structure_overrides": []
+        }
+      }
+    },
+    "epos:terrumbra": {
+      "type": "epos:terrumbra",
+      "generator": {
+        "type": "epos:terrumbra_surface",
+        "settings": "epos:terrumbra",
+        "biome_source": {
+          "type": "epos:map_biome_source",
+          "biomes": "#epos:terrumbra_biomes",
+          "map_size": 1
+        }
+      }
+    }
+  }
+}

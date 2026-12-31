@@ -1,0 +1,16 @@
+{
+  "pack": "Lantar Swamp",
+  "color": "#0F3B36",
+  "terrain": "land",
+  "variant_selection_scale_blocks": 256,
+  "climate": { "temperature": 0.25 },
+  "ground": { "rock_layers": [
+    { "block": "minecraft:clay", "down_to": 52, "variation": 5, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:greywacke", "down_to": 10, "variation": 15, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:dark_slate", "down_to": -40, "variation": 12, "noise": "epos:terrumbra_rock" },
+    { "block": "minecraft:deepslate" } ] },
+  "biomes": {
+    "lantar_swamp": { "weight": 4, "template": "swamp" },
+    "lantar_swamp_upland": { "weight": 1, "template": "swamp_upland" }
+  }
+}

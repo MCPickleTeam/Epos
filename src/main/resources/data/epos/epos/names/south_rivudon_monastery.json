@@ -1,0 +1,26 @@
+{
+  "title": "settlement.epos.south_rivudon_monastery.named",
+  "sign": [ "settlement.epos.south_rivudon_monastery.sign.1", "settlement.epos.south_rivudon_monastery.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.south_rivudon.root.dub",
+          "name.epos.south_rivudon.root.lip",
+          "name.epos.south_rivudon.root.brez",
+          "name.epos.south_rivudon.root.javor",
+          "name.epos.south_rivudon.root.jasen",
+          "name.epos.south_rivudon.root.buk",
+          "name.epos.south_rivudon.root.vrb",
+          "name.epos.south_rivudon.root.jedl",
+          "name.epos.south_rivudon.root.smrek",
+          "name.epos.south_rivudon.root.jels",
+          "name.epos.south_rivudon.root.hrab",
+          "name.epos.south_rivudon.root.klen"
+        ],
+        [ "name.epos.south_rivudon.end.ovec", "name.epos.south_rivudon.end.nik", "name.epos.south_rivudon.end.ova" ]
+      ],
+      "weight": 4
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "quest": "epos:commoner_survival",
+  "tutorial": true,
+  "order": 10,
+  "info": "epos:gathering",
+  "reward": { "skill": "vitality", "xp": 20 },
+  "steps": [
+    { "advancement": "epos:guide/underfoot/gather", "parts": [ { "criteria": [ "stick" ] }, { "criteria": [ "dried" ] } ] },
+    { "advancement": "epos:guide/underfoot/twine", "parts": [ { "criteria": [ "have" ] } ] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "pack": "The Hub",
+  "color": "#426F4C",
+  "terrain": "land",
+  "climate": { "temperature": 0.25 },
+  "flora": { "trees": { "birch": null, "maple": null,
+                        "cypress": { "species": "epos:cypress", "weight": 2 },
+                        "oak": { "species": "epos:oak", "weight": 2 },
+                        "olive": { "species": "epos:olive", "weight": 1 },
+                        "pine": { "species": "epos:pine", "weight": 2 } } },
+  "biomes": {
+    "the_hub": { "weight": 1, "template": "temperate" }
+  }
+}

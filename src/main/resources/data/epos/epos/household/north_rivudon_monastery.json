@@ -1,0 +1,19 @@
+{
+  "settlements": [
+    "epos:north_rivudon"
+  ],
+  "buildings": [
+    "epos:north_abbey_range",
+    "epos:north_cloister"
+  ],
+  "people": [
+    {
+      "npc": "epos:monk",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+      }
+    }
+  ]
+}

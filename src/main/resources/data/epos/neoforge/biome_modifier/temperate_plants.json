@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": { "type": "neoforge:and", "values": [ "#epos:has_river_banks", "#epos:temperate_lands" ] },
+  "features": [
+    "epos:understory",
+    "epos:nettles",
+    "epos:blackthorns",
+    "epos:raspberries",
+    "epos:pine_raspberries",
+    "epos:wild_strawberries",
+    "epos:wall_weeds",
+    "epos:ivy",
+    "epos:tree_lichen"
+  ],
+  "step": "vegetal_decoration"
+}

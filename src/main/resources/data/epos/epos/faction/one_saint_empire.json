@@ -1,0 +1,9 @@
+{
+  "name": { "translate": "faction.epos.one_saint_empire" },
+  "color": "#C9C2A5",
+  "lands": [ "One-Saint Empire" ],
+  "seats": [
+    { "x": 2295, "z": 1855, "radius": 200 },
+    { "x": 2330, "z": 1930, "radius": 145, "strength": 0.9 }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "settlement.epos.graveluhn_fort.named",
+  "sign": [ "settlement.epos.graveluhn_fort.sign.1", "settlement.epos.graveluhn_fort.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.graveluhn.root.fir",
+          "name.epos.graveluhn.root.bear",
+          "name.epos.graveluhn.root.sheep",
+          "name.epos.graveluhn.root.beech",
+          "name.epos.graveluhn.root.eagle",
+          "name.epos.graveluhn.root.juniper",
+          "name.epos.graveluhn.root.stone",
+          "name.epos.graveluhn.root.lynx",
+          "name.epos.graveluhn.root.cheese",
+          "name.epos.graveluhn.root.mist"
+        ],
+        [ "name.epos.graveluhn.end.ets", "name.epos.graveluhn.end.yn", "name.epos.graveluhn.end.ivka", "name.epos.graveluhn.end.ysko" ]
+      ],
+      "weight": 1
+    }
+  ]
+}

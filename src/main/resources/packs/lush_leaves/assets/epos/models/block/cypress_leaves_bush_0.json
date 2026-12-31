@@ -1,0 +1,1 @@
+{ "parent": "epos:block/bush_0", "textures": { "particle": "epos:block/cypress_leaves", "one": "epos:block/cypress_leaves_bush_0", "two": "epos:block/cypress_leaves_bush_1" } }

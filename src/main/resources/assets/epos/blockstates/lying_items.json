@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "epos:block/lying_items"
+    }
+  }
+}

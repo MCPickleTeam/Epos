@@ -1,0 +1,5 @@
+{
+  "texture": "epos:entity/blindling/marsh",
+  "climates": [ { "temperature": { "min": 0.4 }, "downfall": { "min": 0.75 } }, { "downfall": { "min": 0.88 } } ],
+  "priority": 1
+}

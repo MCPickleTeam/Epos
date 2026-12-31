@@ -1,0 +1,1 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" R ", "P P", "PPP"], "key": { "P": "epos:bronze_plate", "R": "epos:bronze_rod" }, "result": { "id": "epos:bronze_kettle", "count": 1 } }

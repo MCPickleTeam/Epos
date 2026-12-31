@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "epos:ternus_forest_steppe",
+    "epos:ternus_steppe",
+    "epos:ternus_ravines",
+    "epos:ternus_oak_forest",
+    "epos:rovenolth_forest",
+    "epos:rovenolth_larch_forest",
+    "epos:rovenolth_plains",
+    "epos:rovenolth_slopes",
+    "epos:rovenolth_escarpment",
+    "epos:antoiedu_lan_steppe",
+    "epos:antoiedu_lan_hills",
+    "epos:antoiedu_lan_dry_steppe",
+    "epos:hautar_cold_swamps",
+    "epos:hautar_cold_swamps_upland"
+  ]
+}

@@ -1,0 +1,1 @@
+{ "variants": { "tip=false": { "model": "epos:block/willow_strands" }, "tip=true": { "model": "epos:block/willow_strands_tip" } } }

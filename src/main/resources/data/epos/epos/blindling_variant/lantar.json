@@ -1,0 +1,5 @@
+{
+  "texture": "epos:entity/blindling/lantar",
+  "biomes": [ "epos:lantar_swamp", "epos:lantar_swamp_upland", "epos:lantar_dead_swamp", "epos:lantar_dead_swamp_upland" ],
+  "priority": 2
+}

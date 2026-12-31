@@ -1,0 +1,107 @@
+{
+  "behavior": "epos:peasant",
+  "faction": "epos:ternus",
+  "worth": 10,
+  "skill": "novice",
+  "health": 20,
+  "speed": 0.3,
+  "fears": {
+    "entities": [
+      "epos:blindling"
+    ],
+    "within": 14
+  },
+  "faces": {
+    "prefix": "epos:textures/entity/npc/face_",
+    "count": 16
+  },
+  "height": [
+    0.9,
+    1.04
+  ],
+  "palettes": {
+    "drab": [
+      "#6B4A2B",
+      "#4E5A3A",
+      "#5A2E2A",
+      "#7A6A4A",
+      "#2E3A4A",
+      "#6E6252",
+      "#5C4632",
+      "#AE8725"
+    ],
+    "linen": [
+      "#E4DCC4",
+      "#D8CCAE",
+      "#CFC3A0",
+      "#F0EAD8"
+    ],
+    "leather": [
+      "#4A3220",
+      "#5A3E26",
+      "#3A2618"
+    ]
+  },
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:linen_shirt",
+          "weight": 5,
+          "palette": "linen"
+        },
+        {
+          "item": "epos:wool_cotte",
+          "weight": 2,
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "trousers",
+      "options": [
+        {
+          "item": "epos:linen_trousers",
+          "weight": 3,
+          "palette": "linen"
+        },
+        {
+          "item": "epos:wool_hose",
+          "weight": 1,
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "shoes",
+      "chance": 0.75,
+      "options": [
+        {
+          "item": "epos:leather_shoes",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "socks",
+      "chance": 0.5,
+      "options": [
+        {
+          "item": "epos:foot_wraps",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.45,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    }
+  ]
+}

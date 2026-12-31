@@ -1,0 +1,16 @@
+{
+  "parent": "epos:resident",
+  "roams": 40,
+  "acts": {
+    "work": {
+      "type": "epos:visit_blocks",
+      "priority": 6,
+      "blocks": [
+        "minecraft:farmland",
+        "minecraft:composter",
+        "minecraft:hay_block"
+      ],
+      "within": 20
+    }
+  }
+}

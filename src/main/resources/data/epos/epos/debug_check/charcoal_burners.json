@@ -1,0 +1,17 @@
+{
+  "commands" : [
+    "time set day",
+    "epos debug tp place epos:charcoal_burners"
+  ],
+  "steps" : [
+    {
+      "translate" : "check.epos.charcoal_burners.1"
+    },
+    {
+      "translate" : "check.epos.charcoal_burners.2"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.charcoal_burners"
+  }
+}

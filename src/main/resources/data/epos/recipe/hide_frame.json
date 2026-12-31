@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TST",
+    "S S",
+    "TST"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "T": "epos:fiber_twine"
+  },
+  "result": {
+    "id": "epos:hide_frame",
+    "count": 1
+  }
+}

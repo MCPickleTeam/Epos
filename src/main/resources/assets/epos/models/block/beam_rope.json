@@ -1,0 +1,11 @@
+{
+  "textures": { "particle": "epos:block/beam_rope", "rope": "epos:block/beam_rope_band" },
+  "elements": [
+    { "from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+      "north": { "uv": [0, 0, 16, 16], "texture": "#rope", "cullface": "north" },
+      "south": { "uv": [0, 0, 16, 16], "texture": "#rope", "cullface": "south" },
+      "east": { "uv": [0, 0, 16, 16], "texture": "#rope", "cullface": "east" },
+      "west": { "uv": [0, 0, 16, 16], "texture": "#rope", "cullface": "west" }
+    } }
+  ]
+}

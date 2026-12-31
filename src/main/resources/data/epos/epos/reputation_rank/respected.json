@@ -1,0 +1,14 @@
+{
+  "name": {
+    "translate": "reputation.epos.rank.respected"
+  },
+  "from": 50,
+  "greetings": [
+    {
+      "translate": "reputation.epos.greeting.respected.1"
+    },
+    {
+      "translate": "reputation.epos.greeting.respected.2"
+    }
+  ]
+}

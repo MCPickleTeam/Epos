@@ -1,0 +1,140 @@
+{
+  "common": true,
+  "weight": 5,
+  "layouts": [
+    {
+      "weight": 3,
+      "data": {
+        "sunk": 1,
+        "key": {
+          "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_stairs", "Properties": { "facing": "east", "half": "bottom" } } } },
+          "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_stairs", "Properties": { "facing": "west", "half": "bottom" } } } },
+          "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_slab", "Properties": { "type": "bottom" } } } },
+          "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:brown_wool" } } },
+          "E": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 3, "data": { "Name": "minecraft:coarse_dirt" } },
+                { "weight": 1, "data": { "Name": "minecraft:dirt_path" } },
+                { "weight": 2, "data": { "Name": "minecraft:grass_block" } }
+              ]
+            }
+          },
+          "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "foot" } } } },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "head" } } } },
+          "H": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } },
+          "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_stool" } } }
+        },
+        "layers": [
+          [ "  E", " E E", "", "", "", "" ],
+          [ "A   B", "A   B", "A   B", "AF IB", "AG HB", "ADDDB" ],
+          [ " A B", " A B", " A B", " A B", " A B", " ADB" ],
+          [ "  C", "  C", "  C", "  C", "  C", "  C" ]
+        ]
+      }
+    },
+    {
+      "weight": 2,
+      "data": {
+        "sunk": 1,
+        "key": {
+          "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:light_gray_wool_stairs", "Properties": { "facing": "east", "half": "bottom" } } } },
+          "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:light_gray_wool_stairs", "Properties": { "facing": "west", "half": "bottom" } } } },
+          "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:light_gray_wool_slab", "Properties": { "type": "bottom" } } } },
+          "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:light_gray_wool" } } },
+          "E": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 3, "data": { "Name": "minecraft:coarse_dirt" } },
+                { "weight": 1, "data": { "Name": "minecraft:dirt_path" } },
+                { "weight": 2, "data": { "Name": "minecraft:grass_block" } }
+              ]
+            }
+          },
+          "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "foot" } } } },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "head" } } } },
+          "H": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } },
+          "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_stool" } } }
+        },
+        "layers": [
+          [ "  E", " E E", "", "", "", "" ],
+          [ "A   B", "A   B", "A   B", "AF IB", "AG HB", "ADDDB" ],
+          [ " A B", " A B", " A B", " A B", " A B", " ADB" ],
+          [ "  C", "  C", "  C", "  C", "  C", "  C" ]
+        ]
+      }
+    },
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "key": {
+          "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_stairs", "Properties": { "facing": "east", "half": "bottom" } } } },
+          "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_stairs", "Properties": { "facing": "west", "half": "bottom" } } } },
+          "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_slab", "Properties": { "type": "bottom" } } } },
+          "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_stairs", "Properties": { "facing": "east", "half": "bottom" } } } },
+          "E": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_stairs", "Properties": { "facing": "west", "half": "bottom" } } } },
+          "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_slab", "Properties": { "type": "bottom" } } } },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:brown_wool" } } },
+          "H": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 3, "data": { "Name": "minecraft:coarse_dirt" } },
+                { "weight": 1, "data": { "Name": "minecraft:dirt_path" } },
+                { "weight": 2, "data": { "Name": "minecraft:grass_block" } }
+              ]
+            }
+          },
+          "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "foot" } } } },
+          "J": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "head" } } } },
+          "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } },
+          "L": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_stool" } } }
+        },
+        "layers": [
+          [ "  H", " H H", "", "", "", "" ],
+          [ "A   B", "D   E", "A   B", "DI LE", "AJ KB", "DGGGE" ],
+          [ " A B", " D E", " A B", " D E", " A B", " DGE" ],
+          [ "  C", "  F", "  C", "  F", "  C", "  F" ]
+        ]
+      }
+    },
+    {
+      "weight": 2,
+      "data": {
+        "sunk": 1,
+        "key": {
+          "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:orange_wool_stairs", "Properties": { "facing": "east", "half": "bottom" } } } },
+          "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:orange_wool_stairs", "Properties": { "facing": "west", "half": "bottom" } } } },
+          "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:orange_wool_slab", "Properties": { "type": "bottom" } } } },
+          "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_stairs", "Properties": { "facing": "east", "half": "bottom" } } } },
+          "E": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_stairs", "Properties": { "facing": "west", "half": "bottom" } } } },
+          "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brown_wool_slab", "Properties": { "type": "bottom" } } } },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:orange_wool" } } },
+          "H": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 3, "data": { "Name": "minecraft:coarse_dirt" } },
+                { "weight": 1, "data": { "Name": "minecraft:dirt_path" } },
+                { "weight": 2, "data": { "Name": "minecraft:grass_block" } }
+              ]
+            }
+          },
+          "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "foot" } } } },
+          "J": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "head" } } } },
+          "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } },
+          "L": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_stool" } } }
+        },
+        "layers": [
+          [ "  H", " H H", "", "", "", "" ],
+          [ "A   B", "D   E", "A   B", "DI LE", "AJ KB", "DGGGE" ],
+          [ " A B", " D E", " A B", " D E", " A B", " DGE" ],
+          [ "  C", "  F", "  C", "  F", "  C", "  F" ]
+        ]
+      }
+    }
+  ]
+}

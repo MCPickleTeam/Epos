@@ -1,0 +1,14 @@
+{
+  "pack": "One-Saint Empire",
+  "color": "#3C8149",
+  "terrain": "land",
+  "climate": { "temperature": 0.25 },
+  "ground": { "rock_layers": [
+    { "block": "epos:limestone", "down_to": 35, "variation": 15, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:alabaster_block", "down_to": 5, "variation": 12, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:gneiss", "down_to": -45, "variation": 12, "noise": "epos:terrumbra_rock" },
+    { "block": "minecraft:deepslate" } ] },
+  "biomes": {
+    "one_saint_empire": { "weight": 1, "template": "temperate" }
+  }
+}

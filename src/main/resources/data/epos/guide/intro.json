@@ -1,0 +1,10 @@
+{
+  "quest": "epos:commoner_survival",
+  "tutorial": true,
+  "order": 5,
+  "info": "epos:intro",
+  "steps": [
+    { "advancement": "epos:guide/intro/book" },
+    { "advancement": "epos:guide/intro/quests" }
+  ]
+}

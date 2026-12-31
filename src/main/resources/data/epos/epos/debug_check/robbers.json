@@ -1,0 +1,20 @@
+{
+  "commands": [
+    "time set day",
+    "epos debug tp place epos:robber_camp random"
+  ],
+  "steps": [
+    {
+      "translate": "check.epos.robbers.1"
+    },
+    {
+      "translate": "check.epos.robbers.2"
+    },
+    {
+      "translate": "check.epos.robbers.3"
+    }
+  ],
+  "title": {
+    "translate": "check.epos.robbers"
+  }
+}

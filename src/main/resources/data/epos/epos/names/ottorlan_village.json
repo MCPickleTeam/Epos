@@ -1,0 +1,49 @@
+{
+  "title": "settlement.epos.ottorlan_village.named",
+  "sign": [ "settlement.epos.ottorlan_village.sign.1", "settlement.epos.ottorlan_village.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.ottorlan.root.raven",
+          "name.epos.ottorlan.root.alder",
+          "name.epos.ottorlan.root.iron",
+          "name.epos.ottorlan.root.forest",
+          "name.epos.ottorlan.root.wolf",
+          "name.epos.ottorlan.root.lime",
+          "name.epos.ottorlan.root.ash",
+          "name.epos.ottorlan.root.otter",
+          "name.epos.ottorlan.root.smith",
+          "name.epos.ottorlan.root.birch"
+        ],
+        [ "name.epos.ottorlan.end.owice", "name.epos.ottorlan.end.nik", "name.epos.ottorlan.end.ow", "name.epos.ottorlan.end.ica" ]
+      ],
+      "weight": 5
+    },
+    {
+      "data": [
+        [
+          "name.epos.ottorlan.trait.upper",
+          "name.epos.ottorlan.trait.lower",
+          "name.epos.ottorlan.trait.new",
+          "name.epos.ottorlan.trait.old",
+          "name.epos.ottorlan.trait.great",
+          "name.epos.ottorlan.trait.little",
+          "name.epos.ottorlan.trait.white",
+          "name.epos.ottorlan.trait.black",
+          "name.epos.ottorlan.trait.long",
+          "name.epos.ottorlan.trait.stony"
+        ],
+        [
+          "name.epos.ottorlan.place.forge",
+          "name.epos.ottorlan.place.hut",
+          "name.epos.ottorlan.place.cave",
+          "name.epos.ottorlan.place.clearing",
+          "name.epos.ottorlan.place.pit",
+          "name.epos.ottorlan.place.cliff"
+        ]
+      ],
+      "weight": 4
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+name: Crash
+description: The game or the server closes or does not start.
+labels: [bug, crash]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What were you doing?
+      description: What happened right before the crash, and whether it happens every time.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Crash report
+      description: Drag the newest file from the crash-reports folder here. If there is none, add logs/latest.log.
+    validations:
+      required: true
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options:
+        - 26.1.2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Epos version
+      description: It is shown in the Mods list and in the file name.
+      placeholder: "0.7.1"
+    validations:
+      required: true
+  - type: input
+    id: neoforge
+    attributes:
+      label: NeoForge version
+      placeholder: "26.1.2.128"
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Server
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Name the mods or the modpack you play with, and whether it also happens without them.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I use the latest version of Epos.
+          required: true
+        - label: I looked through the open issues and this one is not there yet.
+          required: true

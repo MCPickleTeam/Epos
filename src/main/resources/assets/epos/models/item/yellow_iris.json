@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "epos:block/yellow_iris", "layer1": "epos:block/yellow_iris_detail" } }

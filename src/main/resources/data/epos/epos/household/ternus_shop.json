@@ -1,0 +1,20 @@
+{
+  "settlements": [
+    "epos:ternus"
+  ],
+  "buildings": [
+    "epos:merchant",
+    "epos:tavern"
+  ],
+  "people": [
+    {
+      "npc": "epos:ternus_trader",
+      "count": 1
+    },
+    {
+      "npc": "epos:ternus_peasant",
+      "count": 1,
+      "chance": 0.4
+    }
+  ]
+}

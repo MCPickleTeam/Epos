@@ -1,0 +1,4 @@
+{ "variants": {
+  "half=lower": { "model": "epos:block/low_tall_grass_bottom" },
+  "half=upper": { "model": "epos:block/low_tall_grass_top" }
+} }

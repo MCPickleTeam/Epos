@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "epos:graveluhn",
+    "epos:garnnoir_lan",
+    "epos:garnnoir_lan_larch_forest",
+    "epos:garnnoir_lan_slopes",
+    "epos:garnnoir_lan_escarpment",
+    "epos:garnnoir_lan_glade",
+    "epos:antoie_alt_steppe",
+    "epos:antoie_alt_meadows",
+    "epos:antoie_alt_groves",
+    "epos:kamerlan_hills",
+    "epos:kamerlan_lowland",
+    "epos:kamerlan_forest",
+    "epos:kamerlan_karst",
+    "epos:one_saint_empire",
+    "epos:lantar_swamp",
+    "epos:lantar_swamp_upland",
+    "epos:lamards_plavni",
+    "epos:lamards_channels",
+    "epos:lamards_willow_islands",
+    "epos:lamards_meadows",
+    "epos:pughan_khaz_steppes",
+    "epos:sokhmar"
+  ]
+}

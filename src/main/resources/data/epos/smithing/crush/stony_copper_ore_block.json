@@ -1,0 +1,1 @@
+{ "block": "epos:stony_copper_ore_block", "strikes": 5, "drops": [ { "item": "epos:stony_copper_ore", "count": 3 }, { "item": "epos:stony_copper_ore", "chance": 0.5 }, { "item": "epos:small_stony_copper_ore", "count": 2, "chance": 0.5 } ] }

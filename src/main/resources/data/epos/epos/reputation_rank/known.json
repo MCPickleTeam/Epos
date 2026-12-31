@@ -1,0 +1,14 @@
+{
+  "name": {
+    "translate": "reputation.epos.rank.known"
+  },
+  "from": 20,
+  "greetings": [
+    {
+      "translate": "reputation.epos.greeting.known.1"
+    },
+    {
+      "translate": "reputation.epos.greeting.known.2"
+    }
+  ]
+}

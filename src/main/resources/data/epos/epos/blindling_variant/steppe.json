@@ -1,0 +1,5 @@
+{
+  "texture": "epos:entity/blindling/steppe",
+  "climates": [ { "temperature": { "min": 0.5, "max": 0.99 }, "downfall": { "max": 0.45 } } ],
+  "priority": 1
+}

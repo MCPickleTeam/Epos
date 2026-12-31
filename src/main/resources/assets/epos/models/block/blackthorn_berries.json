@@ -1,0 +1,1 @@
+{ "parent": "epos:block/berries_on_leaves", "textures": { "particle": "minecraft:block/dark_oak_leaves", "berries": "epos:block/blackthorn_detail" } }

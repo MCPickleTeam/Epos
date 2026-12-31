@@ -1,0 +1,10 @@
+{
+  "pack": "Pughan Khaz Hills",
+  "color": "#8F8130",
+  "terrain": "land",
+  "climate": { "temperature": 0.25 },
+  "biomes": {
+    "pughan_khaz_hills": { "weight": 1, "template": "hills",
+      "variants": { "large": [["forested_hills", 1], ["mossy_boulders", 1]] } }
+  }
+}

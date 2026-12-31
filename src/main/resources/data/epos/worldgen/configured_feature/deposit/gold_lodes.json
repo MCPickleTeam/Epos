@@ -1,0 +1,35 @@
+{
+  "type": "epos:deposit",
+  "config": {
+    "shape": "lode",
+    "ore": "minecraft:gold_ore",
+    "hosts": [
+      "epos:dark_slate",
+      "epos:greywacke",
+      "epos:gneiss",
+      "epos:grey_granite",
+      "minecraft:granite",
+      "minecraft:deepslate"
+    ],
+    "salt": 7192,
+    "spacing": 52,
+    "chance": 0.06,
+    "lands": [
+      {
+        "biomes": "#epos:ore_land/gold_lodes",
+        "chance": 0.55,
+        "great_chance": 0.3
+      }
+    ],
+    "min_y": -55,
+    "max_y": 30,
+    "reach": 75,
+    "rise": 48,
+    "thickness": 2.3,
+    "beds": 3,
+    "density": 0.4,
+    "rich_share": 0.35,
+    "belt": 3000,
+    "trace": "epos:small_stony_gold_ore"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "kinds": {
+    "axe": 3,
+    "hatchet": 3,
+    "cudgel": 2
+  },
+  "metals": {
+    "rusty_iron": 3,
+    "iron": 3
+  },
+  "parts": {
+    "handle": {
+      "items": {
+        "minecraft:stick": 1
+      }
+    },
+    "binding": {
+      "items": {
+        "epos:wedge": 3,
+        "epos:iron_nails": 3
+      }
+    },
+    "wrap": {
+      "chance": 0.4,
+      "items": {
+        "minecraft:leather": 1
+      }
+    }
+  },
+  "quality": [
+    8,
+    28
+  ],
+  "worn": [
+    0.3,
+    0.7
+  ]
+}

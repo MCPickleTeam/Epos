@@ -1,0 +1,18 @@
+name: Suggestion
+description: An idea for the mod or for the world of Terrumbra.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should be in the game and how it should work.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What it would change for the player.
+    validations:
+      required: false

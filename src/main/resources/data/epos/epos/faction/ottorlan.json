@@ -1,0 +1,11 @@
+{
+  "name": { "translate": "faction.epos.ottorlan" },
+  "color": "#355E3B",
+  "lands": [ "Ottorlan" ],
+  "seats": [
+    { "x": 1620, "z": 1585, "radius": 65 }
+  ],
+  "relations": {
+    "epos:moremia": "ally"
+  }
+}

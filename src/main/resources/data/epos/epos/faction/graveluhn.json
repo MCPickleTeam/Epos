@@ -1,0 +1,8 @@
+{
+  "name": { "translate": "faction.epos.graveluhn" },
+  "color": "#6E8FB0",
+  "lands": [ "Graveluhn" ],
+  "seats": [
+    { "x": 1843, "z": 1490, "radius": 80 }
+  ]
+}

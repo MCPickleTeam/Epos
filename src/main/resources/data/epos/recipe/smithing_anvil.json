@@ -1,0 +1,1 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SSS", " T ", "TTT"], "key": { "S": ["minecraft:smooth_stone", "epos:limestone", "epos:grey_granite", "epos:gneiss", "epos:buff_sandstone", "epos:greywacke", "epos:dark_slate", "epos:shell_limestone"], "T": "#minecraft:stone_tool_materials" }, "result": { "id": "epos:smithing_anvil", "count": 1 } }

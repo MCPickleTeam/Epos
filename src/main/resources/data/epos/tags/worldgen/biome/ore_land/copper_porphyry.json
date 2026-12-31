@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "epos:kamerlan_hills",
+    "epos:kamerlan_lowland",
+    "epos:kamerlan_forest",
+    "epos:kamerlan_karst",
+    "epos:south_rivudon_steppe",
+    "epos:south_rivudon_meadows",
+    "epos:south_rivudon_slopes",
+    "epos:south_rivudon_woods",
+    "epos:rovenolth_forest",
+    "epos:rovenolth_larch_forest",
+    "epos:rovenolth_plains",
+    "epos:rovenolth_slopes",
+    "epos:rovenolth_escarpment",
+    "epos:krovmar_mountains",
+    "epos:krovmar_peaks"
+  ]
+}

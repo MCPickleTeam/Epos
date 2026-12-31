@@ -1,0 +1,19 @@
+{
+  "parent": "epos:neutral",
+  "acts": {
+    "hunt_players": {
+      "type": "epos:hunt_players",
+      "priority": 2
+    },
+    "hunt_enemies": {
+      "type": "epos:hunt_enemies",
+      "priority": 3
+    },
+    "keep_near_home": {
+      "type": "epos:keep_near_home",
+      "priority": 5
+    }
+  },
+  "roams": 16,
+  "chases": 64
+}

@@ -1,0 +1,17 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "epos:almis_eye_mountains",
+    "epos:aramar_mountains",
+    "epos:crag_heights",
+    "epos:dry_mountain",
+    "epos:ichomar_mountains",
+    "epos:isfal_crag_mountains",
+    "epos:krovmar_mountains",
+    "epos:krovmar_peaks",
+    "epos:lyrmar_mountains",
+    "epos:xarimar_mountains"
+  ],
+  "features": "minecraft:ore_emerald",
+  "step": "underground_structures"
+}

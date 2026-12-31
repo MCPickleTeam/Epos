@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#epos:has_ground_litter",
+  "features": [ "epos:pebbles", "epos:loose_flint", "epos:loose_sticks" ],
+  "step": "vegetal_decoration"
+}

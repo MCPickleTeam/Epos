@@ -1,0 +1,11 @@
+{
+  "name": { "translate": "faction.epos.black_lanat" },
+  "color": "#2E2A2A",
+  "lands": [ "Baron Lanat" ],
+  "seats": [
+    { "x": 1655, "z": 1850, "radius": 140 }
+  ],
+  "relations": {
+    "epos:ternus": "enemy"
+  }
+}

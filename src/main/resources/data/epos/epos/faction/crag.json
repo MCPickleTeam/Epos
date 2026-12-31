@@ -1,0 +1,8 @@
+{
+  "name": { "translate": "faction.epos.crag" },
+  "color": "#B9B37A",
+  "lands": [ "Crag" ],
+  "seats": [
+    { "x": 2527, "z": 1568, "radius": 118 }
+  ]
+}

@@ -1,0 +1,1 @@
+{ "type": "epos:vat", "fluid": { "ingredient": "minecraft:water", "amount": 1000 }, "items": [ { "ingredient": "#epos:bark", "count": 6 } ], "result_fluid": { "id": "epos:tannin", "amount": 1000 }, "seconds": 1200 }

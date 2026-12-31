@@ -1,0 +1,4 @@
+{
+  "type": "epos:water_plant_patch",
+  "config": { "state": { "Name": "epos:bulrush" } }
+}

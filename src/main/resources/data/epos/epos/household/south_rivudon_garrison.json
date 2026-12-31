@@ -1,0 +1,19 @@
+{
+  "settlements": [
+    "epos:south_rivudon"
+  ],
+  "buildings": [
+    "epos:castle",
+    "epos:command_tent"
+  ],
+  "people": [
+    {
+      "npc": "epos:south_rivudon_warrior",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+      }
+    }
+  ]
+}

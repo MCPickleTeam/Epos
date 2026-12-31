@@ -1,0 +1,1 @@
+{ "type": "epos:disassemble", "when": { "work": "brigandine" }, "grants": [ "epos:armor/brigandine" ], "share": 0.6 }

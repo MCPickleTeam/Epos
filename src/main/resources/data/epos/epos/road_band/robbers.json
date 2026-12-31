@@ -1,0 +1,26 @@
+{
+  "size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 1,
+    "max_inclusive": 3
+  },
+  "members": [
+    {
+      "data": "epos:bandit",
+      "weight": 5
+    },
+    {
+      "data": "epos:bandit_chief",
+      "weight": 1
+    }
+  ],
+  "every": 90,
+  "chance": {
+    "calm": 0.03,
+    "wild": 0.45
+  },
+  "near": 40,
+  "far": 80,
+  "crowd": 3,
+  "settlements": 48
+}

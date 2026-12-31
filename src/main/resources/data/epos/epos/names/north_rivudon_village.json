@@ -1,0 +1,73 @@
+{
+  "title": "settlement.epos.north_rivudon_village.named",
+  "sign": [ "settlement.epos.north_rivudon_village.sign.1", "settlement.epos.north_rivudon_village.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.north_rivudon.root.oak",
+          "name.epos.north_rivudon.root.willow",
+          "name.epos.north_rivudon.root.lime",
+          "name.epos.north_rivudon.root.birch",
+          "name.epos.north_rivudon.root.apple",
+          "name.epos.north_rivudon.root.pine",
+          "name.epos.north_rivudon.root.alder",
+          "name.epos.north_rivudon.root.hornbeam",
+          "name.epos.north_rivudon.root.ash",
+          "name.epos.north_rivudon.root.maple",
+          "name.epos.north_rivudon.root.reed",
+          "name.epos.north_rivudon.root.stone"
+        ],
+        [ "name.epos.north_rivudon.end.ica", "name.epos.north_rivudon.end.ice", "name.epos.north_rivudon.end.ik" ]
+      ],
+      "weight": 5
+    },
+    {
+      "data": [
+        [
+          "name.epos.north_rivudon.trait.great",
+          "name.epos.north_rivudon.trait.little",
+          "name.epos.north_rivudon.trait.old",
+          "name.epos.north_rivudon.trait.new",
+          "name.epos.north_rivudon.trait.white",
+          "name.epos.north_rivudon.trait.black",
+          "name.epos.north_rivudon.trait.dry",
+          "name.epos.north_rivudon.trait.long",
+          "name.epos.north_rivudon.trait.high",
+          "name.epos.north_rivudon.trait.red",
+          "name.epos.north_rivudon.trait.burnt",
+          "name.epos.north_rivudon.trait.empty"
+        ],
+        [
+          "name.epos.north_rivudon.place.wola",
+          "name.epos.north_rivudon.place.gora",
+          "name.epos.north_rivudon.place.dabrowa",
+          "name.epos.north_rivudon.place.wies",
+          "name.epos.north_rivudon.place.laka",
+          "name.epos.north_rivudon.place.studnia",
+          "name.epos.north_rivudon.place.skala",
+          "name.epos.north_rivudon.place.grobla"
+        ]
+      ],
+      "weight": 5
+    },
+    {
+      "data": [
+        [
+          "name.epos.north_rivudon.lord.radom",
+          "name.epos.north_rivudon.lord.kazimierz",
+          "name.epos.north_rivudon.lord.stanislaw",
+          "name.epos.north_rivudon.lord.tomasz",
+          "name.epos.north_rivudon.lord.wladyslaw",
+          "name.epos.north_rivudon.lord.boleslaw",
+          "name.epos.north_rivudon.lord.jan",
+          "name.epos.north_rivudon.lord.zbigniew",
+          "name.epos.north_rivudon.lord.jaroslaw",
+          "name.epos.north_rivudon.lord.mikolaj"
+        ],
+        [ "name.epos.north_rivudon.lordly.ow" ]
+      ],
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{ "order": 55, "pages": [ { "recipe": "epos:brushwood" }, { "recipe": "epos:fire_drill" }, { "picture": "epos:book/fire_1", "frames": 3, "frame_time": 8 }, { "picture": "epos:book/fire_0", "frames": 2, "frame_time": 16 }, { "picture": "epos:book/fire_2", "frames": 3, "frame_time": 12 }, { }, { }, { }, { } ] }

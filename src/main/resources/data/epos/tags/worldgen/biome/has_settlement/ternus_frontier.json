@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "epos:baron_lanat_hills",
+    "epos:baron_lanat_pinewoods",
+    "epos:rovenolth_plains",
+    "epos:rovenolth_forest",
+    "epos:rovenolth_larch_forest",
+    "epos:antoiedu_lan_steppe",
+    "epos:antoie_alt_steppe",
+    "epos:antoie_alt_meadows"
+  ]
+}

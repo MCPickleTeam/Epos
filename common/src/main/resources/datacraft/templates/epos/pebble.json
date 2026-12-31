@@ -1,0 +1,41 @@
+{
+  "assets": {
+    "blockstates/{id}.json": { "multipart": [
+  { "when": { "snowy": "true" }, "apply": { "model": "minecraft:block/snow_height2" } },
+  { "when": { "facing": "north" }, "apply": { "model": "epos:block/{id}_1" } },
+  { "when": { "facing": "east" }, "apply": { "model": "epos:block/{id}_1", "y": 90 } },
+  { "when": { "facing": "south" }, "apply": { "model": "epos:block/{id}_1", "y": 180 } },
+  { "when": { "facing": "west" }, "apply": { "model": "epos:block/{id}_1", "y": 270 } },
+  { "when": { "facing": "north", "segment_amount": "2|3|4" }, "apply": { "model": "epos:block/{id}_2" } },
+  { "when": { "facing": "east", "segment_amount": "2|3|4" }, "apply": { "model": "epos:block/{id}_2", "y": 90 } },
+  { "when": { "facing": "south", "segment_amount": "2|3|4" }, "apply": { "model": "epos:block/{id}_2", "y": 180 } },
+  { "when": { "facing": "west", "segment_amount": "2|3|4" }, "apply": { "model": "epos:block/{id}_2", "y": 270 } },
+  { "when": { "facing": "north", "segment_amount": "3|4" }, "apply": { "model": "epos:block/{id}_3" } },
+  { "when": { "facing": "east", "segment_amount": "3|4" }, "apply": { "model": "epos:block/{id}_3", "y": 90 } },
+  { "when": { "facing": "south", "segment_amount": "3|4" }, "apply": { "model": "epos:block/{id}_3", "y": 180 } },
+  { "when": { "facing": "west", "segment_amount": "3|4" }, "apply": { "model": "epos:block/{id}_3", "y": 270 } },
+  { "when": { "facing": "north", "segment_amount": "4" }, "apply": { "model": "epos:block/{id}_4" } },
+  { "when": { "facing": "east", "segment_amount": "4" }, "apply": { "model": "epos:block/{id}_4", "y": 90 } },
+  { "when": { "facing": "south", "segment_amount": "4" }, "apply": { "model": "epos:block/{id}_4", "y": 180 } },
+  { "when": { "facing": "west", "segment_amount": "4" }, "apply": { "model": "epos:block/{id}_4", "y": 270 } }
+] },
+    "models/block/{id}_1.json": { "parent": "epos:block/template_pebble_1", "textures": { "t": "{texture}" } },
+    "models/block/{id}_2.json": { "parent": "epos:block/template_pebble_2", "textures": { "t": "{texture}" } },
+    "models/block/{id}_3.json": { "parent": "epos:block/template_pebble_3", "textures": { "t": "{texture}" } },
+    "models/block/{id}_4.json": { "parent": "epos:block/template_pebble_4", "textures": { "t": "{texture}" } },
+    "models/item/{id}.json": { "parent": "minecraft:item/generated", "textures": { "layer0": "epos:item/{id}" } },
+    "items/{id}.json": { "model": { "type": "minecraft:model", "model": "epos:item/{id}" } }
+  },
+  "data": {
+    "loot_table/blocks/{id}.json": {
+  "type": "minecraft:block",
+  "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "epos:{id}", "functions": [
+        { "function": "minecraft:set_count", "count": 2, "conditions": [ { "condition": "minecraft:block_state_property", "block": "epos:{id}", "properties": { "segment_amount": "2" } } ] },
+        { "function": "minecraft:set_count", "count": 3, "conditions": [ { "condition": "minecraft:block_state_property", "block": "epos:{id}", "properties": { "segment_amount": "3" } } ] },
+        { "function": "minecraft:set_count", "count": 4, "conditions": [ { "condition": "minecraft:block_state_property", "block": "epos:{id}", "properties": { "segment_amount": "4" } } ] },
+        { "function": "minecraft:explosion_decay" }
+      ] } ] } ]
+},
+    "recipe/{stone}_from_pebbles.json": { "type": "minecraft:crafting_shaped", "category": "building", "pattern": ["PPP", "PPP", "PPP"], "key": { "P": "{ns}:{id}" }, "result": { "id": "{base}", "count": 1 } }
+  }
+}

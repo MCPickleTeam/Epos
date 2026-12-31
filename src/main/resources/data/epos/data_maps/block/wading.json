@@ -1,0 +1,6 @@
+{
+  "values": {
+    "#minecraft:leaves": { "walk": 0.5, "fall": 0.92, "climb": 0.7, "stamina_walk": 1.5, "stamina_climb": 12 },
+    "epos:quagmire": { "walk": 0.25, "fall": 0.2, "climb": 0.4, "stamina_walk": 5, "stamina_climb": 16 }
+  }
+}

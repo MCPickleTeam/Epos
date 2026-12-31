@@ -1,0 +1,48 @@
+{
+  "title": "settlement.epos.ottorlan_church_hamlet.named",
+  "sign": [ "settlement.epos.ottorlan_church_hamlet.sign.1", "settlement.epos.ottorlan_church_hamlet.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.ottorlan.kin.slezak",
+          "name.epos.ottorlan.kin.kaluza",
+          "name.epos.ottorlan.kin.gorny",
+          "name.epos.ottorlan.kin.skiba",
+          "name.epos.ottorlan.kin.kubica",
+          "name.epos.ottorlan.kin.wieczorek",
+          "name.epos.ottorlan.kin.szymik",
+          "name.epos.ottorlan.kin.piecha",
+          "name.epos.ottorlan.kin.koziol",
+          "name.epos.ottorlan.kin.hanke"
+        ]
+      ],
+      "weight": 3
+    },
+    {
+      "data": [
+        [
+          "name.epos.ottorlan.trait.upper",
+          "name.epos.ottorlan.trait.lower",
+          "name.epos.ottorlan.trait.new",
+          "name.epos.ottorlan.trait.old",
+          "name.epos.ottorlan.trait.great",
+          "name.epos.ottorlan.trait.little",
+          "name.epos.ottorlan.trait.white",
+          "name.epos.ottorlan.trait.black",
+          "name.epos.ottorlan.trait.long",
+          "name.epos.ottorlan.trait.stony"
+        ],
+        [
+          "name.epos.ottorlan.place.forge",
+          "name.epos.ottorlan.place.hut",
+          "name.epos.ottorlan.place.cave",
+          "name.epos.ottorlan.place.clearing",
+          "name.epos.ottorlan.place.pit",
+          "name.epos.ottorlan.place.cliff"
+        ]
+      ],
+      "weight": 2
+    }
+  ]
+}

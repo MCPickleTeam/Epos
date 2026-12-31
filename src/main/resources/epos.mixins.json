@@ -1,0 +1,48 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.picklejar.ignemadferrum.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "FireBlockInvoker",
+    "FireBlockMixin",
+    "FlameSurvivalMixin",
+    "WadingCollisionMixin",
+    "LevelMixin",
+    "OldNameMixin",
+    "VillagerMixin",
+    "BundleContentsMixin",
+    "HopperMixin",
+    "InventoryMixin",
+    "SlotMixin",
+    "SlotPositionAccessor",
+    "PlayerSpawnFinderMixin",
+    "OreFeatureMixin",
+    "NoiseGeneratorSettingsMixin"
+  ],
+  "client": [
+    "CameraMixin",
+    "GuiMixin",
+    "ClientInputAccessor",
+    "ClientLevelMixin",
+    "HumanoidModelMixin",
+    "HumanoidRenderStateMixin",
+    "LivingEntityRendererMixin",
+    "ItemInHandRendererMixin",
+    "ItemInHandLayerMixin",
+    "ItemModelResolverMixin",
+    "ItemStackRenderStateMixin",
+    "ItemLayerInvoker",
+    "CreativeInventoryMixin",
+    "ClientPacketListenerMixin",
+    "LevelRendererMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "CreateWorldScreenMixin",
+    "WorldOpenFlowsMixin",
+    "WorldTabMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "quest": "epos:commoner_survival",
+  "tutorial": true,
+  "order": 65,
+  "info": "epos:roads",
+  "reward": { "skill": "vitality", "xp": 20 },
+  "steps": [
+    { "advancement": "epos:guide/restless_feet/region" }
+  ]
+}

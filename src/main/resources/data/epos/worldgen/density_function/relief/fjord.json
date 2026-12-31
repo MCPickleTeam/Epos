@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:add",
+  "argument1": "epos:terrumbra/fjord_shape",
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": 0.3333,
+    "argument2": "epos:terrumbra/fjord_inland_lift"
+  }
+}

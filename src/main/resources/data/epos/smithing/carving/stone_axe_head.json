@@ -1,0 +1,1 @@
+{ "from": "#epos:pebbles", "count": 3, "make": "epos:stone_axe_head", "amount": 1, "order": 50, "sound": "minecraft:block.stone.hit" }

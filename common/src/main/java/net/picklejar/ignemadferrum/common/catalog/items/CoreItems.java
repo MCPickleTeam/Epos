@@ -1,0 +1,141 @@
+package net.picklejar.ignemadferrum.common.catalog.items;
+
+import dev.theroer.datacraft.common.catalog.items.ItemDefinition;
+import dev.theroer.datacraft.common.catalog.items.RecipePresets;
+import dev.theroer.datacraft.common.spec.CraftingRecipeSpec;
+import dev.theroer.datacraft.common.spec.CreativeTabEntry;
+import dev.theroer.datacraft.common.spec.ItemEntry;
+import dev.theroer.datacraft.common.spec.ToolTier;
+import dev.theroer.datacraft.common.spec.WeaponForm;
+import java.util.List;
+import net.picklejar.ignemadferrum.common.catalog.CatalogTabs;
+
+public final class CoreItems {
+    private static final CreativeTabEntry TAB_INGREDIENTS = CatalogTabs.INGREDIENTS_IAF;
+    private static final CreativeTabEntry TAB_COMBAT = CatalogTabs.COMBAT_IAF;
+    private static final CreativeTabEntry TAB_FOOD_IAF = CatalogTabs.FOOD_IAF;
+
+    private static final List<CreativeTabEntry> MATERIAL_TABS = List.of(TAB_INGREDIENTS);
+    private static final List<CreativeTabEntry> COMBAT_TABS = List.of(TAB_COMBAT);
+    private static final List<CreativeTabEntry> METAL_TABS = List.of(CatalogTabs.METALS_IAF);
+
+    private static boolean isMetal(String id) {
+        return id.matches(".*_(ingot|nugget|plate|chains|wire|spring)") || id.equals("rivets");
+    }
+    private static final List<CreativeTabEntry> FOOD_TABS = List.of(TAB_FOOD_IAF);
+
+    private CoreItems() {
+    }
+
+    public enum Entry implements ItemDefinition {
+        STEEL_INGOT("steel_ingot", Category.MATERIAL),
+        STEEL_SPRING("steel_spring", Category.MATERIAL),
+        IRON_SPRING("iron_spring", Category.MATERIAL),
+        TIN_INGOT("tin_ingot", Category.MATERIAL),
+        TIN_NUGGET("tin_nugget", Category.MATERIAL),
+        SILVER_INGOT("silver_ingot", Category.MATERIAL),
+        SILVER_NUGGET("silver_nugget", Category.MATERIAL),
+        DEFAULT_KEY("default_key", Category.MATERIAL),
+        SALT_SHARD("salt_shard", Category.MATERIAL),
+        RIVETS("rivets", Category.MATERIAL),
+        BLACK_STEEL_INGOT("black_steel_ingot", Category.MATERIAL),
+        BLACK_STEEL_PLATE("black_steel_plate", Category.MATERIAL),
+        BLACK_STEEL_ARMOR_PLATE("black_steel_armor_plate", Category.MATERIAL),
+        FIBER_TWINE("fiber_twine", Category.MATERIAL),
+        CORDAGE("cordage", Category.MATERIAL),
+        CATTAIL_ROOT("cattail_root", Category.FOOD, 2.0f, 0.2f, false),
+        CATTAIL_ROOT_COOKED("cattail_root_cooked", Category.FOOD, 5.0f, 0.6f, false),
+        RASPBERRIES("raspberries", Category.FOOD, 2.0f, 0.1f, false),
+        CURRANTS("currants", Category.FOOD, 2.0f, 0.1f, false),
+        WILD_STRAWBERRIES("wild_strawberries", Category.FOOD, 2.0f, 0.1f, false),
+        ALABASTER_BRICK("alabaster_brick", Category.MATERIAL),
+        ALABASTER_ROCK("alabaster_rock", Category.MATERIAL),
+        RED_SLATE_BRICK("red_slate_brick", Category.MATERIAL),
+        AUTUMN_SLATE_BRICK("autumn_slate_brick", Category.MATERIAL),
+        GREY_GRANITE_BRICK("grey_granite_brick", Category.MATERIAL);
+
+        private enum Category {
+            MATERIAL,
+            WEAPON,
+            FOOD
+        }
+
+        private final String id;
+        private final Category category;
+        private final String texture;
+        private final ToolTier tier;
+        private final float attackDamage;
+        private final float attackSpeed;
+        private final float nutrition;
+        private final float saturation;
+        private final boolean isMeat;
+        private final WeaponForm form;
+
+        Entry(String id, Category category) {
+            this(id, category, id, ToolTier.NONE, 0.0f, 0.0f, 0.0f, 0.0f, false);
+        }
+
+        Entry(String id, Category category, ToolTier tier, float attackDamage, float attackSpeed) {
+            this(id, category, id, tier, attackDamage, attackSpeed, 0.0f, 0.0f, false);
+        }
+
+        Entry(String id, WeaponForm form, ToolTier tier, float attackDamage, float attackSpeed) {
+            this(id, Category.WEAPON, id, tier, attackDamage, attackSpeed, 0.0f, 0.0f, false, form);
+        }
+
+        Entry(String id, Category category, float nutrition, float saturation, boolean isMeat) {
+            this(id, category, id, ToolTier.NONE, 0.0f, 0.0f,
+                    nutrition, saturation, isMeat);
+        }
+
+        Entry(String id, Category category, String texture, ToolTier tier, float attackDamage, float attackSpeed,
+              float nutrition, float saturation, boolean isMeat) {
+            this(id, category, texture, tier, attackDamage, attackSpeed, nutrition, saturation, isMeat, WeaponForm.STANDARD);
+        }
+
+        Entry(String id, Category category, String texture, ToolTier tier, float attackDamage, float attackSpeed,
+              float nutrition, float saturation, boolean isMeat, WeaponForm form) {
+            this.form = form;
+            this.id = id;
+            this.category = category;
+            this.texture = texture;
+            this.tier = tier;
+            this.attackDamage = attackDamage;
+            this.attackSpeed = attackSpeed;
+            this.nutrition = nutrition;
+            this.saturation = saturation;
+            this.isMeat = isMeat;
+        }
+
+        public String id() { return id; }
+        @Override public ItemEntry toItemEntry() {
+            List<CreativeTabEntry> tabs = switch (category) {
+                case WEAPON -> COMBAT_TABS;
+                case FOOD -> FOOD_TABS;
+                case MATERIAL -> isMetal(id) ? METAL_TABS : MATERIAL_TABS;
+            };
+            ItemEntry.WeaponSpec weapon = category == Category.WEAPON
+                    ? new ItemEntry.WeaponSpec(tier, attackDamage, attackSpeed, form)
+                    : null;
+            ItemEntry.FoodSpec food = category == Category.FOOD
+                    ? new ItemEntry.FoodSpec((int) nutrition, saturation, false)
+                    : null;
+            return new ItemEntry(id, texture, category == Category.WEAPON, tabs, List.of(), 1.0f, weapon, food)
+                    .withRecipes(recipes(id));
+        }
+
+        private static List<CraftingRecipeSpec> recipes(String id) {
+            String plate = "iron_plate";
+            String stick = "minecraft:stick";
+            return switch (id) {
+                case "rusty_hunting_sword" -> List.of(RecipePresets.shaped(id, 1, List.of("P", "S"), 'P', plate, 'S', stick));
+                case "rusty_short_sword" -> List.of(RecipePresets.shaped(id, 1, List.of("P", "P", "S"), 'P', plate, 'S', stick));
+                case "rusty_longsword" -> List.of(RecipePresets.shaped(id, 1, List.of("  P", " P ", "S  "), 'P', plate, 'S', stick));
+                case "rusty_mace" -> List.of(RecipePresets.shaped(id, 1, List.of("PIP", " S ", " S "), 'P', plate,
+                        'I', "minecraft:iron_ingot", 'S', stick));
+                case "rusty_halberd" -> List.of(RecipePresets.shaped(id, 1, List.of(" PP", " SP", "S  "), 'P', plate, 'S', stick));
+                default -> List.of();
+            };
+        }
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "settlements": [ "epos:kamerlan" ],
+  "buildings": [ "epos:antois_tent" ],
+  "people": [ { "npc": "epos:antois_mercenary", "count": { "type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 2 } } ]
+}

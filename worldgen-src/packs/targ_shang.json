@@ -1,0 +1,13 @@
+{
+  "pack": "Targ Shang",
+  "color": "#3D5937",
+  "terrain": "land",
+  "climate": { "temperature": 0.25 },
+  "flora": { "trees": { "oak": null, "birch": null,
+                        "fir": { "species": "epos:fir", "weight": 1 },
+                        "maple": { "species": "epos:maple", "weight": 2 },
+                        "pine": { "species": "epos:pine", "weight": 3 } } },
+  "biomes": {
+    "targ_shang": { "weight": 1, "template": "temperate" }
+  }
+}

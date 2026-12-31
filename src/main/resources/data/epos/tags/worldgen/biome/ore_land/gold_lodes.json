@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "epos:graveluhn",
+    "epos:south_rivudon_steppe",
+    "epos:south_rivudon_meadows",
+    "epos:south_rivudon_slopes",
+    "epos:south_rivudon_woods",
+    "epos:antoiedu_lan_steppe",
+    "epos:antoiedu_lan_hills",
+    "epos:antoiedu_lan_dry_steppe",
+    "epos:xarimar_mountains"
+  ]
+}

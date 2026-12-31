@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ "#epos:brushwood_material", "#epos:brushwood_material", "#epos:brushwood_material", "#epos:brushwood_material" ],
+  "result": { "id": "epos:brushwood", "count": 1 }
+}

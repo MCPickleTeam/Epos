@@ -1,0 +1,64 @@
+name: Compatibility
+description: Epos and another mod, datapack or shader do not get along.
+labels: [compatibility]
+body:
+  - type: input
+    id: mod
+    attributes:
+      label: The other mod and its version
+      placeholder: "Name 1.2.3"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to it
+      placeholder: "https://modrinth.com/mod/..."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What goes wrong?
+      description: What you see and how to repeat it with only Epos and this mod.
+    validations:
+      required: true
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options:
+        - 26.1.2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Epos version
+      description: It is shown in the Mods list and in the file name.
+      placeholder: "0.7.1"
+    validations:
+      required: true
+  - type: input
+    id: neoforge
+    attributes:
+      label: NeoForge version
+      placeholder: "26.1.2.128"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Drag logs/latest.log or the crash report here.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I use the latest version of Epos.
+          required: true
+        - label: I looked through the open issues and this one is not there yet.
+          required: true

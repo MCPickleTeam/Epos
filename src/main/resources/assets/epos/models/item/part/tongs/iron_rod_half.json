@@ -1,0 +1,1 @@
+{ "parent": "epos:item/part/tongs/base_half", "textures": { "layer0": "epos:item/part/tongs/iron_rod_half" } }

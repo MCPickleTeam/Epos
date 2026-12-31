@@ -1,0 +1,114 @@
+{
+  "parent": "epos:ternus_peasant",
+  "behavior": "epos:watchman",
+  "skill": "trained",
+  "worth": 20,
+  "fears": null,
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:gambeson",
+          "weight": 3,
+          "palette": "livery"
+        },
+        {
+          "item": "epos:aketon",
+          "weight": 2,
+          "palette": "livery"
+        }
+      ]
+    },
+    {
+      "slot": "shoes",
+      "chance": 1,
+      "options": [
+        {
+          "item": "epos:leather_shoes",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "hat",
+      "chance": 0.6,
+      "options": [
+        {
+          "item": "epos:padded_coif",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.7,
+      "options": [
+        {
+          "item": "epos:iron_helmet",
+          "weight": 2,
+          "worn": [
+            0.2,
+            0.5
+          ]
+        },
+        {
+          "item": "epos:felt_hat",
+          "palette": "livery"
+        }
+      ]
+    },
+    {
+      "slot": "tabard",
+      "chance": 0.9,
+      "options": [
+        {
+          "item": "epos:tabard",
+          "weight": 2,
+          "palette": "livery"
+        },
+        {
+          "item": "epos:waffenrock",
+          "palette": "livery"
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "arms": "epos:watchman"
+    }
+  ],
+  "offhand": {
+    "chance": 0.35,
+    "options": [
+      {
+        "item": "epos:wooden_round_shield",
+        "worn": [
+          0.1,
+          0.5
+        ]
+      }
+    ]
+  },
+  "drops": {
+    "layers": [
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "weapon": 0.15
+  },
+  "palettes": {
+    "livery": [
+      "#D9A92E",
+      "#D9A92E",
+      "#BF9528",
+      "#A58023",
+      "#EFBA33",
+      "#24407A",
+      "#1F3868"
+    ]
+  }
+}

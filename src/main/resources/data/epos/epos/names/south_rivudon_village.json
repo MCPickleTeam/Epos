@@ -1,0 +1,74 @@
+{
+  "title": "settlement.epos.south_rivudon_village.named",
+  "sign": [ "settlement.epos.south_rivudon_village.sign.1", "settlement.epos.south_rivudon_village.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.south_rivudon.root.dub",
+          "name.epos.south_rivudon.root.lip",
+          "name.epos.south_rivudon.root.brez",
+          "name.epos.south_rivudon.root.javor",
+          "name.epos.south_rivudon.root.jasen",
+          "name.epos.south_rivudon.root.buk",
+          "name.epos.south_rivudon.root.vrb",
+          "name.epos.south_rivudon.root.jedl",
+          "name.epos.south_rivudon.root.smrek",
+          "name.epos.south_rivudon.root.jels",
+          "name.epos.south_rivudon.root.hrab",
+          "name.epos.south_rivudon.root.klen"
+        ],
+        [ "name.epos.south_rivudon.end.ovec", "name.epos.south_rivudon.end.nik", "name.epos.south_rivudon.end.ova" ]
+      ],
+      "weight": 4
+    },
+    {
+      "data": [
+        [
+          "name.epos.south_rivudon.trait.horna",
+          "name.epos.south_rivudon.trait.dolna",
+          "name.epos.south_rivudon.trait.vysna",
+          "name.epos.south_rivudon.trait.nizna",
+          "name.epos.south_rivudon.trait.nova",
+          "name.epos.south_rivudon.trait.stara",
+          "name.epos.south_rivudon.trait.velka",
+          "name.epos.south_rivudon.trait.mala",
+          "name.epos.south_rivudon.trait.cierna",
+          "name.epos.south_rivudon.trait.biela",
+          "name.epos.south_rivudon.trait.pusta"
+        ],
+        [
+          "name.epos.south_rivudon.place.lehota",
+          "name.epos.south_rivudon.place.bana",
+          "name.epos.south_rivudon.place.ves",
+          "name.epos.south_rivudon.place.poruba",
+          "name.epos.south_rivudon.place.bystrica",
+          "name.epos.south_rivudon.place.stiavnica",
+          "name.epos.south_rivudon.place.dolina",
+          "name.epos.south_rivudon.place.skala",
+          "name.epos.south_rivudon.place.polana",
+          "name.epos.south_rivudon.place.studna"
+        ]
+      ],
+      "weight": 6
+    },
+    {
+      "data": [
+        [
+          "name.epos.south_rivudon.lord.martin",
+          "name.epos.south_rivudon.lord.jakub",
+          "name.epos.south_rivudon.lord.peter",
+          "name.epos.south_rivudon.lord.pavol",
+          "name.epos.south_rivudon.lord.ondrej",
+          "name.epos.south_rivudon.lord.juraj",
+          "name.epos.south_rivudon.lord.stefan",
+          "name.epos.south_rivudon.lord.matus",
+          "name.epos.south_rivudon.lord.ladislav",
+          "name.epos.south_rivudon.lord.vavrinec"
+        ],
+        [ "name.epos.south_rivudon.lordly.ovce" ]
+      ],
+      "weight": 3
+    }
+  ]
+}

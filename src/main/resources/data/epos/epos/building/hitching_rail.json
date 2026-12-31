@@ -1,0 +1,26 @@
+{
+  "common": true,
+  "layouts": [{ "weight": 1, "data": {
+    "sunk": 1,
+    "key": {
+      "A": { "block": { "type": "minecraft:weighted_state_provider", "entries": [{ "weight": 3, "data": { "Name": "minecraft:coarse_dirt" } }, { "weight": 1, "data": { "Name": "minecraft:dirt_path" } }, { "weight": 2, "data": { "Name": "minecraft:grass_block" } }] } },
+      "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_beam", "Properties": { "axis": "y" } } } },
+      "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_fence" } } },
+      "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_beam", "Properties": { "axis": "x" } } } },
+      "E": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_stairs", "Properties": { "facing": "north", "half": "bottom" } } } },
+      "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+      "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_stairs", "Properties": { "facing": "south", "half": "bottom" } } } },
+      "H": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:hay_block", "Properties": { "axis": "y" } } } },
+      "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_slab", "Properties": { "type": "bottom" } } } },
+      "J": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:water_cauldron", "Properties": { "level": "3" } } } },
+      "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } }
+    },
+    "layers": [
+      ["AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA"],
+      ["", "BCCCBCCCB", " HI   JH", "B  KB   B", ""],
+      ["", "B   B   B", "", "B   B   B", ""],
+      ["", "EEEEEEEEE", "FFFFFFFFF", "BDDDBDDDB", ""],
+      ["", "", "EEEEEEEEE", "GGGGGGGGG", ""]
+    ]
+  } }]
+}

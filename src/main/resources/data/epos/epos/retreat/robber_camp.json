@@ -1,0 +1,565 @@
+{
+  "spacing": 900,
+  "chance": 1,
+  "settlements": 120,
+  "unrest": {
+    "calm": 0.06,
+    "wild": 0.75
+  },
+  "people": {
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 3
+    },
+    "members": [
+      {
+        "data": "epos:bandit",
+        "weight": 5
+      },
+      {
+        "data": "epos:bandit_chief",
+        "weight": 1
+      }
+    ]
+  },
+  "path": {
+    "width": 1,
+    "least": 40,
+    "most": 400
+  },
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "ground": {
+          "blocks": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "minecraft:coarse_dirt"
+                },
+                "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "minecraft:podzol"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "minecraft:dirt"
+                },
+                "weight": 1
+              }
+            ]
+          },
+          "chance": 0.7
+        },
+        "key": {
+          "A": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 4,
+                  "data": {
+                    "Name": "epos:brown_wool_stairs",
+                    "Properties": {
+                      "facing": "east",
+                      "half": "bottom"
+                    }
+                  }
+                },
+                {
+                  "weight": 1,
+                  "data": {
+                    "Name": "epos:gray_wool_stairs",
+                    "Properties": {
+                      "facing": "east",
+                      "half": "bottom"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "B": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 4,
+                  "data": {
+                    "Name": "epos:brown_wool_stairs",
+                    "Properties": {
+                      "facing": "west",
+                      "half": "bottom"
+                    }
+                  }
+                },
+                {
+                  "weight": 1,
+                  "data": {
+                    "Name": "epos:gray_wool_stairs",
+                    "Properties": {
+                      "facing": "west",
+                      "half": "bottom"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "N": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 4,
+                  "data": {
+                    "Name": "epos:brown_wool_stairs",
+                    "Properties": {
+                      "facing": "north",
+                      "half": "bottom"
+                    }
+                  }
+                },
+                {
+                  "weight": 1,
+                  "data": {
+                    "Name": "epos:gray_wool_stairs",
+                    "Properties": {
+                      "facing": "north",
+                      "half": "bottom"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "S": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 4,
+                  "data": {
+                    "Name": "epos:brown_wool_stairs",
+                    "Properties": {
+                      "facing": "south",
+                      "half": "bottom"
+                    }
+                  }
+                },
+                {
+                  "weight": 1,
+                  "data": {
+                    "Name": "epos:gray_wool_stairs",
+                    "Properties": {
+                      "facing": "south",
+                      "half": "bottom"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "C": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 4,
+                  "data": {
+                    "Name": "epos:brown_wool_slab",
+                    "Properties": {
+                      "type": "bottom"
+                    }
+                  }
+                },
+                {
+                  "weight": 1,
+                  "data": {
+                    "Name": "epos:gray_wool_slab",
+                    "Properties": {
+                      "type": "bottom"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "D": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 4,
+                  "data": {
+                    "Name": "minecraft:brown_wool"
+                  }
+                },
+                {
+                  "weight": 1,
+                  "data": {
+                    "Name": "minecraft:gray_wool"
+                  }
+                }
+              ]
+            }
+          },
+          "F": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:straw_bed",
+                "Properties": {
+                  "facing": "north",
+                  "part": "foot"
+                }
+              }
+            }
+          },
+          "G": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:straw_bed",
+                "Properties": {
+                  "facing": "north",
+                  "part": "head"
+                }
+              }
+            }
+          },
+          "f": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:straw_bed",
+                "Properties": {
+                  "facing": "west",
+                  "part": "foot"
+                }
+              }
+            }
+          },
+          "g": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:straw_bed",
+                "Properties": {
+                  "facing": "west",
+                  "part": "head"
+                }
+              }
+            }
+          },
+          "h": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:straw_bed",
+                "Properties": {
+                  "facing": "east",
+                  "part": "foot"
+                }
+              }
+            }
+          },
+          "i": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:straw_bed",
+                "Properties": {
+                  "facing": "east",
+                  "part": "head"
+                }
+              }
+            }
+          },
+          "z": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_log",
+                "Properties": {
+                  "axis": "z"
+                }
+              }
+            }
+          },
+          "X": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "data": {
+                    "Name": "epos:brushwood",
+                    "Properties": {
+                      "facing": "north",
+                      "lit": "true"
+                    }
+                  },
+                  "weight": 1
+                },
+                {
+                  "data": {
+                    "Name": "epos:brushwood",
+                    "Properties": {
+                      "facing": "north",
+                      "lit": "false"
+                    }
+                  },
+                  "weight": 2
+                },
+                {
+                  "data": {
+                    "Name": "epos:ash_layer"
+                  },
+                  "weight": 1
+                }
+              ]
+            },
+            "data": {
+              "Brushwood": 4
+            }
+          },
+          "K": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:barrel",
+                "Properties": {
+                  "facing": "up",
+                  "open": "false"
+                }
+              }
+            },
+            "data": {
+              "LootTable": "epos:chests/robber_camp"
+            }
+          },
+          "V": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:vat",
+                "Properties": {
+                  "axis": "y",
+                  "closed": "true",
+                  "sealed": "false"
+                }
+              }
+            }
+          },
+          "o": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:oak_stool"
+              }
+            }
+          }
+        },
+        "layers": [
+          [
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   ",
+            "                   "
+          ]
+        ],
+        "pieces": {
+          "back": [
+            [
+              "A   B",
+              "A   B",
+              "AF  B",
+              "AG KB",
+              "ADDDB"
+            ],
+            [
+              " A B",
+              " A B",
+              " A B",
+              " A B",
+              " ADB"
+            ],
+            [
+              "  C",
+              "  C",
+              "  C",
+              "  C",
+              "  C"
+            ]
+          ],
+          "west": [
+            [
+              "NNNNNN",
+              "D  V  ",
+              "Dgf   ",
+              "D     ",
+              "SSSSSS"
+            ],
+            [
+              "",
+              "NNNNNN",
+              "D     ",
+              "SSSSSS",
+              ""
+            ],
+            [
+              "",
+              "",
+              "CCCCCC",
+              "",
+              ""
+            ]
+          ],
+          "east": [
+            [
+              "NNNNNN",
+              "     D",
+              "   hiD",
+              "  V  D",
+              "SSSSSS"
+            ],
+            [
+              "",
+              "NNNNNN",
+              "     D",
+              "SSSSSS",
+              ""
+            ],
+            [
+              "",
+              "",
+              "CCCCCC",
+              "",
+              ""
+            ]
+          ],
+          "fire": [
+            [
+              "z   z",
+              "z X z",
+              " o o"
+            ]
+          ]
+        },
+        "groups": [
+          [
+            {
+              "weight": 3,
+              "data": [
+                {
+                  "piece": "west",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "piece": "back",
+                  "at": [
+                    7,
+                    0,
+                    10
+                  ]
+                }
+              ]
+            },
+            {
+              "weight": 3,
+              "data": [
+                {
+                  "piece": "east",
+                  "at": [
+                    13,
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "piece": "back",
+                  "at": [
+                    7,
+                    0,
+                    10
+                  ]
+                }
+              ]
+            },
+            {
+              "weight": 3,
+              "data": [
+                {
+                  "piece": "west",
+                  "at": [
+                    0,
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "piece": "east",
+                  "at": [
+                    13,
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "piece": "back",
+                  "at": [
+                    7,
+                    0,
+                    10
+                  ]
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "weight": 1,
+              "data": [
+                {
+                  "piece": "fire",
+                  "at": [
+                    7,
+                    0,
+                    4
+                  ]
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "biomes": "#epos:terrumbra_biomes"
+    }
+  ]
+}

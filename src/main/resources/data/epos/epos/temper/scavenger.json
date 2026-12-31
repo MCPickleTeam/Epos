@@ -1,0 +1,14 @@
+{
+  "entities": "epos:blindling",
+  "also_meets": ["epos:person", "minecraft:villager", "minecraft:wandering_trader"],
+  "hunts_all_but": "#epos:chimeras",
+  "fears_fire": { "blocks": "#epos:frightening_fire", "held": "#epos:frightening_fire", "within": 6 },
+  "notices_within": 18,
+  "pack_within": 16,
+  "fights_for": 40,
+  "forgets_for": 100,
+  "scavenges": true,
+  "disturbed_within": 7,
+  "when_met": { "snarl": 35, "flee": 65 },
+  "when_hurt": { "attack": 70, "flee": 30 }
+}

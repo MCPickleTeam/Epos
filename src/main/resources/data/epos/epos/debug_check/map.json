@@ -1,0 +1,20 @@
+{
+  "commands" : [
+    "epos map reveal region Ternus",
+    "epos settlements reveal Ternus"
+  ],
+  "steps" : [
+    {
+      "translate" : "check.epos.map.1"
+    },
+    {
+      "translate" : "check.epos.map.2"
+    },
+    {
+      "translate" : "check.epos.map.3"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.map"
+  }
+}

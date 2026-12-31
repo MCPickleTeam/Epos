@@ -1,0 +1,4 @@
+{ "variants": {
+  "embers=false,lit=false": { "model": "epos:block/hearth" },
+  "embers=false,lit=true": { "model": "epos:block/hearth_fire" },
+  "embers=true": { "model": "epos:block/hearth_embers" } } }

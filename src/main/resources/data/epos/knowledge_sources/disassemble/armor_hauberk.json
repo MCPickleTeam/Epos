@@ -1,0 +1,1 @@
+{ "type": "epos:disassemble", "when": { "work": "hauberk" }, "grants": [ "epos:armor/hauberk" ], "share": 0.6 }

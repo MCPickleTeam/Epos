@@ -1,0 +1,44 @@
+{
+  "roams": 24,
+  "talks": true,
+  "acts": {
+    "swim": {
+      "type": "epos:swim",
+      "priority": 0
+    },
+    "flee_feared": {
+      "type": "epos:flee_feared",
+      "priority": 1
+    },
+    "stroll": {
+      "type": "epos:stroll",
+      "priority": 6,
+      "when": "day"
+    },
+    "look_at_players": {
+      "type": "epos:look_at_players",
+      "priority": 7
+    },
+    "look_around": {
+      "type": "epos:look_around",
+      "priority": 8
+    },
+    "panic": {
+      "type": "epos:panic",
+      "priority": 1
+    },
+    "open_doors": {
+      "type": "epos:open_doors",
+      "priority": 3
+    },
+    "go_home": {
+      "type": "epos:go_home",
+      "priority": 4,
+      "when": "night"
+    },
+    "keep_near_home": {
+      "type": "epos:keep_near_home",
+      "priority": 5
+    }
+  }
+}

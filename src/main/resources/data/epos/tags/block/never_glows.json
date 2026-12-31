@@ -1,0 +1,5 @@
+{ "replace": false, "values": [
+  "#epos:never_burns", "#minecraft:substrate_overworld", "#minecraft:sand", "#minecraft:snow", "#minecraft:ice", "#minecraft:leaves", "#minecraft:rails",
+  "#minecraft:portals", "#c:glass_blocks", "#c:glass_panes", "#c:obsidians", "#c:ores", "#c:storage_blocks", "minecraft:farmland", "minecraft:dirt_path",
+  "minecraft:gravel", "minecraft:clay", "minecraft:piston", "minecraft:sticky_piston", "minecraft:tnt", "minecraft:sponge", "minecraft:wet_sponge"
+] }

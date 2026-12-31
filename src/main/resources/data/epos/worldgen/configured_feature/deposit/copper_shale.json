@@ -1,0 +1,33 @@
+{
+  "type": "epos:deposit",
+  "config": {
+    "shape": "seam",
+    "ore": "minecraft:copper_ore",
+    "hosts": [
+      "epos:dark_slate",
+      "epos:buff_sandstone",
+      "epos:greywacke",
+      "epos:red_slate"
+    ],
+    "salt": 7153,
+    "spacing": 36,
+    "chance": 0.06,
+    "lands": [
+      {
+        "biomes": "#epos:ore_land/copper_shale",
+        "chance": 0.6,
+        "great_chance": 0.3
+      }
+    ],
+    "min_y": 0,
+    "max_y": 55,
+    "reach": 144,
+    "rise": 8,
+    "thickness": 2.2,
+    "beds": 2,
+    "density": 0.8,
+    "rich_share": 0.35,
+    "belt": 4000,
+    "trace": "epos:small_stony_copper_ore"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "settlement.epos.graveluhn_church_hamlet.named",
+  "sign": [ "settlement.epos.graveluhn_church_hamlet.sign.1", "settlement.epos.graveluhn_church_hamlet.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.graveluhn.kin.shkriblyak",
+          "name.epos.graveluhn.kin.palyichuk",
+          "name.epos.graveluhn.kin.ivasiuk",
+          "name.epos.graveluhn.kin.zelenchuk",
+          "name.epos.graveluhn.kin.tomyuk",
+          "name.epos.graveluhn.kin.dzvinchuk",
+          "name.epos.graveluhn.kin.hutsuliak",
+          "name.epos.graveluhn.kin.rybchuk",
+          "name.epos.graveluhn.kin.bilohlav",
+          "name.epos.graveluhn.kin.kermoshchuk"
+        ]
+      ],
+      "weight": 3
+    },
+    {
+      "data": [
+        [
+          "name.epos.graveluhn.trait.upper",
+          "name.epos.graveluhn.trait.lower",
+          "name.epos.graveluhn.trait.new",
+          "name.epos.graveluhn.trait.old",
+          "name.epos.graveluhn.trait.great",
+          "name.epos.graveluhn.trait.little",
+          "name.epos.graveluhn.trait.white",
+          "name.epos.graveluhn.trait.black",
+          "name.epos.graveluhn.trait.long",
+          "name.epos.graveluhn.trait.stony"
+        ],
+        [
+          "name.epos.graveluhn.place.polonyna",
+          "name.epos.graveluhn.place.ridge",
+          "name.epos.graveluhn.place.river",
+          "name.epos.graveluhn.place.slope",
+          "name.epos.graveluhn.place.waterfall",
+          "name.epos.graveluhn.place.hollow"
+        ]
+      ],
+      "weight": 2
+    }
+  ]
+}

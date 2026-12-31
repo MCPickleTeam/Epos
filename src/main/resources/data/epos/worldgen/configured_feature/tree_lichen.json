@@ -1,0 +1,1 @@
+{ "type": "epos:bark_growth", "config": { "block": "epos:tree_lichen", "on": "epos:living_logs", "reach": 4, "from": 3, "to": 10, "trunks": 0.15, "cover": 0.15 } }

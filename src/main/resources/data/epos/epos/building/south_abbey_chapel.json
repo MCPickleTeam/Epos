@@ -1,0 +1,364 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "mirrored": true,
+        "key": {
+          "1": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:deepslate_tile_stairs", "Properties": { "facing": "east" } } } },
+          "2": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:deepslate_tile_stairs", "Properties": { "facing": "west" } } } },
+          "5": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:deepslate_tiles" } } },
+          ".": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:air" } } },
+          "#": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 5, "data": { "Name": "minecraft:cobblestone" } },
+                { "weight": 2, "data": { "Name": "minecraft:andesite" } },
+                { "weight": 1, "data": { "Name": "minecraft:mossy_cobblestone" } }
+              ]
+            }
+          },
+          "Q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:stone_bricks" } } },
+          "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:limewash" } } },
+          "P": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_planks" } } },
+          "i": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "west", "half": "top" } } } },
+          "j": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "east", "half": "top" } } } },
+          "M": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "x" } } } },
+          "m": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "z" } } } },
+          "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "y" } } } },
+          "|": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_fence" } } },
+          "!": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:leaded_glass_pane" } } },
+          "=": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 4, "data": { "Name": "minecraft:gravel" } },
+                { "weight": 2, "data": { "Name": "minecraft:cobblestone" } },
+                { "weight": 2, "data": { "Name": "minecraft:dirt_path" } }
+              ]
+            }
+          },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:grass_block" } } },
+          "N": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower" } } } },
+          "n": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper" } } } },
+          "b": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "north", "part": "foot" } } } },
+          "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "north", "part": "head" } } } },
+          "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:stone_bricks" } } },
+          "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } } }
+        },
+        "layers": [
+          [
+            "      =     G",
+            "      =",
+            "      =",
+            "    ##=##",
+            "   ##PPP##",
+            "  ##PPPPP##",
+            "  #PPPPPPP#",
+            "  #PPPPPPP#",
+            "  #PPPPPPP#",
+            "  ##PPPPP##",
+            "   ##PPP##",
+            "    #PPP#",
+            "    #PPP#",
+            "    #PPP#",
+            "    #####"
+          ],
+          [
+            "",
+            "",
+            "",
+            "    ##N##",
+            "   ##...##",
+            "  ##.....##",
+            "  #bB...bB#",
+            "  #.......#",
+            "  #.......#",
+            "  ##.....##",
+            "   ##...##",
+            "    #...#",
+            "    #AAA#",
+            "    #...#",
+            "    Q###Q"
+          ],
+          [
+            "",
+            "",
+            "",
+            "    WWnWW",
+            "   WW...WW",
+            "  WW.....WW",
+            "  W.......W",
+            "  W.......W",
+            "  W.......W",
+            "  WW.....WW",
+            "   WW...WW",
+            "    W...W",
+            "    Wc.cW",
+            "    W...W",
+            "    QWWWQ"
+          ],
+          [
+            "",
+            "",
+            "",
+            "    WWWWW",
+            "   WW...WW",
+            "  WW.....WW",
+            "  W.......W",
+            "  !.......!",
+            "  W.......W",
+            "  WW.....WW",
+            "   WW...WW",
+            "    W...W",
+            "    W...W",
+            "    W...W",
+            "    QWWWQ"
+          ],
+          [
+            "",
+            "",
+            "",
+            "    WWWWW",
+            "   WW...WW",
+            "  WW.....WW",
+            "  W.......W",
+            "  !.......!",
+            "  W.......W",
+            "  WW.....WW",
+            "   WW...WW",
+            "   1WWWWW2",
+            "   1MMMMM2",
+            "   1WWWWW2",
+            "   1i   j2"
+          ],
+          [
+            "",
+            "",
+            "",
+            "    WWWWW",
+            "   WW...WW",
+            "  WW.....WW",
+            "  W.......W",
+            "  W.......W",
+            "  W.......W",
+            "  WW.....WW",
+            "   WW...WW",
+            "    WWWWW",
+            "    1...2",
+            "    1WWW2",
+            "    1i j2"
+          ],
+          [
+            "",
+            "",
+            "    55555",
+            "   5.....5",
+            "  5.......5",
+            " 5.........5",
+            " 5.........5",
+            " 5.........5",
+            " 5.........5",
+            " 5.........5",
+            "  5.......5",
+            "   5.....5",
+            "    55555",
+            "     1W2",
+            "     1m2"
+          ],
+          [
+            "",
+            "",
+            "",
+            "    55555",
+            "   55...55",
+            "  55.....55",
+            "  5.......5",
+            "  5.......5",
+            "  5.......5",
+            "  55.....55",
+            "   55...55",
+            "    55555",
+            "      5",
+            "      5",
+            "      5"
+          ],
+          [ "", "", "", "", "    55555", "   55...55", "   5.....5", "   5.....5", "   5.....5", "   55...55", "    55555" ],
+          [ "", "", "", "", "", "    55555", "    5...5", "    5...5", "    5...5", "    55555" ],
+          [ "", "", "", "", "", "      5", "     555", "    55.55", "     555", "      5" ]
+        ],
+        "groups": [ [ { "weight": 1, "data": [ { "piece": "lantern", "at": [ 5, 11, 6 ] } ] }, { "weight": 1, "data": [ { "piece": "point", "at": [ 5, 11, 6 ] } ] } ] ],
+        "pieces": {
+          "lantern": [ [ "555", "555", "555" ], [ "I I", "", "I I" ], [ "I I", "", "I I" ], [ "555", "555", "555" ], [ "", " 5" ], [ "", " |" ], [ "", " |" ] ],
+          "point": [ [ "555", "555", "555" ], [ "", " 5" ], [ "", " 5" ], [ "", " |" ], [ "", " |" ] ]
+        }
+      }
+    },
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "mirrored": true,
+        "key": {
+          "1": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:deepslate_tile_stairs", "Properties": { "facing": "east" } } } },
+          "2": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:deepslate_tile_stairs", "Properties": { "facing": "west" } } } },
+          "3": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:deepslate_tile_stairs", "Properties": { "facing": "north" } } } },
+          "4": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:deepslate_tile_stairs", "Properties": { "facing": "south" } } } },
+          "5": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:deepslate_tiles" } } },
+          ".": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:air" } } },
+          "#": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 5, "data": { "Name": "minecraft:cobblestone" } },
+                { "weight": 2, "data": { "Name": "minecraft:andesite" } },
+                { "weight": 1, "data": { "Name": "minecraft:mossy_cobblestone" } }
+              ]
+            }
+          },
+          "Q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:stone_bricks" } } },
+          "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:limewash" } } },
+          "P": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_planks" } } },
+          "i": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "west", "half": "top" } } } },
+          "j": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "east", "half": "top" } } } },
+          "s": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "top" } } } },
+          "M": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "x" } } } },
+          "m": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "z" } } } },
+          "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "y" } } } },
+          "|": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_fence" } } },
+          "!": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:leaded_glass_pane" } } },
+          "=": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 4, "data": { "Name": "minecraft:gravel" } },
+                { "weight": 2, "data": { "Name": "minecraft:cobblestone" } },
+                { "weight": 2, "data": { "Name": "minecraft:dirt_path" } }
+              ]
+            }
+          },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:grass_block" } } },
+          "N": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower" } } } },
+          "n": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper" } } } },
+          "L": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:ladder", "Properties": { "facing": "south" } } } },
+          "*": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:bell", "Properties": { "attachment": "ceiling", "facing": "north" } } } },
+          "o": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:lantern", "Properties": { "hanging": "true" } } } },
+          "b": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "north", "part": "foot" } } } },
+          "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "north", "part": "head" } } } },
+          "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:stone_bricks" } } },
+          "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } } }
+        },
+        "layers": [
+          [
+            "     =    G",
+            "     =",
+            "     =",
+            "     =",
+            "     =",
+            "     =",
+            "  #######",
+            "  #PPPPP#",
+            "  #PPPPP#",
+            "  #PPPPP#",
+            "  #PPPPP#",
+            "  #PPPPP#",
+            "  #PPPPP#",
+            "  #PPPPP#",
+            "  #PPPPP#",
+            "  #######",
+            "G"
+          ],
+          [ "", "", "", "", "", "", "  Q##N##Q", "  #.....#", "  #bB.bB#", "  #.....#", "  #bB.bB#", "  #.....#", "  #.....#", "  #.AAA.#", "  #.....#", "  Q#####Q" ],
+          [ "", "", "", "", "", "", "  QWWnWWQ", "  W.....W", "  W.....W", "  W.....W", "  W.....W", "  W.....W", "  W.....W", "  W.c.c.W", "  W.....W", "  QWWWWWQ" ],
+          [ "", "", "", "", "", "", "  QWWWWWQ", "  W.....W", "  W.....W", "  !.....!", "  W.....W", "  W.....W", "  !.....!", "  W.....W", "  W.....W", "  QWW!WWQ" ],
+          [ "", "", "", "", "", "", "  QWW!WWQ", "  W.....W", "  W.....W", "  !.....!", "  W.....W", "  W.....W", "  !.....!", "  W.....W", "  W.....W", "  QWW!WWQ" ],
+          [ "", "", "", "", "", "", "  QWWWWWQ", "  W.....W", "  W.....W", "  W.....W", "  W.....W", "  W..o..W", "  W.....W", "  W.....W", "  W.....W", "  QWWWWWQ" ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            " 1i     j2",
+            " 1WWWWWWW2",
+            " 1PsssssP2",
+            " 1MMMMMMM2",
+            " 1PsssssP2",
+            " 1PsssssP2",
+            " 1MMMMMMM2",
+            " 1PsssssP2",
+            " 1PsssssP2",
+            " 1MMMMMMM2",
+            " 1WWWWWWW2",
+            " 1i     j2"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "  1i   j2",
+            "  1WWWWW2",
+            "  1.....2",
+            "  1.....2",
+            "  1.....2",
+            "  1.....2",
+            "  1.....2",
+            "  1.....2",
+            "  1.....2",
+            "  1.....2",
+            "  1WWWWW2",
+            "  1i   j2"
+          ],
+          [ "", "", "", "", "", "   1i j2", "   1WWW2", "   1...2", "   1...2", "   1...2", "   1...2", "   1...2", "   1...2", "   1...2", "   1...2", "   1WWW2", "   1i j2" ],
+          [ "", "", "", "", "", "    1m2", "    1W2", "    1.2", "    1.2", "    1.2", "    1.2", "    1.2", "    1.2", "    1.2", "    1.2", "    1W2", "    1m2" ],
+          [ "", "", "", "", "", "     5", "     5", "     5", "     5", "     5", "     5", "     5", "     5", "     5", "     5", "     5", "     5" ]
+        ],
+        "groups": [ [ { "weight": 2, "data": [ { "piece": "front_tower", "at": [ 2, 0, 1 ] } ] }, { "weight": 1, "data": [ { "piece": "ridge_turret", "at": [ 3, 10, 8 ] } ] } ] ],
+        "pieces": {
+          "front_tower": [
+            [ "   =", " #####", " #PPP#", " #PPP#", " #PPP#", " ##P##" ],
+            [ "", " Q#N#Q", " #...#", " #...#", " #L..#", " Q#.#Q" ],
+            [ "", " QWnWQ", " W...W", " W...W", " WL..W", " QW.WQ" ],
+            [ "", " QWWWQ", " W...W", " W...W", " WL..W", " QW.WQ" ],
+            [ "", " QW!WQ", " W...W", " W...W", " WL..W", " QWWWQ" ],
+            [ "", " QWWWQ", " W...W", " W...W", " WL..W", " QWWWQ" ],
+            [ "", " QWWWQ", " WsssW", "MMMMMMM", " WLssW", " QWWWQ" ],
+            [ "", " QWWWQ", " W...W", " W...W", " W...W", " QWWWQ" ],
+            [ "", " QWWWQ", " W...W", " W...W", " W...W", " QWWWQ" ],
+            [ "", " Q|||Q", " |...|", " |...|", " |...|", " Q|||Q" ],
+            [ "", " Q|||Q", " |...|", " |.*.|", " |...|", " Q|||Q" ],
+            [ "", " QWWWQ", " WsssW", "MMMMMMM", " WsssW", " QWWWQ" ],
+            [ "3333333", "1555552", "15...52", "15...52", "15...52", "1555552", "4444444" ],
+            [ "", " 55555", " 5...5", " 5...5", " 5...5", " 55555" ],
+            [ "", " 33333", " 15552", " 15.52", " 15552", " 44444" ],
+            [ "", "", "  555", "  5.5", "  555" ],
+            [ "", "", "  333", "  152", "  444" ],
+            [ "", "", "", "   5" ],
+            [ "", "", "", "   5" ],
+            [ "", "", "", "   |" ],
+            [ "", "", "", "   |" ]
+          ],
+          "ridge_turret": [
+            [ "", " 555", " 555", " 555" ],
+            [ "", " 555", " 555", " 555" ],
+            [ "", " I I", "", " I I" ],
+            [ "", " I I", "  *", " I I" ],
+            [ "", " sss", "MMMMM", " sss" ],
+            [ "33333", "15552", "15.52", "15552", "44444" ],
+            [ "", " 555", " 5.5", " 555" ],
+            [ "", " 333", " 152", " 444" ],
+            [ "", "", "  5" ],
+            [ "", "", "  5" ],
+            [ "", "", "  |" ],
+            [ "", "", "  |" ]
+          ]
+        }
+      }
+    }
+  ]
+}

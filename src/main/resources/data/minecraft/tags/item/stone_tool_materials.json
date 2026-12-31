@@ -1,0 +1,11 @@
+{
+  "values": [
+    "epos:red_slate", "epos:red_slate_cobbled", "epos:autumn_slate", "epos:autumn_slate_cobbled",
+    "epos:limestone", "epos:limestone_cobbled", "epos:grey_granite", "epos:grey_granite_cobbled",
+    "epos:gneiss", "epos:gneiss_cobbled",
+    "epos:buff_sandstone", "epos:buff_sandstone_cobbled",
+    "epos:greywacke", "epos:greywacke_cobbled",
+    "epos:dark_slate", "epos:dark_slate_cobbled",
+    "epos:shell_limestone", "epos:shell_limestone_cobbled"
+  ]
+}

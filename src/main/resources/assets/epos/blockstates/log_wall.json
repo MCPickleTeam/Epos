@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "type": "epos:framed", "texture": "epos:block/log_wall", "family": "epos:log_walls" }
+  }
+}

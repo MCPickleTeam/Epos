@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "epos:block/blackthorn", "layer1": "epos:block/blackthorn_detail" } }

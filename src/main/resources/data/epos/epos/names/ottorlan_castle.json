@@ -1,0 +1,24 @@
+{
+  "title": "settlement.epos.ottorlan_castle.named",
+  "sign": [ "settlement.epos.ottorlan_castle.sign.1", "settlement.epos.ottorlan_castle.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.ottorlan.root.raven",
+          "name.epos.ottorlan.root.alder",
+          "name.epos.ottorlan.root.iron",
+          "name.epos.ottorlan.root.forest",
+          "name.epos.ottorlan.root.wolf",
+          "name.epos.ottorlan.root.lime",
+          "name.epos.ottorlan.root.ash",
+          "name.epos.ottorlan.root.otter",
+          "name.epos.ottorlan.root.smith",
+          "name.epos.ottorlan.root.birch"
+        ],
+        [ "name.epos.ottorlan.end.owice", "name.epos.ottorlan.end.nik", "name.epos.ottorlan.end.ow", "name.epos.ottorlan.end.ica" ]
+      ],
+      "weight": 1
+    }
+  ]
+}

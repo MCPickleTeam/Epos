@@ -1,0 +1,12 @@
+{
+  "quest": "epos:commoner_survival",
+  "tutorial": true,
+  "order": 55,
+  "info": "epos:carrying",
+  "reward": { "skill": "agility", "xp": 20 },
+  "steps": [
+    { "advancement": "epos:guide/carrying/dried", "info": "epos:working" },
+    { "advancement": "epos:guide/carrying/cloth", "parts": [ { "criteria": [ "have" ] } ] },
+    { "advancement": "epos:guide/carrying/pouch" }
+  ]
+}

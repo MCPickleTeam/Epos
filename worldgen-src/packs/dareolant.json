@@ -1,0 +1,14 @@
+{
+  "pack": "Dareolant",
+  "color": "#4D733B",
+  "terrain": "land",
+  "climate": { "temperature": 0.25 },
+  "ground": { "rock_layers": [
+    { "block": "epos:dark_slate", "down_to": 15, "variation": 18, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:grey_granite", "down_to": -45, "variation": 12, "noise": "epos:terrumbra_rock" },
+    { "block": "minecraft:deepslate" } ] },
+  "biomes": {
+    "dareolant": { "weight": 1, "template": "temperate",
+      "flora": { "trees": { "pine": { "species": "epos:pine", "weight": 4 }, "spruce": { "species": "epos:spruce", "weight": 4 }, "beech": { "species": "epos:beech", "weight": 3 }, "oak": { "species": "epos:oak", "weight": 2 }, "birch": { "species": "epos:birch", "weight": 1 }, "maple": { "species": "epos:maple", "weight": 1 } } } }
+  }
+}

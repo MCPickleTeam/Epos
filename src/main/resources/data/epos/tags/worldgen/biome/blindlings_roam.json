@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "epos:ternus_steppe",
+    "epos:ternus_forest_steppe",
+    "epos:ternus_oak_forest",
+    "epos:ternus_ravines",
+    "epos:baron_lanat_hills",
+    "epos:baron_lanat_pinewoods",
+    "epos:baron_lanat_bog",
+    "epos:baron_lanat_ponds",
+    "epos:antoie_alt_groves",
+    "epos:antoie_alt_meadows",
+    "epos:antoie_alt_steppe",
+    "epos:antoiedu_lan_steppe",
+    "epos:antoiedu_lan_hills",
+    "epos:antoiedu_lan_dry_steppe",
+    "epos:krovmar_slopes"
+  ]
+}

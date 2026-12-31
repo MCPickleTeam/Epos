@@ -1,0 +1,5 @@
+{
+  "settlements": [ "epos:graveluhn" ],
+  "buildings": [ "epos:graveluhn_lodge" ],
+  "people": [ { "npc": "epos:graveluhn_warrior", "count": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 3 } } ]
+}

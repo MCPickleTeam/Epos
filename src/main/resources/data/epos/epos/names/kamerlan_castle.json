@@ -1,0 +1,24 @@
+{
+  "title": "settlement.epos.kamerlan_castle.named",
+  "sign": [ "settlement.epos.kamerlan_castle.sign.1", "settlement.epos.kamerlan_castle.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.kamerlan.root.vine",
+          "name.epos.kamerlan.root.plum",
+          "name.epos.kamerlan.root.walnut",
+          "name.epos.kamerlan.root.pear",
+          "name.epos.kamerlan.root.stork",
+          "name.epos.kamerlan.root.maple",
+          "name.epos.kamerlan.root.clay",
+          "name.epos.kamerlan.root.wheat",
+          "name.epos.kamerlan.root.hare",
+          "name.epos.kamerlan.root.pine"
+        ],
+        [ "name.epos.kamerlan.end.ovice", "name.epos.kamerlan.end.any", "name.epos.kamerlan.end.kov", "name.epos.kamerlan.end.ina" ]
+      ],
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "settlements": [
+    "epos:ottorlan"
+  ],
+  "buildings": [
+    "epos:smithy",
+    "epos:tannery",
+    "epos:weaver",
+    "epos:butcher",
+    "epos:windmill",
+    "epos:watermill"
+  ],
+  "people": [
+    {
+      "npc": "epos:ottorlan_craftsman",
+      "count": 1
+    },
+    {
+      "npc": "epos:ottorlan_peasant",
+      "count": 1,
+      "chance": 0.4
+    }
+  ]
+}

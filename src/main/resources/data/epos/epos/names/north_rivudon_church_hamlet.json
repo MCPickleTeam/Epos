@@ -1,0 +1,56 @@
+{
+  "title": "settlement.epos.north_rivudon_church_hamlet.named",
+  "sign": [ "settlement.epos.north_rivudon_hamlet.sign.1", "settlement.epos.north_rivudon_hamlet.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.north_rivudon.kin.nowak",
+          "name.epos.north_rivudon.kin.kowalczyk",
+          "name.epos.north_rivudon.kin.wozniak",
+          "name.epos.north_rivudon.kin.mazur",
+          "name.epos.north_rivudon.kin.wojcik",
+          "name.epos.north_rivudon.kin.krawczyk",
+          "name.epos.north_rivudon.kin.szymaniak",
+          "name.epos.north_rivudon.kin.walczak",
+          "name.epos.north_rivudon.kin.pawlak",
+          "name.epos.north_rivudon.kin.michalak",
+          "name.epos.north_rivudon.kin.stachura",
+          "name.epos.north_rivudon.kin.bednarz",
+          "name.epos.north_rivudon.kin.kolodziej",
+          "name.epos.north_rivudon.kin.mlynarczyk"
+        ]
+      ],
+      "weight": 2
+    },
+    {
+      "data": [
+        [
+          "name.epos.north_rivudon.trait.great",
+          "name.epos.north_rivudon.trait.little",
+          "name.epos.north_rivudon.trait.old",
+          "name.epos.north_rivudon.trait.new",
+          "name.epos.north_rivudon.trait.white",
+          "name.epos.north_rivudon.trait.black",
+          "name.epos.north_rivudon.trait.dry",
+          "name.epos.north_rivudon.trait.long",
+          "name.epos.north_rivudon.trait.high",
+          "name.epos.north_rivudon.trait.red",
+          "name.epos.north_rivudon.trait.burnt",
+          "name.epos.north_rivudon.trait.empty"
+        ],
+        [
+          "name.epos.north_rivudon.place.wola",
+          "name.epos.north_rivudon.place.gora",
+          "name.epos.north_rivudon.place.dabrowa",
+          "name.epos.north_rivudon.place.wies",
+          "name.epos.north_rivudon.place.laka",
+          "name.epos.north_rivudon.place.studnia",
+          "name.epos.north_rivudon.place.skala",
+          "name.epos.north_rivudon.place.grobla"
+        ]
+      ],
+      "weight": 3
+    }
+  ]
+}

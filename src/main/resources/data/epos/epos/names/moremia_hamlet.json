@@ -1,0 +1,48 @@
+{
+  "title": "settlement.epos.moremia_hamlet.named",
+  "sign": [ "settlement.epos.moremia_hamlet.sign.1", "settlement.epos.moremia_hamlet.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.moremia.kin.novak",
+          "name.epos.moremia.kin.svoboda",
+          "name.epos.moremia.kin.dvorak",
+          "name.epos.moremia.kin.cerny",
+          "name.epos.moremia.kin.prochazka",
+          "name.epos.moremia.kin.kucera",
+          "name.epos.moremia.kin.benes",
+          "name.epos.moremia.kin.fiala",
+          "name.epos.moremia.kin.sedlacek",
+          "name.epos.moremia.kin.zeman"
+        ]
+      ],
+      "weight": 3
+    },
+    {
+      "data": [
+        [
+          "name.epos.moremia.trait.upper",
+          "name.epos.moremia.trait.lower",
+          "name.epos.moremia.trait.new",
+          "name.epos.moremia.trait.old",
+          "name.epos.moremia.trait.great",
+          "name.epos.moremia.trait.little",
+          "name.epos.moremia.trait.white",
+          "name.epos.moremia.trait.black",
+          "name.epos.moremia.trait.long",
+          "name.epos.moremia.trait.stony"
+        ],
+        [
+          "name.epos.moremia.place.lhota",
+          "name.epos.moremia.place.ford",
+          "name.epos.moremia.place.rock",
+          "name.epos.moremia.place.mine",
+          "name.epos.moremia.place.pond",
+          "name.epos.moremia.place.glade"
+        ]
+      ],
+      "weight": 2
+    }
+  ]
+}

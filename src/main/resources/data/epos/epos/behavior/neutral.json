@@ -1,0 +1,36 @@
+{
+  "acts": {
+    "swim": {
+      "type": "epos:swim",
+      "priority": 0
+    },
+    "flee_feared": {
+      "type": "epos:flee_feared",
+      "priority": 1
+    },
+    "stroll": {
+      "type": "epos:stroll",
+      "priority": 6
+    },
+    "look_at_players": {
+      "type": "epos:look_at_players",
+      "priority": 7
+    },
+    "look_around": {
+      "type": "epos:look_around",
+      "priority": 8
+    },
+    "fight": {
+      "type": "epos:fight",
+      "priority": 2
+    },
+    "fight_back": {
+      "type": "epos:fight_back",
+      "priority": 1
+    },
+    "arm": {
+      "type": "epos:arm_when_needed",
+      "priority": 0
+    }
+  }
+}

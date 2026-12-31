@@ -1,0 +1,1 @@
+{ "type": "epos:craft_item", "when": { "kind": "axe" }, "grants": [ "epos:standard/axe" ] }

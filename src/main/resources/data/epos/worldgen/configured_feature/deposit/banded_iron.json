@@ -1,0 +1,33 @@
+{
+  "type": "epos:deposit",
+  "config": {
+    "shape": "seam",
+    "ore": "minecraft:iron_ore",
+    "hosts": [
+      "epos:gneiss",
+      "epos:grey_granite",
+      "minecraft:granite",
+      "minecraft:deepslate"
+    ],
+    "salt": 7114,
+    "spacing": 44,
+    "chance": 0.06,
+    "lands": [
+      {
+        "biomes": "#epos:ore_land/banded_iron",
+        "chance": 0.6,
+        "great_chance": 0.3
+      }
+    ],
+    "min_y": -50,
+    "max_y": 0,
+    "reach": 96,
+    "rise": 20,
+    "thickness": 7.7,
+    "beds": 3,
+    "density": 0.75,
+    "rich_share": 0.6,
+    "belt": 4000,
+    "trace": "epos:small_stony_iron_ore"
+  }
+}

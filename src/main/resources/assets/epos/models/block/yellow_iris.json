@@ -1,0 +1,1 @@
+{ "parent": "epos:block/grassy_cross", "textures": { "cross": "epos:block/yellow_iris", "detail": "epos:block/yellow_iris_detail" } }

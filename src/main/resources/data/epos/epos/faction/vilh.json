@@ -1,0 +1,11 @@
+{
+  "name": { "translate": "faction.epos.vilh" },
+  "color": "#5B4A78",
+  "lands": [ "Vil'h Wilds" ],
+  "seats": [
+    { "x": 2260, "z": 1025, "radius": 205 },
+    { "x": 2640, "z": 1155, "radius": 175, "strength": 0.9 },
+    { "x": 2540, "z": 1105, "radius": 140, "strength": 0.9 },
+    { "x": 2085, "z": 1075, "radius": 100, "strength": 0.7 }
+  ]
+}

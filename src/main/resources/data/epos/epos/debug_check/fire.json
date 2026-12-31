@@ -1,0 +1,26 @@
+{
+  "commands" : [
+    "weather clear"
+  ],
+  "items" : {
+    "minecraft:flint_and_steel" : 1,
+    "minecraft:oak_log" : 32,
+    "minecraft:oak_planks" : 64,
+    "minecraft:sand" : 16,
+    "minecraft:water_bucket" : 1
+  },
+  "steps" : [
+    {
+      "translate" : "check.epos.fire.1"
+    },
+    {
+      "translate" : "check.epos.fire.2"
+    },
+    {
+      "translate" : "check.epos.fire.3"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.fire"
+  }
+}

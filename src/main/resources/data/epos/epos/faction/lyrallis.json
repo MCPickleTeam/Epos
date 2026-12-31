@@ -1,0 +1,11 @@
+{
+  "name": { "translate": "faction.epos.lyrallis" },
+  "color": "#9C6BB0",
+  "lands": [ "Lyrallis" ],
+  "seats": [
+    { "x": 2935, "z": 1590, "radius": 125 },
+    { "x": 2845, "z": 1815, "radius": 125, "strength": 0.9 },
+    { "x": 3110, "z": 1560, "radius": 110, "strength": 0.9 },
+    { "x": 3245, "z": 1575, "radius": 70, "strength": 0.7 }
+  ]
+}

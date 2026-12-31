@@ -1,0 +1,25 @@
+{
+  "items" : {
+    "epos:bronze_kettle" : 1,
+    "epos:brushwood" : 2,
+    "epos:copper_kettle" : 1,
+    "minecraft:bucket" : 1,
+    "minecraft:flint_and_steel" : 1,
+    "minecraft:stick" : 8,
+    "minecraft:water_bucket" : 1
+  },
+  "steps" : [
+    {
+      "translate" : "check.epos.kettle.1"
+    },
+    {
+      "translate" : "check.epos.kettle.2"
+    },
+    {
+      "translate" : "check.epos.kettle.3"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.kettle"
+  }
+}

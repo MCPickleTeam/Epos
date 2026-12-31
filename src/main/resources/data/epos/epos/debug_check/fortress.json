@@ -1,0 +1,17 @@
+{
+  "commands" : [
+    "time set day",
+    "epos debug tp place epos:ternus_fortress random"
+  ],
+  "steps" : [
+    {
+      "translate" : "check.epos.fortress.1"
+    },
+    {
+      "translate" : "check.epos.fortress.2"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.fortress"
+  }
+}

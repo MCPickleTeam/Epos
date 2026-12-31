@@ -1,0 +1,5 @@
+{
+  "settlements": [ "epos:rivudonlan" ],
+  "buildings": [ "epos:barracks", "epos:manor", "epos:rivudonlan_barracks" ],
+  "people": [ { "npc": "epos:rivudonlan_watchman", "count": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 3 } } ]
+}

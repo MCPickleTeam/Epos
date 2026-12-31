@@ -1,0 +1,13 @@
+{
+  "type": "epos:dry_river",
+  "spacing": 165,
+  "chance": 0.85,
+  "shortest": 160,
+  "longest": 460,
+  "width": 46,
+  "floor": 0.2,
+  "branches": 5,
+  "winding": 0.9,
+  "ragged": 0.18,
+  "outlet": true
+}

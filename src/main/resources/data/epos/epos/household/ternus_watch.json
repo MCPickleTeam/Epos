@@ -1,0 +1,18 @@
+{
+  "settlements": [
+    "epos:ternus"
+  ],
+  "buildings": [
+    "epos:barracks"
+  ],
+  "people": [
+    {
+      "npc": "epos:ternus_watchman",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+      }
+    }
+  ]
+}

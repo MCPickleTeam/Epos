@@ -1,0 +1,14 @@
+{
+  "parent": "epos:ternus_peasant",
+  "faction": "epos:moremia",
+  "palettes": {
+    "drab": [
+      "#7A6A4A",
+      "#8A7C62",
+      "#5C5648",
+      "#6E3A2E",
+      "#3A4A5A",
+      "#325670"
+    ]
+  }
+}

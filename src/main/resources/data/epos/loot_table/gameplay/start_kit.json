@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:bread" } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "epos:commoner_survival" } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "epos:linen_shirt" } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "epos:linen_trousers" } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "epos:straw_sandals",
+        "functions": [ { "function": "minecraft:set_damage", "damage": 0.0 } ] } ] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "settlement.epos.ternus_village.named",
+  "sign": ["settlement.epos.ternus_village.sign.1", "settlement.epos.ternus_village.sign.2"],
+  "patterns": [
+    { "data": [
+      ["name.epos.ternus.root.verb", "name.epos.ternus.root.dub", "name.epos.ternus.root.hrush", "name.epos.ternus.root.kalyn", "name.epos.ternus.root.sosn", "name.epos.ternus.root.berez", "name.epos.ternus.root.tern", "name.epos.ternus.root.vyshn", "name.epos.ternus.root.iavor", "name.epos.ternus.root.iasen", "name.epos.ternus.root.hlyn", "name.epos.ternus.root.loz", "name.epos.ternus.root.mak", "name.epos.ternus.root.buzyn", "name.epos.ternus.root.barvink", "name.epos.ternus.root.zhuravl", "name.epos.ternus.root.sokol", "name.epos.ternus.root.voron", "name.epos.ternus.root.zozul", "name.epos.ternus.root.lebed", "name.epos.ternus.root.bobr", "name.epos.ternus.root.khmel", "name.epos.ternus.root.polyn"],
+      ["name.epos.ternus.end.ivka", "name.epos.ternus.end.ove", "name.epos.ternus.end.yntsi", "name.epos.ternus.end.ychi"]
+    ], "weight": 5 },
+    { "data": [
+      ["name.epos.ternus.trait.bil", "name.epos.ternus.trait.chorn", "name.epos.ternus.trait.star", "name.epos.ternus.trait.nov", "name.epos.ternus.trait.velyk", "name.epos.ternus.trait.krut", "name.epos.ternus.trait.sukh", "name.epos.ternus.trait.tykh", "name.epos.ternus.trait.dobr", "name.epos.ternus.trait.vysok", "name.epos.ternus.trait.zelen", "name.epos.ternus.trait.kholodn", "name.epos.ternus.trait.krasn"],
+      ["name.epos.ternus.place.a_krynytsia", "name.epos.ternus.place.a_hreblia", "name.epos.ternus.place.a_dolyna", "name.epos.ternus.place.a_balka", "name.epos.ternus.place.a_dibrova", "name.epos.ternus.place.a_levada", "name.epos.ternus.place.yi_iar", "name.epos.ternus.place.yi_brid", "name.epos.ternus.place.yi_rih", "name.epos.ternus.place.yi_stav", "name.epos.ternus.place.yi_hai", "name.epos.ternus.place.e_pole", "name.epos.ternus.place.e_ozero"]
+    ], "weight": 5 }
+  ]
+}

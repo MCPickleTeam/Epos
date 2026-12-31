@@ -1,0 +1,56 @@
+{
+  "parent": "epos:bandit",
+  "behavior": "epos:bandit_chief",
+  "worth": 20,
+  "skill": "trained",
+  "health": 26,
+  "spawn": null,
+  "outfit": [
+    {
+      "slot": "chainmail",
+      "chance": 0.8,
+      "options": [
+        {
+          "item": "epos:rusty_iron_mail_hauberk",
+          "weight": 3
+        },
+        {
+          "item": "epos:iron_mail_hauberk",
+          "weight": 2,
+          "worn": [
+            0.2,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.8,
+      "options": [
+        {
+          "item": "epos:rusty_iron_helmet",
+          "weight": 3
+        },
+        {
+          "item": "epos:iron_helmet",
+          "weight": 2,
+          "worn": [
+            0.2,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "tabard",
+      "chance": 1,
+      "options": [
+        {
+          "item": "epos:shoulder_mantle",
+          "palette": "drab"
+        }
+      ]
+    }
+  ]
+}

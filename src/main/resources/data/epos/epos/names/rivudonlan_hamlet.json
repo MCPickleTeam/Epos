@@ -1,0 +1,48 @@
+{
+  "title": "settlement.epos.rivudonlan_hamlet.named",
+  "sign": [ "settlement.epos.rivudonlan_hamlet.sign.1", "settlement.epos.rivudonlan_hamlet.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.rivudonlan.kin.kral",
+          "name.epos.rivudonlan.kin.pisar",
+          "name.epos.rivudonlan.kin.zvonar",
+          "name.epos.rivudonlan.kin.zahradnik",
+          "name.epos.rivudonlan.kin.kamenik",
+          "name.epos.rivudonlan.kin.bakalar",
+          "name.epos.rivudonlan.kin.dolezal",
+          "name.epos.rivudonlan.kin.malir",
+          "name.epos.rivudonlan.kin.vesely",
+          "name.epos.rivudonlan.kin.urban"
+        ]
+      ],
+      "weight": 3
+    },
+    {
+      "data": [
+        [
+          "name.epos.rivudonlan.trait.upper",
+          "name.epos.rivudonlan.trait.lower",
+          "name.epos.rivudonlan.trait.new",
+          "name.epos.rivudonlan.trait.old",
+          "name.epos.rivudonlan.trait.great",
+          "name.epos.rivudonlan.trait.little",
+          "name.epos.rivudonlan.trait.white",
+          "name.epos.rivudonlan.trait.black",
+          "name.epos.rivudonlan.trait.long",
+          "name.epos.rivudonlan.trait.stony"
+        ],
+        [
+          "name.epos.rivudonlan.place.street",
+          "name.epos.rivudonlan.place.gate",
+          "name.epos.rivudonlan.place.meadow",
+          "name.epos.rivudonlan.place.quarry",
+          "name.epos.rivudonlan.place.vineyard",
+          "name.epos.rivudonlan.place.bank"
+        ]
+      ],
+      "weight": 2
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "faction": "epos:graveluhn",
+  "size": 5,
+  "members": [
+    {
+      "data": "epos:graveluhn_militia",
+      "weight": 1
+    }
+  ],
+  "every": 90,
+  "chance": {
+    "calm": 0.25,
+    "wild": 0
+  },
+  "near": 40,
+  "far": 80,
+  "crowd": 1,
+  "settlements": 48
+}

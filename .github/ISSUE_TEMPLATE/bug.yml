@@ -1,0 +1,74 @@
+name: Bug
+description: Something works wrong, but the game does not crash.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: What you see and what you expected instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it
+      description: Step by step, starting from a new world if you can.
+    validations:
+      required: true
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options:
+        - 26.1.2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Epos version
+      description: It is shown in the Mods list and in the file name.
+      placeholder: "0.7.1"
+    validations:
+      required: true
+  - type: input
+    id: neoforge
+    attributes:
+      label: NeoForge version
+      placeholder: "26.1.2.128"
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Server
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Name the mods or the modpack you play with, and whether it also happens without them.
+    validations:
+      required: false
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Drag the file logs/latest.log here.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I use the latest version of Epos.
+          required: true
+        - label: I looked through the open issues and this one is not there yet.
+          required: true

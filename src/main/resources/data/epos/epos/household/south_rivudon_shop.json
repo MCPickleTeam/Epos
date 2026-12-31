@@ -1,0 +1,20 @@
+{
+  "settlements": [
+    "epos:south_rivudon"
+  ],
+  "buildings": [
+    "epos:merchant",
+    "epos:tavern"
+  ],
+  "people": [
+    {
+      "npc": "epos:south_rivudon_trader",
+      "count": 1
+    },
+    {
+      "npc": "epos:south_rivudon_peasant",
+      "count": 1,
+      "chance": 0.4
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{ "replace": false, "values": [ "epos:thatch", "epos:thatch_slab", "epos:thatch_stairs", "epos:straw_litter", "epos:straw_bed", "minecraft:hay_block", "minecraft:cobweb", "#minecraft:wool", "#minecraft:wool_carpets" ] }

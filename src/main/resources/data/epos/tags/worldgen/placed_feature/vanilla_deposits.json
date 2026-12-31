@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "epos:deposit/redstone_lodes",
+    "epos:deposit/diamond_pipes"
+  ]
+}

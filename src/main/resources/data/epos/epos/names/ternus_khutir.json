@@ -1,0 +1,22 @@
+{
+  "title": "settlement.epos.ternus_khutir.named",
+  "sign": ["settlement.epos.ternus_khutir.sign.1", "settlement.epos.ternus_khutir.sign.2"],
+  "patterns": [
+    { "data": [
+      ["name.epos.ternus.kin.hordiienk", "name.epos.ternus.kin.kravchenk", "name.epos.ternus.kin.tkachenk", "name.epos.ternus.kin.bondarenk", "name.epos.ternus.kin.kovalenk", "name.epos.ternus.kin.myronenk", "name.epos.ternus.kin.zakharchenk", "name.epos.ternus.kin.ostapenk", "name.epos.ternus.kin.iurchenk", "name.epos.ternus.kin.panchenk", "name.epos.ternus.kin.lytvynenk", "name.epos.ternus.kin.savchenk", "name.epos.ternus.kin.honcharenk", "name.epos.ternus.kin.stepanenk", "name.epos.ternus.kin.tymoshenk", "name.epos.ternus.kin.onyshchenk", "name.epos.ternus.kin.nazarenk", "name.epos.ternus.kin.klymenk"],
+      ["name.epos.ternus.whose.iv"]
+    ], "weight": 4 },
+    { "data": [
+      ["name.epos.ternus.man.petr", "name.epos.ternus.man.ivan", "name.epos.ternus.man.stepan", "name.epos.ternus.man.ostap", "name.epos.ternus.man.semen", "name.epos.ternus.man.danyl", "name.epos.ternus.man.panas", "name.epos.ternus.man.taras", "name.epos.ternus.man.hnat", "name.epos.ternus.man.maksym", "name.epos.ternus.man.zakhar", "name.epos.ternus.man.nazar", "name.epos.ternus.man.kyryl", "name.epos.ternus.man.bohdan", "name.epos.ternus.man.roman", "name.epos.ternus.man.demyd", "name.epos.ternus.man.levk", "name.epos.ternus.man.mark", "name.epos.ternus.man.iukhym"],
+      ["name.epos.ternus.whose.iv"]
+    ], "weight": 3 },
+    { "data": [
+      ["name.epos.ternus.woman.marus", "name.epos.ternus.woman.oksan", "name.epos.ternus.woman.hann", "name.epos.ternus.woman.kateryn", "name.epos.ternus.woman.motr", "name.epos.ternus.woman.parask", "name.epos.ternus.woman.horpyn", "name.epos.ternus.woman.khrystyn", "name.epos.ternus.woman.nast", "name.epos.ternus.woman.halyn", "name.epos.ternus.woman.ulian", "name.epos.ternus.woman.kylyn", "name.epos.ternus.woman.tetian"],
+      ["name.epos.ternus.whose.yn"]
+    ], "weight": 2 },
+    { "data": [
+      ["name.epos.ternus.trade.did", "name.epos.ternus.trade.kum", "name.epos.ternus.trade.kozak", "name.epos.ternus.trade.pasichnyk", "name.epos.ternus.trade.melnyk", "name.epos.ternus.trade.chumak", "name.epos.ternus.trade.koval", "name.epos.ternus.trade.bondar", "name.epos.ternus.trade.honchar", "name.epos.ternus.trade.sotnyk", "name.epos.ternus.trade.kobzar", "name.epos.ternus.trade.diak"],
+      ["name.epos.ternus.whose.iv"]
+    ], "weight": 2 }
+  ]
+}

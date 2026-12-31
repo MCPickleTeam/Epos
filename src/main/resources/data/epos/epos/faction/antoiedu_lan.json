@@ -1,0 +1,16 @@
+{
+  "name": { "translate": "faction.epos.antoiedu_lan" },
+  "color": "#8E5A6B",
+  "lands": [ "Antoiedu Lan" ],
+  "loosely_held": [ "Antois Wild Lands" ],
+  "seats": [
+    { "x": 1475, "z": 1550, "radius": 75 },
+    { "x": 1530, "z": 1508, "radius": 75, "strength": 0.6 },
+    { "x": 1530, "z": 1548, "radius": 75, "strength": 0.6 }
+  ],
+  "relations": {
+    "epos:antoie_alt": "mortal_enemy",
+    "epos:kamerlan": "ally",
+    "epos:moremia": "enemy"
+  }
+}

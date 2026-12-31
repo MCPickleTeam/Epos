@@ -1,0 +1,20 @@
+{
+  "commands": [
+    "time set day",
+    "epos debug tp place epos:ternus_village random"
+  ],
+  "steps": [
+    {
+      "translate": "check.epos.people.1"
+    },
+    {
+      "translate": "check.epos.people.2"
+    },
+    {
+      "translate": "check.epos.people.3"
+    }
+  ],
+  "title": {
+    "translate": "check.epos.people"
+  }
+}

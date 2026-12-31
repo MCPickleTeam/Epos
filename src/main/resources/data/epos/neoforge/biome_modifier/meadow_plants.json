@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": { "type": "neoforge:and", "values": [ "#epos:has_river_banks", "#epos:meadow_lands" ] },
+  "features": [
+    "epos:heather",
+    "epos:meadow_grass"
+  ],
+  "step": "vegetal_decoration"
+}

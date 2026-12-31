@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "epos:al_saam_khil_hills",
+    "epos:al_saam_khil_dunes",
+    "epos:al_saam_khil_oasis",
+    "epos:xarimar_mountains",
+    "epos:xarimar_canyons",
+    "epos:pughan_khaz_hills"
+  ]
+}

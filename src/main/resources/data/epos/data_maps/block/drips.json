@@ -1,0 +1,14 @@
+{
+  "values": {
+    "epos:spruce_firewood": { "fluid": "epos:pine_tar", "amount": 10 },
+    "epos:pine_firewood": { "fluid": "epos:pine_tar", "amount": 10 },
+    "epos:larch_firewood": { "fluid": "epos:pine_tar", "amount": 10 },
+    "epos:fir_firewood": { "fluid": "epos:pine_tar", "amount": 10 },
+    "#epos:conifer_logs": { "fluid": "epos:pine_tar", "amount": 40 },
+    "epos:spruce_chopping_block": { "fluid": "epos:pine_tar", "amount": 40 },
+    "epos:pine_chopping_block": { "fluid": "epos:pine_tar", "amount": 40 },
+    "epos:larch_chopping_block": { "fluid": "epos:pine_tar", "amount": 40 },
+    "epos:fir_chopping_block": { "fluid": "epos:pine_tar", "amount": 40 },
+    "epos:birch_bark": { "fluid": "epos:birch_tar", "amount": 20 }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "title": "settlement.epos.north_rivudon_monastery.named",
+  "sign": [ "settlement.epos.north_rivudon_monastery.sign.1", "settlement.epos.north_rivudon_monastery.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.north_rivudon.root.oak",
+          "name.epos.north_rivudon.root.willow",
+          "name.epos.north_rivudon.root.lime",
+          "name.epos.north_rivudon.root.birch",
+          "name.epos.north_rivudon.root.apple",
+          "name.epos.north_rivudon.root.pine",
+          "name.epos.north_rivudon.root.alder",
+          "name.epos.north_rivudon.root.hornbeam",
+          "name.epos.north_rivudon.root.ash",
+          "name.epos.north_rivudon.root.maple",
+          "name.epos.north_rivudon.root.reed",
+          "name.epos.north_rivudon.root.stone"
+        ],
+        [ "name.epos.north_rivudon.end.ica", "name.epos.north_rivudon.end.ice", "name.epos.north_rivudon.end.ik" ]
+      ],
+      "weight": 5
+    }
+  ]
+}

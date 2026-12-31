@@ -1,0 +1,3 @@
+{ "on": "plate", "knowledge": "epos:upgrade/lining", "label": "smithing.epos.upgrade_lining", "line": "smithing.epos.plate_lined",
+  "needs": [ { "item": "#minecraft:wool", "count": 1, "count_by": { "cuirass": 2 } } ],
+  "sets": { "epos:lining": "wool" } }

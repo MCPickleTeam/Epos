@@ -1,0 +1,30 @@
+{
+  "common": true,
+  "layouts": [{ "weight": 1, "data": {
+    "sunk": 1,
+    "key": {
+      "A": { "block": { "type": "minecraft:weighted_state_provider", "entries": [{ "weight": 3, "data": { "Name": "minecraft:coarse_dirt" } }, { "weight": 1, "data": { "Name": "minecraft:dirt_path" } }, { "weight": 2, "data": { "Name": "minecraft:grass_block" } }] } },
+      "B": { "block": { "type": "minecraft:weighted_state_provider", "entries": [{ "data": { "Name": "epos:brushwood", "Properties": { "facing": "north", "lit": "true" } }, "weight": 2 }, { "data": { "Name": "epos:brushwood", "Properties": { "facing": "north", "lit": "false" } }, "weight": 1 }] }, "data": { "Brushwood": 4 } },
+      "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "x" } } } },
+      "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "z" } } } },
+      "E": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_beam", "Properties": { "axis": "y" } } } },
+      "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "north", "half": "bottom" } } } },
+      "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+      "H": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "south", "half": "bottom" } } } },
+      "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_beam", "Properties": { "axis": "x" } } } },
+      "J": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_table" } } },
+      "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } },
+      "L": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:hay_block", "Properties": { "axis": "y" } } } },
+      "M": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chopping_block" } } },
+      "N": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_firewood", "Properties": { "count": "5", "facing": "north" } } } },
+      "O": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:water_cauldron", "Properties": { "level": "3" } } } }
+    },
+    "layers": [
+      ["AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA"],
+      ["", "   CCC", "", "N D B D", "N D   D O", " M", " E     E", "   JJ", " EK  LKE"],
+      ["", "", "", "", "", "", " E     E", "", " E    KE"],
+      ["", "", "", "", "", "", " FFFFFFF", " GGGGGGG", " EIIIIIE"],
+      ["", "", "", "", "", "", "", " FFFFFFF", " HHHHHHH"]
+    ]
+  } }]
+}

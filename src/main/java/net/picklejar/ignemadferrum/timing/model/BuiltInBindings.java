@@ -1,0 +1,196 @@
+package net.picklejar.ignemadferrum.timing.model;
+
+import net.picklejar.ignemadferrum.craft.WorkFrameBlock;
+import net.picklejar.ignemadferrum.furniture.LyingItems;
+import net.picklejar.ignemadferrum.item.Carrying;
+import net.picklejar.ignemadferrum.vat.VatBlock;
+import net.picklejar.ignemadferrum.wood.Woodwork;
+import net.picklejar.ignemadferrum.fire.Burning;
+import net.picklejar.ignemadferrum.fire.EmberBlock;
+import net.picklejar.ignemadferrum.fire.Hearths;
+import net.picklejar.ignemadferrum.wood.FirewoodBlock;
+import net.picklejar.ignemadferrum.worldgen.GroundLitterBlock;
+import net.picklejar.ignemadferrum.wood.ChoppingBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DispensibleContainerItem;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.ItemAbilities;
+
+import static net.picklejar.ignemadferrum.timing.model.BlockPredicates.*;
+import static net.picklejar.ignemadferrum.timing.model.EntityPredicates.*;
+
+public class BuiltInBindings {
+    public static void registerAll(TimerResolver resolver) {
+        resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.CHOP)
+                .targetFilter((ctx, binding) -> ctx.hasBlockTarget()
+                        && ChoppingBlock.ready(ctx.player().level(), ctx.targetPos(), ctx.stack())).build());
+
+        resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.WEAVE)
+                .targetFilter((ctx, binding) -> ctx.hasBlockTarget() && !ctx.player().isSecondaryUseActive()
+                        && WorkFrameBlock.ready(ctx.player().level(), ctx.targetPos(), ctx.stack())).build());
+
+        resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.HEW)
+                .targetFilter((ctx, binding) -> ctx.hasBlockTarget() && Woodwork.isAxe(ctx.stack())
+                        && Woodwork.hews(new UseOnContext(ctx.player(), ctx.hand(), ctx.hitResult()))).build());
+
+        resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.KINDLE)
+                .targetFilter((ctx, binding) -> ctx.hasBlockTarget() && Burning.kindles(ctx.player(), ctx.hand(), ctx.hitResult())).build());
+
+        resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.BEAT)
+                .targetFilter((ctx, binding) -> ctx.hasBlockTarget() && (EmberBlock.beaten(ctx.player().level(), ctx.targetPos(), ctx.player(), ctx.stack())
+                        || !ctx.player().isSecondaryUseActive() && EmberBlock.smothered(ctx.player().level(), ctx.targetPos(), ctx.stack()))).build());
+
+        resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.STIR)
+                .targetFilter((ctx, binding) -> ctx.hasBlockTarget() && VatBlock.stirs(ctx.player().level(), ctx.targetPos(), ctx.stack())).build());
+
+        resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.GATHER)
+                .targetFilter((ctx, binding) -> ctx.hasBlockTarget() && Carrying.lifts(ctx.player(), ctx.targetPos(), ctx.stack())).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.GATHER)
+                .targetFilter((ctx, binding) -> {
+                    if (!ctx.hasBlockTarget() || builds(ctx.stack()) || ctx.player().isSecondaryUseActive() && !ctx.stack().isEmpty()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    return (state.is(GATHERED) || state.getBlock() instanceof LyingItems) && !(state.getBlock() instanceof FirewoodBlock && (ctx.stack().is(state.getBlock().asItem()) || Hearths.lights(ctx.stack())))
+                            && !(state.getBlock() instanceof GroundLitterBlock litter && litter.heaps(ctx.stack()));
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.CONTAINER)
+                .targetFilter((ctx, binding) -> {
+                    if (!ctx.hasBlockTarget()) return false;
+                    return isContainer(ctx.player().level(), ctx.targetPos());
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.WORKSTATION)
+                .targetFilter((ctx, binding) -> {
+                    if (!ctx.hasBlockTarget()) return false;
+                    return isWorkstation(ctx.player().level(), ctx.targetPos());
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.BED)
+                .targetFilter((ctx, binding) -> {
+                    if (!ctx.hasBlockTarget()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    return isBed(state);
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.TILL)
+                .itemAbility(Identifier.fromNamespaceAndPath("minecraft", "hoe_till"), (ctx, binding) -> {
+                    if (!ctx.hasBlockTarget()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    UseOnContext useCtx = new UseOnContext(ctx.player(), ctx.hand(), ctx.hitResult());
+                    return state.getToolModifiedState(useCtx, ItemAbilities.HOE_TILL, false) != null;
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.PATH)
+                .itemAbility(Identifier.fromNamespaceAndPath("minecraft", "shovel_flatten"), (ctx, binding) -> {
+                    if (!ctx.hasBlockTarget()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    UseOnContext useCtx = new UseOnContext(ctx.player(), ctx.hand(), ctx.hitResult());
+                    return state.getToolModifiedState(useCtx, ItemAbilities.SHOVEL_FLATTEN, false) != null;
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.HANG)
+                .itemAbility(Identifier.fromNamespaceAndPath("epos", "hang"), (ctx, binding) -> {
+                    if (ctx.stack().isEmpty()) return false;
+                    return InteractionPredicates.isHangingEntityItem(ctx.stack().getItem());
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.HANG)
+                .itemAbility(Identifier.fromNamespaceAndPath("epos", "spawn_egg"), (ctx, binding) -> {
+                    if (ctx.stack().isEmpty()) return false;
+                    if (!InteractionPredicates.isSpawnEggItem(ctx.stack())) return false;
+                    if (!ctx.hasBlockTarget()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    if (state.hasBlockEntity()) return false;
+                    return true;
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.PLANT)
+                .itemAbility(Identifier.fromNamespaceAndPath("epos", "seeds"), (ctx, binding) -> {
+                    if (ctx.stack().isEmpty()) return false;
+                    if (!ctx.hasBlockTarget()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    boolean isSeed = ctx.stack().is(ItemTags.VILLAGER_PLANTABLE_SEEDS);
+                    if (!isSeed && ctx.stack().getItem() instanceof BlockItem blockItem) {
+                        isSeed = blockItem.getBlock().defaultBlockState().is(BlockTags.CROPS);
+                    }
+                    if (!isSeed) return false;
+                    return InteractionContextFactory.canPlantOnBlock(state);
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.PLANT)
+                .itemAbility(Identifier.fromNamespaceAndPath("epos", "saplings"), (ctx, binding) -> {
+                    if (ctx.stack().isEmpty()) return false;
+                    if (!ctx.hasBlockTarget()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    boolean isSapling = ctx.stack().is(ItemTags.SAPLINGS);
+                    if (!isSapling && ctx.stack().getItem() instanceof BlockItem blockItem) {
+                        isSapling = blockItem.getBlock().defaultBlockState().is(BlockTags.SAPLINGS);
+                    }
+                    if (!isSapling) return false;
+                    return InteractionContextFactory.canPlantOnBlock(state);
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.HARVEST)
+                .targetFilter((ctx, binding) -> {
+                    if (!ctx.stack().isEmpty()) return false;
+                    if (!ctx.hasBlockTarget()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    return InteractionContextFactory.isHarvestableBlock(state);
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.SHEAR)
+                .itemAbility(Identifier.fromNamespaceAndPath("epos", "shears"), (ctx, binding) -> {
+                    if (ctx.stack().isEmpty()) return false;
+                    if (!InteractionPredicates.isShearsItem(ctx.stack())) return false;
+                    if (!ctx.hasEntityTarget()) return false;
+                    return InteractionPredicates.isShearable(ctx.targetEntity());
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.MILK)
+                .itemAbility(Identifier.fromNamespaceAndPath("epos", "bucket_milk"), (ctx, binding) -> {
+                    if (ctx.stack().isEmpty()) return false;
+                    if (!InteractionPredicates.isBucketItem(ctx.stack().getItem())) return false;
+                    if (!ctx.hasEntityTarget()) return false;
+                    return ctx.targetEntity() instanceof Animal;
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.BUCKET)
+                .itemAbility(Identifier.fromNamespaceAndPath("epos", "bucket"), (ctx, binding) -> {
+                    if (ctx.stack().isEmpty()) return false;
+                    if (!InteractionPredicates.isBucketItem(ctx.stack().getItem())) return false;
+                    if (!ctx.hasBlockTarget()) return false;
+                    BlockState state = ctx.player().level().getBlockState(ctx.targetPos());
+                    boolean isEmpty = InteractionPredicates.isEmptyBucket(ctx.stack());
+                    if (isEmpty) {
+                        return !state.getFluidState().isEmpty();
+                    } else {
+                        if (ctx.hitResult() instanceof BlockHitResult hit) {
+                            BlockPos above = ctx.targetPos().relative(hit.getDirection());
+                            BlockState aboveState = ctx.player().level().getBlockState(above);
+                            if (aboveState.isAir()) return true;
+                        }
+                        return false;
+                    }
+                }).build());
+
+        resolver.addBinding(TimerBinding.builder().target(TimerClass.PLACE_BLOCK)
+                .itemAbility(Identifier.fromNamespaceAndPath("epos", "place_block"), (ctx, binding) -> {
+                    if (ctx.stack().isEmpty()) return false;
+                    if (!(ctx.stack().getItem() instanceof BlockItem)) return false;
+                    if (ctx.stack().getItem() instanceof DispensibleContainerItem) return false;
+                    if (!ctx.hasBlockTarget()) return false;
+                    return !ctx.player().level().getBlockState(ctx.targetPos()).hasBlockEntity();
+                }).build());
+
+        resolver.exemptItemPredicate(BlockPredicates::isExempt);
+    }
+}

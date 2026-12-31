@@ -1,0 +1,181 @@
+{
+  "map": "epos:maps/terralbiomepackmap.png",
+  "blocks_per_pixel": 64,
+  "metres_per_block": 16,
+  "origin": {
+    "x": -122400,
+    "z": -108448
+  },
+  "spawn": {
+    "pixel_x": 1912,
+    "pixel_z": 1694
+  },
+  "rivers": {
+    "color": "#38578A",
+    "level": 63,
+    "narrowest": 64,
+    "widening": 64,
+    "depth": 7,
+    "deepening": 2.2,
+    "valley": 60,
+    "winding": 40,
+    "bed": [ "minecraft:gravel", "minecraft:coarse_dirt", "minecraft:dirt", "minecraft:mud" ],
+    "bank": [ "minecraft:gravel", "minecraft:gravel", "minecraft:coarse_dirt", "minecraft:coarse_dirt" ],
+    "marsh": [ "minecraft:mud", "minecraft:dirt", "epos:quagmire", "minecraft:mud" ],
+    "islands": [
+      { "spacing": 700, "chance": 0.7, "river": 120, "width": [ 0.24, 0.4 ], "length": [ 1.2, 2.8 ], "aside": 0.1 },
+      { "spacing": 260, "chance": 0.3, "river": 100, "width": [ 0.06, 0.14 ], "length": [ 0.25, 0.6 ], "aside": 0.8 }
+    ]
+  },
+  "cliffs": {
+    "reach": 96,
+    "drop": 2,
+    "depth": 24,
+    "noise": "epos:terrumbra_surface_grain",
+    "turf": 0.3,
+    "faces": [
+      { "rock": "epos:limestone", "seam": { "rock": "epos:grey_granite", "share": 0.143 }, "mix": [
+        { "block": "epos:limestone", "weight": 5 },
+        { "block": "epos:limestone_cobbled", "weight": 2 },
+        { "block": "epos:limestone_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "epos:grey_granite", "mix": [
+        { "block": "epos:grey_granite", "weight": 5 },
+        { "block": "epos:grey_granite_cobbled", "weight": 2 },
+        { "block": "epos:grey_granite_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "epos:gneiss", "mix": [
+        { "block": "epos:gneiss", "weight": 5 },
+        { "block": "epos:gneiss_cobbled", "weight": 2 },
+        { "block": "epos:gneiss_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "epos:buff_sandstone", "mix": [
+        { "block": "epos:buff_sandstone", "weight": 5 },
+        { "block": "epos:buff_sandstone_cobbled", "weight": 2 },
+        { "block": "epos:buff_sandstone_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "epos:greywacke", "seam": { "rock": "epos:dark_slate", "share": 0.143 }, "mix": [
+        { "block": "epos:greywacke", "weight": 5 },
+        { "block": "epos:greywacke_cobbled", "weight": 2 },
+        { "block": "epos:greywacke_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "epos:dark_slate", "mix": [
+        { "block": "epos:dark_slate", "weight": 5 },
+        { "block": "epos:dark_slate_cobbled", "weight": 2 },
+        { "block": "epos:dark_slate_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "epos:shell_limestone", "mix": [
+        { "block": "epos:shell_limestone", "weight": 5 },
+        { "block": "epos:shell_limestone_cobbled", "weight": 2 },
+        { "block": "epos:shell_limestone_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "minecraft:stone", "mix": [
+        { "block": "minecraft:stone", "weight": 5 },
+        { "block": "minecraft:cobblestone", "weight": 2 },
+        { "block": "minecraft:mossy_cobblestone", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "epos:red_slate", "mix": [
+        { "block": "epos:red_slate", "weight": 5 },
+        { "block": "epos:red_slate_cobbled", "weight": 2 },
+        { "block": "epos:red_slate_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] },
+      { "rock": "epos:autumn_slate", "mix": [
+        { "block": "epos:autumn_slate", "weight": 5 },
+        { "block": "epos:autumn_slate_cobbled", "weight": 2 },
+        { "block": "epos:autumn_slate_cobbled_mossy", "weight": 1, "min_downfall": 0.35 }
+      ] }
+    ]
+  },
+  "color_names": {
+    "#3B8F93": "Hot Ocean",
+    "#1C3B5E": "Icy Ocean",
+    "#2B7189": "Warm Ocean",
+    "#235676": "Cool Ocean",
+    "#1D210D": "Terrumbra Wilds",
+    "#59793F": "Ichomis Jungles",
+    "#2A5A22": "Ichomicot",
+    "#D9C48A": "Xarid Sands",
+    "#96918A": "Aramar Mountains",
+    "#E6DCCD": "Salt Sands",
+    "#373F29": "Londuarc Forests",
+    "#A49A4E": "Ichomis Savannas",
+    "#766A28": "Pughan Khaz Steppes",
+    "#272A19": "Vil'h Wilds",
+    "#8A5F47": "Krovmar Mountains",
+    "#B2AB72": "Savakh Wilds",
+    "#143224": "Coutze Wilds",
+    "#849964": "Rovenolth",
+    "#C0A55C": "Ichomis Hot Steppes",
+    "#77726D": "The Arc",
+    "#4D87A6": "Almi's Eye Lake",
+    "#DFE3EE": "Isfal Crag Mountains",
+    "#AEB7C6": "Isfal Crag Foothills",
+    "#626D46": "Garnnoir Lan",
+    "#303226": "Chimera's Forest",
+    "#0F2A21": "Hautar Cold Swamps",
+    "#757B59": "Antoie Alt",
+    "#576B44": "Otar",
+    "#4D733B": "Dareolant",
+    "#709066": "Ternus",
+    "#6A5E4C": "Graveluhn",
+    "#6C6C2F": "Antois Wild Lands",
+    "#80995B": "North Rivudon",
+    "#767863": "Antoiedu Lan",
+    "#7F8467": "Crag",
+    "#556D39": "Lyrallis",
+    "#555724": "Ottorlan",
+    "#C0CDC4": "Lyrmar Foothills",
+    "#3D5937": "Targ Shang",
+    "#ECEFF2": "Lyrmar Mountains",
+    "#A29CA1": "Almi's Eye Foothills",
+    "#0F3B36": "Lantar Swamp",
+    "#485C41": "Kingdom Moremia",
+    "#344A33": "Kamerlan",
+    "#BFB8BD": "Almi's Eye Mountains",
+    "#A6B36C": "Rivudonlan",
+    "#7A9C55": "Regillistra",
+    "#5A7A50": "South Rivudon",
+    "#1C2A22": "Lantar Dead Swamp",
+    "#3C8149": "One-Saint Empire",
+    "#1E5E55": "Lamards Swamps",
+    "#1F4D2A": "Baron Lanat",
+    "#426F4C": "The Hub",
+    "#5F6F3A": "Lham Shang",
+    "#276E62": "Thardu-lahn",
+    "#8D7D55": "Krovmar Slopes",
+    "#8E9568": "Billuse",
+    "#5F4F35": "Terracan",
+    "#7F8B60": "Sokh'mar",
+    "#8F8130": "Pughan Khaz Hills",
+    "#596135": "Lyratar",
+    "#9CA25E": "Al-Saam Khil",
+    "#C2B076": "Island",
+    "#84796A": "Dry Mountain Foothills",
+    "#9AA396": "Dry Mountain",
+    "#A5AE9F": "Ichomar Foothills",
+    "#C6D3CD": "Ichomar Mountains",
+    "#9A7A52": "Xarimar Canyons",
+    "#A6906A": "Xarimar Mountains",
+    "#566453": "Argelum",
+    "#33241C": "Volcanic Ashes",
+    "#3A3532": "Volcanic Hills",
+    "#1F0F14": "Volcano"
+  },
+  "terrain_defaults": {
+    "land_base_height": 96,
+    "biome_selection_scale_blocks": 384,
+    "ocean_floor_height": 32,
+    "amplitude": 32,
+    "ridge_strength": 0.8,
+    "noise_scale": 1.0,
+    "noise_octaves": 4.0,
+    "noise_lacunarity": 2.0,
+    "noise_persistence": 0.5,
+    "transition": {
+      "radius_blocks": 128,
+      "falloff": 2.0,
+      "width_variation": 0.35,
+      "variation_scale_blocks": 384
+    }
+  }
+}

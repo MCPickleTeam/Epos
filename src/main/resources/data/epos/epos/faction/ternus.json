@@ -1,0 +1,14 @@
+{
+  "name": { "translate": "faction.epos.ternus" },
+  "color": "#D9A92E",
+  "lands": [ "Ternus" ],
+  "seats": [
+    { "x": 1990, "z": 1530, "radius": 145 },
+    { "x": 1925, "z": 1640, "radius": 95, "strength": 0.8 }
+  ],
+  "relations": {
+    "epos:red_lanat": "enemy",
+    "epos:black_lanat": "enemy",
+    "epos:rovenolth": "enemy"
+  }
+}

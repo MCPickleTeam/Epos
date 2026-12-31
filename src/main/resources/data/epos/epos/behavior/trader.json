@@ -1,0 +1,16 @@
+{
+  "parent": "epos:resident",
+  "roams": 8,
+  "acts": {
+    "go_home": {
+      "type": "epos:go_home",
+      "priority": 4,
+      "when": "always",
+      "within": 4
+    },
+    "stroll": {
+      "type": "epos:nothing",
+      "priority": 6
+    }
+  }
+}

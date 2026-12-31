@@ -1,0 +1,41 @@
+{
+  "pack": "South Rivudon",
+  "color": "#5A7A50",
+  "terrain": "land",
+  "climate": { "temperature": 0.55, "downfall": 0.5 },
+  "ground": { "rock_layers": [
+    { "block": "epos:greywacke", "down_to": 35, "variation": 18, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:limestone", "down_to": 5, "variation": 12, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:grey_granite", "down_to": -40, "variation": 15, "noise": "epos:terrumbra_rock" },
+    { "block": "minecraft:deepslate" } ] },
+  "biomes": {
+    "south_rivudon_steppe": { "weight": 15, "template": "steppe",
+      "relief": { "base_height": 70, "height_multiplier": 0.2 },
+      "climate": { "downfall": 0.4 },
+      "flora": { "density": 0.04 },
+      "features": { "feather_grass": "epos:steppe_feather_grass", "tall_grass": "minecraft:patch_tall_grass", "grass": "minecraft:patch_grass_plain", "dead_bush": null } },
+
+    "south_rivudon_meadows": { "weight": 19, "template": "plains",
+      "relief": { "base_height": 68, "height_multiplier": 0.15, "forms": { "epos:relief/rampart": 0 } },
+      "flora": { "trees": { "oak": { "species": "epos:oak", "weight": 2 },
+                            "willow": { "species": "epos:willow", "weight": 1 } },
+                 "density": 0.12 },
+      "features": { "wildflowers": "minecraft:wildflowers_meadow", "firefly_bush": "minecraft:patch_firefly_bush_near_water", "flowers": "minecraft:flower_meadow" },
+      "variants": { "chance": 0.3, "large": [["light_forest", 1]], "small": [["flowers", 2]] } },
+
+    "south_rivudon_slopes": { "weight": 30, "template": "hills",
+      "relief": { "base_height": 90, "height_multiplier": 0.6,
+                  "transition": { "radius_blocks": 96, "falloff": 1.4, "width_variation": 0.3, "variation_scale_blocks": 384 } },
+      "flora": { "trees": { "beech": { "species": "epos:beech", "weight": 3 }, "spruce": { "species": "epos:spruce", "weight": 3 }, "oak": { "species": "epos:oak", "weight": 1 }, "fir": { "species": "epos:fir", "weight": 1 }, "hornbeam": { "species": "epos:hornbeam", "weight": 1 } },
+                 "density": 1.2 },
+      "features": { "bush": "minecraft:patch_bush", "fallen_trees": "epos:fallen_spruce_sparse" },
+      "variants": { "chance": 0.5, "large": [["hill_woods", 3], ["forested_hills", 1]], "small": [] } },
+
+    "south_rivudon_woods": { "weight": 36, "template": "forest",
+      "relief": { "base_height": 84, "height_multiplier": 0.5, "transition": { "radius_blocks": 96, "falloff": 1.4, "width_variation": 0.3, "variation_scale_blocks": 384 } },
+      "flora": { "trees": { "beech": { "species": "epos:beech", "weight": 5 }, "spruce": { "species": "epos:spruce", "weight": 3 }, "oak": { "species": "epos:oak", "weight": 2 }, "fir": { "species": "epos:fir", "weight": 1 }, "pine": { "species": "epos:pine", "weight": 1 }, "hornbeam": { "species": "epos:hornbeam", "weight": 1 }, "birch": null, "fancy_oak": null } },
+      "features": { "fern": "minecraft:patch_large_fern", "fallen_trees": "epos:fallen_spruce_sparse",
+                    "mushrooms": "minecraft:brown_mushroom_normal", "bush": "minecraft:patch_bush" },
+      "variants": { "large": [["old_growth_taiga", 1], ["forested_hills", 1]] } }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "roams": 20,
+  "chases": 32,
+  "talks": true,
+  "acts": {
+    "swim": {
+      "type": "epos:swim",
+      "priority": 0
+    },
+    "flee_feared": {
+      "type": "epos:nothing",
+      "priority": 1
+    },
+    "stroll": {
+      "type": "epos:stroll",
+      "priority": 6
+    },
+    "look_at_players": {
+      "type": "epos:look_at_players",
+      "priority": 7
+    },
+    "look_around": {
+      "type": "epos:look_around",
+      "priority": 8
+    },
+    "fight": {
+      "type": "epos:fight",
+      "priority": 2
+    },
+    "open_doors": {
+      "type": "epos:open_doors",
+      "priority": 3
+    },
+    "keep_near_home": {
+      "type": "epos:keep_near_home",
+      "priority": 5
+    },
+    "fight_back": {
+      "type": "epos:fight_back",
+      "priority": 1
+    },
+    "help_own": {
+      "type": "epos:help_own",
+      "priority": 2,
+      "within": 32
+    },
+    "hunt_outlaws": {
+      "type": "epos:hunt_players",
+      "priority": 3,
+      "only_outlaws": true
+    },
+    "hunt_enemies": {
+      "type": "epos:hunt_enemies",
+      "priority": 4
+    },
+    "arm": {
+      "type": "epos:arm_when_needed",
+      "priority": 0
+    }
+  }
+}

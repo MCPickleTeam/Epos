@@ -1,0 +1,3 @@
+{ "on": "plate", "knowledge": "epos:upgrade/chain", "label": "smithing.epos.upgrade_chain.{piece}", "line": "smithing.epos.plate_chained.{piece}",
+  "needs": [ { "item": "epos:{metal}_chains", "count": 2, "count_by": { "cuirass": 3, "vambraces": 1 } }, { "item": "#epos:nails", "count": 2 } ],
+  "sets": { "epos:chained": true } }

@@ -1,0 +1,58 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "key": {
+          ".": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:air" } } },
+          "=": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dirt_path" } } },
+          "#": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 4, "data": { "Name": "minecraft:cobblestone" } },
+                { "weight": 1, "data": { "Name": "minecraft:mossy_cobblestone" } },
+                { "weight": 1, "data": { "Name": "minecraft:andesite" } }
+              ]
+            }
+          },
+          "P": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_planks" } } },
+          "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_planks" } } },
+          "s": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "top" } } } },
+          "M": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "x" } } } },
+          "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "y" } } } },
+          "X": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_log", "Properties": { "axis": "x" } } } },
+          "Z": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_log", "Properties": { "axis": "z" } } } },
+          "O": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:painted_logs" } } },
+          "R": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "east" } } } },
+          "r": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "west" } } } },
+          "T": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "north" } } } },
+          "t": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "south" } } } },
+          "|": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_fence" } } },
+          "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower" } } } },
+          "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper" } } } },
+          "*": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:bell", "Properties": { "attachment": "ceiling", "facing": "north" } } } }
+        },
+        "layers": [
+          [ "    =", "    =", "    =", "    =", "  #####", "  #PPP#", "  #PPP#", "  #PPP#", "  #####" ],
+          [ "", "", "", "", "  IXDXI", "  Z...Z", "  Z...Z", "  Z...Z", "  IXXXI" ],
+          [ "", "", "", "", "  IXdXI", "  Z...Z", "  Z...Z", "  Z...Z", "  IXXXI" ],
+          [ "", "", "", "", "  IOOOI", "  O...O", "  O...O", "  O...O", "  IOOOI" ],
+          [ "", "", "", "", "  IXXXI", "  Z...Z", "  Z...Z", "  Z...Z", "  IXXXI" ],
+          [ "", "", "", " TTTTTTT", " RPPPPPr", " RPsssPr", " RMMMMMr", " RPsssPr", " RPPPPPr", " ttttttt" ],
+          [ "", "", "", "", "  TTTTT", "  RKKKr", "  RK.Kr", "  RKKKr", "  ttttt" ],
+          [ "", "", "", "", "", "   IsI", "  MMMMM", "   IsI" ],
+          [ "", "", "", "", "", "   I|I", "   |.|", "   I|I" ],
+          [ "", "", "", "", "", "   I.I", "   ...", "   I.I" ],
+          [ "", "", "", "", "", "   I.I", "   .*.", "   I.I" ],
+          [ "", "", "", "", "  TTTTT", "  RPPPr", "  RMMMr", "  RPPPr", "  ttttt" ],
+          [ "", "", "", "", "", "   TTT", "   RKr", "   ttt" ],
+          [ "", "", "", "", "", "", "    K" ],
+          [ "", "", "", "", "", "", "    |" ]
+        ]
+      }
+    }
+  ]
+}

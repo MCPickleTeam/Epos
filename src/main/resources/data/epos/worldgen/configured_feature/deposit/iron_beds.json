@@ -1,0 +1,36 @@
+{
+  "type": "epos:deposit",
+  "config": {
+    "shape": "seam",
+    "ore": "minecraft:iron_ore",
+    "hosts": [
+      "epos:limestone",
+      "epos:shell_limestone",
+      "epos:buff_sandstone",
+      "epos:greywacke",
+      "epos:dark_slate",
+      "epos:red_slate",
+      "minecraft:stone"
+    ],
+    "salt": 7101,
+    "spacing": 28,
+    "chance": 0.06,
+    "lands": [
+      {
+        "biomes": "#epos:ore_land/iron_beds",
+        "chance": 0.7,
+        "great_chance": 0.3
+      }
+    ],
+    "min_y": 0,
+    "max_y": 58,
+    "reach": 128,
+    "rise": 12,
+    "thickness": 4.4,
+    "beds": 3,
+    "density": 0.7,
+    "rich_share": 0.45,
+    "belt": 4000,
+    "trace": "epos:small_stony_iron_ore"
+  }
+}

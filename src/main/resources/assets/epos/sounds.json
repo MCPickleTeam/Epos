@@ -1,0 +1,165 @@
+{
+  "block.pickaxe_ring": {
+    "subtitle": "subtitles.epos.pickaxe_ring",
+    "sounds": [
+      { "name": "minecraft:random/anvil_land", "volume": 0.16, "pitch": 1.75 },
+      { "name": "minecraft:random/anvil_land", "volume": 0.14, "pitch": 1.85 },
+      { "name": "minecraft:random/anvil_land", "volume": 0.15, "pitch": 1.65 }
+    ]
+  },
+  "ambient.wind.breeze": { "sounds": ["epos:ambient/wind/breeze"] },
+  "ambient.wind.leaves": { "sounds": ["epos:ambient/wind/leaves"] },
+  "ambient.wind.gale": { "sounds": ["epos:ambient/wind/gale"] },
+  "ambient.birds.woods": { "sounds": ["epos:ambient/birds/blackbird1", "epos:ambient/birds/blackbird2", "epos:ambient/birds/blackbird3", "epos:ambient/birds/blackbird4", "epos:ambient/birds/blackbird5", "epos:ambient/birds/blackbird6", "epos:ambient/birds/blackbird7", "epos:ambient/birds/blackbird8", "epos:ambient/birds/robin1", "epos:ambient/birds/robin2", "epos:ambient/birds/robin3", "epos:ambient/birds/robin4", "epos:ambient/birds/robin5", "epos:ambient/birds/robin6", "epos:ambient/birds/robin7", "epos:ambient/birds/chaffinch1", "epos:ambient/birds/chaffinch2"] },
+  "ambient.birds.field": { "sounds": ["epos:ambient/birds/skylark1", "epos:ambient/birds/skylark2", "epos:ambient/birds/skylark3", "epos:ambient/birds/skylark4", "epos:ambient/birds/skylark5"] },
+  "ambient.birds.shore": { "sounds": [] },
+  "ambient.birds.night": { "sounds": ["epos:ambient/birds/owl1", "epos:ambient/birds/owl2", "epos:ambient/birds/owl3"] },
+  "entity.moose.ambient": {
+    "subtitle": "subtitles.epos.moose.ambient",
+    "sounds": ["epos:entity/moose/call1", "epos:entity/moose/call2", "epos:entity/moose/call3", "epos:entity/moose/call4"]
+  },
+  "entity.moose.warn": {
+    "subtitle": "subtitles.epos.moose.warn",
+    "sounds": ["epos:entity/moose/snort1", "epos:entity/moose/snort2", "epos:entity/moose/snort3"]
+  },
+  "entity.moose.hurt": {
+    "subtitle": "subtitles.epos.moose.hurt",
+    "sounds": ["epos:entity/moose/hurt1", "epos:entity/moose/hurt2", "epos:entity/moose/hurt3"]
+  },
+  "entity.moose.death": {
+    "subtitle": "subtitles.epos.moose.death",
+    "sounds": ["epos:entity/moose/death1", "epos:entity/moose/death2"]
+  },
+  "entity.rearer.ambient": {
+    "subtitle": "subtitles.epos.rearer.ambient",
+    "sounds": ["epos:entity/rearer/bleat1", "epos:entity/rearer/bleat2", "epos:entity/rearer/bleat3", "epos:entity/rearer/bleat4", "epos:entity/rearer/bleat5"]
+  },
+  "entity.rearer.warn": {
+    "subtitle": "subtitles.epos.rearer.warn",
+    "sounds": ["epos:entity/rearer/warn1", "epos:entity/rearer/warn2"]
+  },
+  "entity.rearer.hurt": {
+    "subtitle": "subtitles.epos.rearer.hurt",
+    "sounds": ["epos:entity/rearer/hurt1", "epos:entity/rearer/hurt2", "epos:entity/rearer/hurt3", "epos:entity/rearer/hurt4", "epos:entity/rearer/hurt5"]
+  },
+  "entity.rearer.death": {
+    "subtitle": "subtitles.epos.rearer.death",
+    "sounds": ["epos:entity/rearer/death1", "epos:entity/rearer/death2"]
+  },
+  "entity.blindling.scream": {
+    "subtitle": "subtitles.entity.wolf.whine",
+    "sounds": [
+      { "name": "epos:entity/blindling/scream1", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/scream2", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/scream3", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/scream4", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/scream5", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/noncommercial/howl1", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/noncommercial/howl2", "attenuation_distance": 64 }
+    ]
+  },
+  "entity.blindling.notice": {
+    "subtitle": "subtitles.entity.fox.screech",
+    "sounds": [
+      { "name": "epos:entity/blindling/notice1", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/notice2", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/notice3", "attenuation_distance": 64 },
+      { "name": "epos:entity/blindling/notice4", "attenuation_distance": 64 }
+    ]
+  },
+  "entity.blindling.murmur": {
+    "subtitle": "subtitles.entity.wolf.pant",
+    "sounds": [
+      { "name": "epos:entity/blindling/murmur1" },
+      { "name": "epos:entity/blindling/murmur2" },
+      { "name": "epos:entity/blindling/murmur3" },
+      { "name": "epos:entity/blindling/murmur4" },
+      { "name": "epos:entity/blindling/murmur5" },
+      { "name": "epos:entity/blindling/murmur6" },
+      { "name": "epos:entity/blindling/murmur7" },
+      { "name": "epos:entity/blindling/murmur8" },
+      { "name": "epos:entity/blindling/murmur9" },
+      { "name": "epos:entity/blindling/murmur10" },
+      { "name": "epos:entity/blindling/murmur11" }
+    ]
+  },
+  "entity.blindling.growl": {
+    "subtitle": "subtitles.entity.wolf.growl",
+    "sounds": [
+      { "name": "epos:entity/blindling/noncommercial/growl1", "weight": 2 },
+      { "name": "epos:entity/blindling/noncommercial/growl2", "weight": 2 },
+      { "name": "epos:entity/blindling/noncommercial/growl3", "weight": 2 },
+      { "name": "minecraft:mob/wolf/big/growl1", "pitch": 0.7 },
+      { "name": "minecraft:mob/wolf/big/growl2", "pitch": 0.7 },
+      { "name": "minecraft:mob/wolf/big/growl3", "pitch": 0.7 },
+      { "name": "minecraft:mob/wolf/angry/growl1", "pitch": 0.75 },
+      { "name": "minecraft:mob/wolf/angry/growl2", "pitch": 0.75 },
+      { "name": "minecraft:mob/wolf/angry/growl3", "pitch": 0.75 }
+    ]
+  },
+  "entity.blindling.snarl": {
+    "subtitle": "subtitles.entity.wolf.growl",
+    "sounds": [
+      { "name": "epos:entity/blindling/snarl1", "weight": 3 },
+      { "name": "epos:entity/blindling/snarl2", "weight": 3 },
+      { "name": "minecraft:mob/wolf/angry/growl1", "pitch": 0.95 },
+      { "name": "minecraft:mob/wolf/angry/growl2", "pitch": 0.95 },
+      { "name": "minecraft:mob/wolf/angry/growl3", "pitch": 0.95 },
+      { "name": "minecraft:mob/wolf/grumpy/growl1", "pitch": 0.9 },
+      { "name": "minecraft:mob/wolf/grumpy/growl2", "pitch": 0.9 },
+      { "name": "minecraft:mob/wolf/grumpy/growl3", "pitch": 0.9 }
+    ]
+  },
+  "entity.blindling.sniff": {
+    "subtitle": "subtitles.entity.fox.sniff",
+    "sounds": [
+      { "name": "minecraft:mob/sniffer/sniffing1", "pitch": 1.25 },
+      { "name": "minecraft:mob/sniffer/sniffing2", "pitch": 1.25 },
+      { "name": "minecraft:mob/sniffer/sniffing3", "pitch": 1.25 },
+      { "name": "minecraft:mob/sniffer/scenting1", "pitch": 1.25 },
+      { "name": "minecraft:mob/sniffer/scenting2", "pitch": 1.25 },
+      { "name": "minecraft:mob/sniffer/scenting3", "pitch": 1.25 }
+    ]
+  },
+  "entity.blindling.attack": {
+    "subtitle": "subtitles.epos.blindling.attack",
+    "sounds": [
+      { "name": "epos:entity/blindling/attack1", "weight": 2 },
+      { "name": "epos:entity/blindling/attack2", "weight": 2 },
+      { "name": "minecraft:mob/wolf/angry/growl1", "pitch": 1.2 },
+      { "name": "minecraft:mob/wolf/angry/growl2", "pitch": 1.2 },
+      { "name": "minecraft:mob/wolf/angry/growl3", "pitch": 1.2 }
+    ]
+  },
+  "entity.blindling.hurt": {
+    "subtitle": "subtitles.epos.blindling.hurt",
+    "sounds": [
+      { "name": "epos:entity/blindling/hurt1", "weight": 2 },
+      { "name": "epos:entity/blindling/hurt2", "weight": 2 },
+      { "name": "epos:entity/blindling/hurt3", "weight": 2 },
+      { "name": "minecraft:mob/wolf/angry/hurt1", "pitch": 0.7 },
+      { "name": "minecraft:mob/wolf/angry/hurt2", "pitch": 0.7 },
+      { "name": "minecraft:mob/wolf/angry/hurt3", "pitch": 0.7 }
+    ]
+  },
+  "entity.blindling.death": {
+    "subtitle": "subtitles.epos.blindling.death",
+    "sounds": [
+      { "name": "epos:entity/blindling/death1", "weight": 2 },
+      { "name": "epos:entity/blindling/death2", "weight": 2 },
+      { "name": "minecraft:mob/wolf/angry/death", "pitch": 0.65 }
+    ]
+  },
+  "entity.blindling.strange_attack": {
+    "subtitle": "subtitles.entity.wolf.growl",
+    "sounds": [ { "name": "epos:entity.blindling.attack", "type": "event" } ]
+  },
+  "entity.blindling.strange_hurt": {
+    "subtitle": "subtitles.entity.wolf.hurt",
+    "sounds": [ { "name": "epos:entity.blindling.hurt", "type": "event" } ]
+  },
+  "entity.blindling.strange_death": {
+    "subtitle": "subtitles.entity.wolf.death",
+    "sounds": [ { "name": "epos:entity.blindling.death", "type": "event" } ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "key": {
+          "A": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 3, "data": { "Name": "minecraft:coarse_dirt" } },
+                { "weight": 1, "data": { "Name": "minecraft:dirt_path" } },
+                { "weight": 2, "data": { "Name": "minecraft:grass_block" } }
+              ]
+            }
+          },
+          "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_fence" } } },
+          "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch" } } },
+          "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:carved_pumpkin", "Properties": { "facing": "south" } } } },
+          "E": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:hay_block", "Properties": { "axis": "y" } } } },
+          "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:target" } } },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_litter", "Properties": { "segment_amount": "3" } } } },
+          "H": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:stripped_oak_log", "Properties": { "axis": "y" } } } },
+          "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_beam", "Properties": { "axis": "y" } } } },
+          "J": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:light_blue_wall_banner", "Properties": { "facing": "south" } } },
+            "data": {
+              "patterns": [
+                { "pattern": "epos:graveluhn_light_blue", "color": "light_blue" },
+                { "pattern": "epos:graveluhn_white", "color": "white" },
+                { "pattern": "epos:graveluhn_green", "color": "green" },
+                { "pattern": "epos:graveluhn_red", "color": "red" },
+                { "pattern": "epos:graveluhn_black", "color": "black" },
+                { "pattern": "epos:graveluhn_yellow", "color": "yellow" }
+              ]
+            }
+          },
+          "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "west", "part": "foot" } } } },
+          "L": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "west", "part": "head" } } } },
+          "M": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } }
+        },
+        "layers": [
+          [ "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA" ],
+          [ "BBBB     BBBB", "B           B", "B           B", "    H   H", "B           B", "B           B", "   B  B  B", " G         G", " E  LKI M  E" ],
+          [ "", "", "", "    H   H", "", "", "  BCBBCBBCB", "", " F    I    F" ],
+          [ "", "", "", "", "", "", "   D  D  D", "", "      I" ],
+          [ "", "", "", "", "", "", "", "      J", "      I" ],
+          [ "", "", "", "", "", "", "", "", "      B" ]
+        ]
+      }
+    }
+  ]
+}

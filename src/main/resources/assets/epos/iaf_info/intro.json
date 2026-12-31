@@ -1,0 +1,1 @@
+{ "order": 10, "pages": [ { "picture": "epos:book/intro_0", "frames": 2, "frame_time": 20 }, { "picture": "epos:book/intro_1", "frames": 2, "frame_time": 8 } ] }

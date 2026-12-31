@@ -1,0 +1,1 @@
+{ "parent": "epos:block/short_grass_full", "textures": { "particle": "epos:block/short_grass_straw", "grass": "epos:block/short_grass_straw" } }

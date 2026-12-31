@@ -1,0 +1,418 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 2,
+        "mirrored": true,
+        "key": {
+          ".": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:air"
+              }
+            }
+          },
+          "~": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:water"
+              }
+            }
+          },
+          "#": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:limestone_cobbled"
+              }
+            }
+          },
+          "=": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 3,
+                  "data": {
+                    "Name": "minecraft:gravel"
+                  }
+                },
+                {
+                  "weight": 2,
+                  "data": {
+                    "Name": "minecraft:dirt_path"
+                  }
+                }
+              ]
+            }
+          },
+          "X": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_log",
+                "Properties": {
+                  "axis": "x"
+                }
+              }
+            }
+          },
+          "Z": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_log",
+                "Properties": {
+                  "axis": "z"
+                }
+              }
+            }
+          },
+          "I": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:oak_beam",
+                "Properties": {
+                  "axis": "y"
+                }
+              }
+            }
+          },
+          "M": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:oak_beam",
+                "Properties": {
+                  "axis": "x"
+                }
+              }
+            }
+          },
+          "T": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:thatch_stairs",
+                "Properties": {
+                  "facing": "north"
+                }
+              }
+            }
+          },
+          "t": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:thatch_stairs",
+                "Properties": {
+                  "facing": "south"
+                }
+              }
+            }
+          },
+          "k": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_stairs",
+                "Properties": {
+                  "facing": "south",
+                  "half": "top"
+                }
+              }
+            }
+          },
+          "q": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_stairs",
+                "Properties": {
+                  "facing": "north",
+                  "half": "top"
+                }
+              }
+            }
+          }
+        },
+        "layers": [
+          [
+            "       .",
+            "",
+            "  ####",
+            "  #~~#",
+            "  #~~#",
+            "  ####",
+            "",
+            ""
+          ],
+          [
+            "",
+            " ======",
+            " =####=",
+            " =#~~#=",
+            " =#~~#=",
+            " =####=",
+            " ======",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  XXXX",
+            "  Z..Z",
+            "  Z..Z",
+            "  XXXX",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  I  I",
+            "",
+            "",
+            "  I  I",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  I  I",
+            "",
+            "",
+            "  I  I",
+            "",
+            ""
+          ],
+          [
+            "",
+            " TTTTTT",
+            " kMMMMk",
+            "",
+            "",
+            " qMMMMq",
+            " tttttt",
+            ""
+          ],
+          [
+            "",
+            "",
+            " TTTTTT",
+            " k    k",
+            " q    q",
+            " tttttt",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            " TTTTTT",
+            " tttttt",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 2,
+        "mirrored": true,
+        "key": {
+          ".": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:air"
+              }
+            }
+          },
+          "~": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:water"
+              }
+            }
+          },
+          "#": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:limestone_cobbled"
+              }
+            }
+          },
+          "=": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 3,
+                  "data": {
+                    "Name": "minecraft:gravel"
+                  }
+                },
+                {
+                  "weight": 2,
+                  "data": {
+                    "Name": "minecraft:dirt_path"
+                  }
+                }
+              ]
+            }
+          },
+          "X": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_log",
+                "Properties": {
+                  "axis": "x"
+                }
+              }
+            }
+          },
+          "Z": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_log",
+                "Properties": {
+                  "axis": "z"
+                }
+              }
+            }
+          },
+          "I": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:oak_beam",
+                "Properties": {
+                  "axis": "y"
+                }
+              }
+            }
+          },
+          "M": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:oak_beam",
+                "Properties": {
+                  "axis": "x"
+                }
+              }
+            }
+          },
+          "|": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_fence"
+              }
+            }
+          },
+          "v": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:vat",
+                "Properties": {
+                  "axis": "y",
+                  "closed": "true",
+                  "sealed": "false"
+                }
+              }
+            }
+          }
+        },
+        "layers": [
+          [
+            "       .",
+            "",
+            "  ####",
+            "  #~~#",
+            "  #~~#",
+            "  ####",
+            "",
+            ""
+          ],
+          [
+            "",
+            " ======",
+            " =####=",
+            "I=#~~#=",
+            " =#~~#=",
+            " =####=",
+            " ======",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  XXXX",
+            "I Z..Z",
+            "  Z..Z",
+            "  XXXXv",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "I",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "I   |",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "I   |",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "MMMMM",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    }
+  ]
+}

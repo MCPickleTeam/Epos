@@ -1,0 +1,1 @@
+{ "type": "epos:boiling", "fluid": { "ingredient": "epos:lye", "amount": 1000 }, "result": { "id": "epos:potash" }, "seconds": 300 }

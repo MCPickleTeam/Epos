@@ -1,0 +1,31 @@
+{
+  "order": 50,
+  "pages": [
+    {
+      "picture": "epos:book/place_0",
+      "frames": 2,
+      "frame_time": 6,
+      "recipe": "epos:assembly_bench"
+    },
+    {
+      "picture": "epos:book/place_1",
+      "frames": 2,
+      "frame_time": 16
+    },
+    {
+      "picture": "epos:book/place_2",
+      "frames": 2,
+      "frame_time": 8
+    },
+    {
+      "picture": "epos:book/place_3",
+      "frames": 2,
+      "frame_time": 8
+    },
+    {
+      "recipe": "epos:quick_flint_axe"
+    },
+    {},
+    {}
+  ]
+}

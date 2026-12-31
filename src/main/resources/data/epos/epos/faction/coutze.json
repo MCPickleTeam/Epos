@@ -1,0 +1,11 @@
+{
+  "name": { "translate": "faction.epos.coutze" },
+  "color": "#2F6B4A",
+  "lands": [ "Coutze Wilds" ],
+  "seats": [
+    { "x": 3245, "z": 1360, "radius": 200 },
+    { "x": 3455, "z": 1205, "radius": 190, "strength": 0.9 },
+    { "x": 3140, "z": 1420, "radius": 150, "strength": 0.9 },
+    { "x": 3459, "z": 1440, "radius": 80, "strength": 0.7 }
+  ]
+}

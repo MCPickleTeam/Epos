@@ -1,0 +1,3 @@
+{ "on": "garment", "knowledge": "epos:upgrade/lining", "label": "smithing.epos.mail_lining", "line": "smithing.epos.mail_lined",
+  "needs": [ { "item": "#minecraft:wool", "count": 2 } ],
+  "sets": { "epos:lining": "wool" } }

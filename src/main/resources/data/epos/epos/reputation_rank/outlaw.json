@@ -1,0 +1,7 @@
+{
+  "name": {
+    "translate": "reputation.epos.rank.outlaw"
+  },
+  "from": -1000,
+  "outlaw": true
+}

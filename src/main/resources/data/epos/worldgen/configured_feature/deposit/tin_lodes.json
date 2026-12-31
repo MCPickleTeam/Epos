@@ -1,0 +1,33 @@
+{
+  "type": "epos:deposit",
+  "config": {
+    "shape": "lode",
+    "ore": "epos:tin_ore",
+    "hosts": [
+      "epos:gneiss",
+      "epos:grey_granite",
+      "minecraft:granite",
+      "minecraft:stone"
+    ],
+    "salt": 7166,
+    "spacing": 36,
+    "chance": 0.06,
+    "lands": [
+      {
+        "biomes": "#epos:ore_land/tin_lodes",
+        "chance": 0.65,
+        "great_chance": 0.3
+      }
+    ],
+    "min_y": -40,
+    "max_y": 35,
+    "reach": 90,
+    "rise": 45.6,
+    "thickness": 3.5,
+    "beds": 4,
+    "density": 0.65,
+    "rich_share": 0.45,
+    "belt": 3000,
+    "trace": "epos:small_stony_tin_ore"
+  }
+}

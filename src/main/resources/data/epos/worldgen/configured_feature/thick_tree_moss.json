@@ -1,0 +1,1 @@
+{ "type": "epos:bark_growth", "config": { "block": "epos:tree_moss", "on": "epos:living_logs", "reach": 4, "from": 0, "to": 6, "trunks": 0.6, "cover": 0.5 } }

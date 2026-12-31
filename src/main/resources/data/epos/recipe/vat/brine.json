@@ -1,0 +1,1 @@
+{ "type": "epos:vat", "fluid": { "ingredient": "minecraft:water", "amount": 1000 }, "items": [ { "ingredient": "epos:salt_shard", "count": 2 } ], "result_fluid": { "id": "epos:brine", "amount": 1000 } }

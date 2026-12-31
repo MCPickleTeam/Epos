@@ -1,0 +1,1 @@
+{ "item": "epos:stone_axe_head", "slot": "head", "kind": "axe", "material": "stone", "sides": 1, "key": "axe_stone", "style": "common", "becomes": "minecraft:stone_axe", "made_with": ["minecraft:stick", "epos:fiber_twine"] }

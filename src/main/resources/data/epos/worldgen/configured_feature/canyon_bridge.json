@@ -1,0 +1,16 @@
+{
+  "type": "epos:natural_bridge",
+  "config": {
+    "from": 40,
+    "top": { "Name": "minecraft:red_sand" },
+    "layers": [
+      { "state": { "Name": "epos:autumn_slate" }, "thickness": 4 },
+      { "state": { "Name": "minecraft:terracotta" }, "thickness": 2 },
+      { "state": { "Name": "minecraft:red_sandstone" }, "thickness": 3 },
+      { "state": { "Name": "epos:red_slate" }, "thickness": 3 },
+      { "state": { "Name": "minecraft:orange_terracotta" }, "thickness": 2 },
+      { "state": { "Name": "epos:autumn_slate" }, "thickness": 3 },
+      { "state": { "Name": "minecraft:smooth_red_sandstone" }, "thickness": 2 }
+    ]
+  }
+}

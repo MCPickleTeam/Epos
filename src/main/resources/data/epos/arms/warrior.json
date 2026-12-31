@@ -1,0 +1,47 @@
+{
+  "kinds": {
+    "spear": {
+      "weight": 3,
+      "parts": {
+        "handle": {
+          "items": {
+            "epos:haft": 1
+          }
+        }
+      }
+    },
+    "axe": 3,
+    "mace": 3
+  },
+  "metals": {
+    "iron": 4,
+    "steel": 3
+  },
+  "parts": {
+    "handle": {
+      "items": {
+        "minecraft:stick": 1
+      }
+    },
+    "binding": {
+      "items": {
+        "epos:wedge": 1,
+        "epos:iron_nails": 3
+      }
+    },
+    "wrap": {
+      "chance": 0.8,
+      "items": {
+        "minecraft:leather": 1
+      }
+    }
+  },
+  "quality": [
+    35,
+    65
+  ],
+  "worn": [
+    0.05,
+    0.3
+  ]
+}

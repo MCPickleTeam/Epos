@@ -1,0 +1,17 @@
+{
+  "items" : {
+    "epos:birch_bark" : 16,
+    "epos:spruce_bark" : 16
+  },
+  "steps" : [
+    {
+      "translate" : "check.epos.bark.1"
+    },
+    {
+      "translate" : "check.epos.bark.2"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.bark"
+  }
+}

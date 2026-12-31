@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "epos:ottorlan_plains",
+    "epos:ottorlan_pinewoods",
+    "epos:ottorlan_uplands",
+    "epos:north_rivudon_steppe",
+    "epos:north_rivudon_fields",
+    "epos:north_rivudon_gullies",
+    "epos:north_rivudon_jura",
+    "epos:north_rivudon_woods",
+    "epos:graveluhn",
+    "epos:dareolant",
+    "epos:lantar_dead_swamp",
+    "epos:lantar_dead_swamp_upland",
+    "epos:londuarc_forests"
+  ]
+}

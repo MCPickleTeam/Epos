@@ -1,0 +1,186 @@
+{
+  "parent": "epos:ternus_watchman",
+  "behavior": "epos:warrior",
+  "worth": 25,
+  "outfit": [
+    {
+      "slot": "chainmail",
+      "chance": 0.95,
+      "options": [
+        {
+          "item": "epos:iron_mail_hauberk",
+          "weight": 3,
+          "worn": [
+            0.15,
+            0.45
+          ]
+        },
+        {
+          "item": "epos:steel_mail_hauberk",
+          "worn": [
+            0.15,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "coif",
+      "chance": 0.85,
+      "options": [
+        {
+          "item": "epos:iron_mail_coif",
+          "weight": 3,
+          "worn": [
+            0.15,
+            0.45
+          ]
+        },
+        {
+          "item": "epos:steel_mail_coif",
+          "worn": [
+            0.15,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "options": [
+        {
+          "item": "epos:iron_helmet",
+          "weight": 2,
+          "worn": [
+            0.15,
+            0.45
+          ]
+        },
+        {
+          "item": "epos:steel_helmet",
+          "worn": [
+            0.15,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "trousers",
+      "options": [
+        {
+          "item": "epos:wool_hose",
+          "palette": "livery"
+        }
+      ]
+    },
+    {
+      "slot": "hat",
+      "options": [
+        {
+          "item": "epos:padded_coif",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "gloves",
+      "chance": 0.8,
+      "options": [
+        {
+          "item": "epos:leather_gloves",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "chausses",
+      "chance": 0.6,
+      "options": [
+        {
+          "item": "epos:iron_mail_chausses",
+          "weight": 3,
+          "worn": [
+            0.15,
+            0.45
+          ]
+        },
+        {
+          "item": "epos:steel_mail_chausses",
+          "worn": [
+            0.15,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "cuirass",
+      "chance": 0.2,
+      "options": [
+        {
+          "item": "epos:iron_cuirass",
+          "worn": [
+            0.15,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "vambrace",
+      "chance": 0.3,
+      "options": [
+        {
+          "item": "epos:iron_vambraces",
+          "worn": [
+            0.15,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "tabard",
+      "options": [
+        {
+          "item": "epos:waffenrock",
+          "weight": 3,
+          "palette": "livery"
+        },
+        {
+          "item": "epos:tabard",
+          "palette": "livery"
+        }
+      ]
+    }
+  ],
+  "offhand": {
+    "chance": 0.75,
+    "options": [
+      {
+        "item": "epos:wooden_round_shield",
+        "worn": [
+          0.1,
+          0.5
+        ]
+      }
+    ]
+  },
+  "palettes": {
+    "livery": [
+      "#D9A92E",
+      "#D9A92E",
+      "#BF9528",
+      "#A58023",
+      "#EFBA33",
+      "#24407A",
+      "#1F3868"
+    ]
+  },
+  "weapons": [
+    {
+      "arms": "epos:warrior"
+    }
+  ]
+}

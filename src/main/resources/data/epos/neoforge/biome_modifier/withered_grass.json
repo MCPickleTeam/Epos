@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": { "type": "neoforge:and", "values": [ "#epos:has_ground_litter", "#epos:has_withered_grass", { "type": "neoforge:not", "value": "#epos:frozen" } ] },
+  "features": "epos:withered_grass",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,4 @@
+{ "multipart": [
+  { "apply": { "model": "minecraft:block/dark_oak_leaves" } },
+  { "apply": [ { "model": "epos:block/blackthorn_berries", "y": 0 }, { "model": "epos:block/blackthorn_berries", "y": 90 }, { "model": "epos:block/blackthorn_berries", "y": 180 }, { "model": "epos:block/blackthorn_berries", "y": 270 } ] }
+] }

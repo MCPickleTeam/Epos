@@ -1,0 +1,19 @@
+{
+  "parent": "epos:ternus_militia",
+  "faction": "epos:kamerlan",
+  "palettes": {
+    "drab": [
+      "#A79A2B",
+      "#7A6A2E",
+      "#5A2E2A",
+      "#4A4A3A"
+    ],
+    "livery": [
+      "#A79A2B",
+      "#A79A2B",
+      "#938826",
+      "#7F7521",
+      "#B8A92F"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "notes": [
+    {
+      "title": {
+        "translate": "menu.epos.notes.world"
+      },
+      "text": {
+        "translate": "menu.epos.notes.world.text"
+      }
+    },
+    {
+      "title": {
+        "translate": "menu.epos.notes.create"
+      },
+      "text": {
+        "translate": "menu.epos.notes.create.text"
+      }
+    },
+    {
+      "title": {
+        "translate": "menu.epos.notes.fight"
+      },
+      "text": {
+        "translate": "menu.epos.notes.fight.text"
+      }
+    },
+    {
+      "title": {
+        "translate": "menu.epos.notes.discord"
+      },
+      "text": {
+        "translate": "menu.epos.notes.discord.text"
+      },
+      "link": "https://discord.gg/QtxgJPzduS"
+    }
+  ]
+}

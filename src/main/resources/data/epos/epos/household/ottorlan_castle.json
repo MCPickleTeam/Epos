@@ -1,0 +1,5 @@
+{
+  "settlements": [ "epos:ottorlan" ],
+  "buildings": [ "epos:ottorlan_castle" ],
+  "people": [ { "npc": "epos:ottorlan_warrior", "count": { "type": "minecraft:uniform", "min_inclusive": 3, "max_inclusive": 5 } } ]
+}

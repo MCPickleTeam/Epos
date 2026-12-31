@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "epos:rovenolth_forest",
+    "epos:rovenolth_larch_forest",
+    "epos:rovenolth_plains",
+    "epos:rovenolth_slopes",
+    "epos:rovenolth_escarpment",
+    "epos:dareolant"
+  ]
+}

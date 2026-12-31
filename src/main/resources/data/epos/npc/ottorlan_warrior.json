@@ -1,0 +1,19 @@
+{
+  "parent": "epos:ternus_warrior",
+  "faction": "epos:ottorlan",
+  "palettes": {
+    "drab": [
+      "#355E3B",
+      "#4E5A3A",
+      "#6B4A2B",
+      "#5A5F66"
+    ],
+    "livery": [
+      "#355E3B",
+      "#355E3B",
+      "#2F5334",
+      "#28472D",
+      "#3A6741"
+    ]
+  }
+}

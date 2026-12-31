@@ -1,0 +1,23 @@
+{
+  "type": "epos:deposit",
+  "config": {
+    "shape": "pipe",
+    "ore": "minecraft:diamond_ore",
+    "hosts": [
+      "minecraft:deepslate"
+    ],
+    "salt": 7244,
+    "spacing": 56,
+    "chance": 0.6,
+    "great_chance": 0.3,
+    "min_y": -54,
+    "max_y": -46,
+    "reach": 13,
+    "rise": 40,
+    "thickness": 13,
+    "beds": 1,
+    "density": 0.06,
+    "rich_share": 1,
+    "belt": 2500
+  }
+}

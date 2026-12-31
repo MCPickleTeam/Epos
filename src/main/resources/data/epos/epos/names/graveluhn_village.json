@@ -1,0 +1,49 @@
+{
+  "title": "settlement.epos.graveluhn_village.named",
+  "sign": [ "settlement.epos.graveluhn_village.sign.1", "settlement.epos.graveluhn_village.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.graveluhn.root.fir",
+          "name.epos.graveluhn.root.bear",
+          "name.epos.graveluhn.root.sheep",
+          "name.epos.graveluhn.root.beech",
+          "name.epos.graveluhn.root.eagle",
+          "name.epos.graveluhn.root.juniper",
+          "name.epos.graveluhn.root.stone",
+          "name.epos.graveluhn.root.lynx",
+          "name.epos.graveluhn.root.cheese",
+          "name.epos.graveluhn.root.mist"
+        ],
+        [ "name.epos.graveluhn.end.ets", "name.epos.graveluhn.end.yn", "name.epos.graveluhn.end.ivka", "name.epos.graveluhn.end.ysko" ]
+      ],
+      "weight": 5
+    },
+    {
+      "data": [
+        [
+          "name.epos.graveluhn.trait.upper",
+          "name.epos.graveluhn.trait.lower",
+          "name.epos.graveluhn.trait.new",
+          "name.epos.graveluhn.trait.old",
+          "name.epos.graveluhn.trait.great",
+          "name.epos.graveluhn.trait.little",
+          "name.epos.graveluhn.trait.white",
+          "name.epos.graveluhn.trait.black",
+          "name.epos.graveluhn.trait.long",
+          "name.epos.graveluhn.trait.stony"
+        ],
+        [
+          "name.epos.graveluhn.place.polonyna",
+          "name.epos.graveluhn.place.ridge",
+          "name.epos.graveluhn.place.river",
+          "name.epos.graveluhn.place.slope",
+          "name.epos.graveluhn.place.waterfall",
+          "name.epos.graveluhn.place.hollow"
+        ]
+      ],
+      "weight": 4
+    }
+  ]
+}

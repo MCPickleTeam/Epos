@@ -1,0 +1,97 @@
+{
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:add",
+      "argument1": "epos:map_parameter/base_height",
+      "argument2": { "type": "epos:relief_forms", "forms": "#epos:relief_forms" }
+    },
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": "epos:map_parameter/amplitude",
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "epos:fbm",
+              "kind": "fbm",
+              "octaves": "epos:map_parameter/noise_octaves",
+              "frequency": {
+                "type": "minecraft:mul",
+                "argument1": "epos:map_parameter/noise_scale",
+                "argument2": 0.001953125
+              },
+              "lacunarity": "epos:map_parameter/noise_lacunarity",
+              "persistence": "epos:map_parameter/noise_persistence",
+              "sharpness": 0.0
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": 0.45,
+              "argument2": {
+                "type": "epos:fbm",
+                "kind": "fbm",
+                "octaves": 3.0,
+                "frequency": {
+                  "type": "minecraft:mul",
+                  "argument1": "epos:map_parameter/noise_scale",
+                  "argument2": 0.0009765625
+                },
+                "lacunarity": "epos:map_parameter/noise_lacunarity",
+                "persistence": "epos:map_parameter/noise_persistence",
+                "sharpness": 0.0
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": 0.2,
+              "argument2": {
+                "type": "epos:fbm",
+                "kind": "fbm",
+                "octaves": 2.0,
+                "frequency": {
+                  "type": "minecraft:mul",
+                  "argument1": "epos:map_parameter/noise_scale",
+                  "argument2": 0.015625
+                },
+                "lacunarity": "epos:map_parameter/noise_lacunarity",
+                "persistence": "epos:map_parameter/noise_persistence",
+                "sharpness": 0.0
+              }
+            },
+            "argument2": "epos:terrumbra/macro_relief"
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": "epos:map_parameter/ridge_strength",
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": 1.0,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": -1.0,
+                "argument2": "epos:map_parameter/ridge_sharpness"
+              }
+            },
+            "argument2": "epos:terrumbra/ridge_shape"
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": "epos:map_parameter/ridge_sharpness",
+            "argument2": "epos:terrumbra/ridge_shape_sharp"
+          }
+        }
+      }
+    }
+  }

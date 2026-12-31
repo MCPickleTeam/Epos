@@ -1,0 +1,8 @@
+{
+  "chapter": "epos:forestry",
+  "page": 3,
+  "pickup": [
+    "#epos:firewood",
+    "#epos:planks"
+  ]
+}

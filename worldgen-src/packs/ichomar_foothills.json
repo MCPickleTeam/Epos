@@ -1,0 +1,13 @@
+{
+  "pack": "Ichomar Foothills",
+  "color": "#A5AE9F",
+  "terrain": "land",
+  "climate": { "temperature": 2.0 },
+  "flora": { "trees": { "spruce": null, "pine": null,
+                        "acacia": { "species": "epos:acacia", "weight": 3 },
+                        "baobab": { "species": "epos:baobab", "weight": 1 } } },
+  "biomes": {
+    "ichomar_foothills": { "weight": 1, "template": "foothills",
+      "variants": { "large": [["forested_hills", 1], ["mossy_boulders", 1]] } }
+  }
+}

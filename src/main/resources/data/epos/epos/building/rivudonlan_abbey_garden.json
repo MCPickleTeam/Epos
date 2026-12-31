@@ -1,0 +1,82 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "mirrored": true,
+        "key": {
+          "=": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 4, "data": { "Name": "minecraft:gravel" } },
+                { "weight": 2, "data": { "Name": "epos:buff_sandstone_cobbled" } },
+                { "weight": 2, "data": { "Name": "minecraft:dirt_path" } }
+              ]
+            }
+          },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:grass_block" } } },
+          "f": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 2, "data": { "Name": "minecraft:oxeye_daisy" } },
+                { "weight": 2, "data": { "Name": "minecraft:cornflower" } },
+                { "weight": 2, "data": { "Name": "minecraft:azure_bluet" } },
+                { "weight": 1, "data": { "Name": "minecraft:poppy" } },
+                { "weight": 1, "data": { "Name": "epos:nettle" } }
+              ]
+            },
+            "chance": 0.8
+          },
+          "l": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_leaves", "Properties": { "persistent": "true" } } } },
+          "Y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "y" } } } },
+          "V": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:beehive", "Properties": { "facing": "north" } } } }
+        },
+        "layers": [
+          [
+            "GGGGGG=GGGGGG",
+            "GGGGGG=GGGGGG",
+            "GGGGGG=GGGGGG",
+            "GGGGGG=GGGGGG",
+            "GGGGGG=GGGGGG",
+            "G===========G",
+            "GGGGGG=GGGGGG",
+            "GGGGGG=GGGGGG",
+            "GGGGGG=GGGGGG",
+            "GGGGGG=GGGGGG",
+            "GGGGGG=GGGGGG"
+          ]
+        ],
+        "groups": [
+          [
+            { "weight": 1, "data": [ { "piece": "herbs", "at": [ 1, 1, 1 ] } ] },
+            { "weight": 1, "data": [ { "piece": "orchard", "at": [ 1, 1, 1 ] } ] },
+            { "weight": 1, "data": [ { "piece": "apiary", "at": [ 1, 1, 1 ] } ] }
+          ]
+        ],
+        "pieces": {
+          "herbs": [ [ "f f f f f f", "f f f f f f", "f f f f f f", "", "", "", "f f f f f f", "f f f f f f", "f f f f f f" ] ],
+          "orchard": [
+            [ "", " Y       Y", "", "", "", "", "", " Y       Y" ],
+            [ "", " Y       Y", "", "", "", "", "", " Y       Y" ],
+            [ "", " Y       Y", "", "", "", "", "", " Y       Y" ],
+            [ "lll     lll", "lYl     lYl", "lll     lll", "", "", "", "lll     lll", "lYl     lYl", "lll     lll" ],
+            [ "lll     lll", "lll     lll", "lll     lll", "", "", "", "lll     lll", "lll     lll", "lll     lll" ],
+            [ "", " l       l", "", "", "", "", "", " l       l" ]
+          ],
+          "apiary": [
+            [ "", "ffff     Y", "ffff", "", "", "", "", "", " V V   V V" ],
+            [ "", "         Y" ],
+            [ "", "         Y" ],
+            [ "        lll", "        lYl", "        lll" ],
+            [ "        lll", "        lll", "        lll" ],
+            [ "", "         l" ]
+          ]
+        }
+      }
+    }
+  ]
+}

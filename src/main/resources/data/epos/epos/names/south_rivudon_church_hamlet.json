@@ -1,0 +1,57 @@
+{
+  "title": "settlement.epos.south_rivudon_church_hamlet.named",
+  "sign": [ "settlement.epos.south_rivudon_hamlet.sign.1", "settlement.epos.south_rivudon_hamlet.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.south_rivudon.kin.kovac",
+          "name.epos.south_rivudon.kin.balaz",
+          "name.epos.south_rivudon.kin.hudak",
+          "name.epos.south_rivudon.kin.krajci",
+          "name.epos.south_rivudon.kin.mlynar",
+          "name.epos.south_rivudon.kin.baca",
+          "name.epos.south_rivudon.kin.valach",
+          "name.epos.south_rivudon.kin.gajdos",
+          "name.epos.south_rivudon.kin.sedlak",
+          "name.epos.south_rivudon.kin.simko",
+          "name.epos.south_rivudon.kin.oravec",
+          "name.epos.south_rivudon.kin.hruska",
+          "name.epos.south_rivudon.kin.drevar",
+          "name.epos.south_rivudon.kin.sokol"
+        ]
+      ],
+      "weight": 2
+    },
+    {
+      "data": [
+        [
+          "name.epos.south_rivudon.trait.horna",
+          "name.epos.south_rivudon.trait.dolna",
+          "name.epos.south_rivudon.trait.vysna",
+          "name.epos.south_rivudon.trait.nizna",
+          "name.epos.south_rivudon.trait.nova",
+          "name.epos.south_rivudon.trait.stara",
+          "name.epos.south_rivudon.trait.velka",
+          "name.epos.south_rivudon.trait.mala",
+          "name.epos.south_rivudon.trait.cierna",
+          "name.epos.south_rivudon.trait.biela",
+          "name.epos.south_rivudon.trait.pusta"
+        ],
+        [
+          "name.epos.south_rivudon.place.lehota",
+          "name.epos.south_rivudon.place.bana",
+          "name.epos.south_rivudon.place.ves",
+          "name.epos.south_rivudon.place.poruba",
+          "name.epos.south_rivudon.place.bystrica",
+          "name.epos.south_rivudon.place.stiavnica",
+          "name.epos.south_rivudon.place.dolina",
+          "name.epos.south_rivudon.place.skala",
+          "name.epos.south_rivudon.place.polana",
+          "name.epos.south_rivudon.place.studna"
+        ]
+      ],
+      "weight": 3
+    }
+  ]
+}

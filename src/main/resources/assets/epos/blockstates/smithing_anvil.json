@@ -1,0 +1,1 @@
+{ "variants": { "facing=east": { "model": "epos:block/smithing_anvil", "y": 270 }, "facing=north": { "model": "epos:block/smithing_anvil", "y": 180 }, "facing=south": { "model": "epos:block/smithing_anvil" }, "facing=west": { "model": "epos:block/smithing_anvil", "y": 90 } } }

@@ -1,0 +1,180 @@
+{
+  "sign": "epos:charcoal_burners",
+  "spacing": 600,
+  "chance": 0.8,
+  "woods": 40,
+  "settlements": 150,
+  "path": { "width": 2, "least": 70, "most": 800 },
+  "water": { "least": 16, "most": 90 },
+  "layouts": [
+    { "weight": 1, "data": {
+      "ground": { "blocks": { "type": "minecraft:weighted_state_provider", "entries": [{ "data": { "Name": "minecraft:coarse_dirt" }, "weight": 3 }, { "data": { "Name": "minecraft:podzol" }, "weight": 2 }, { "data": { "Name": "minecraft:dirt" }, "weight": 1 }] }, "chance": 0.7 },
+      "key": {
+        "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:ash_layer" } }, "chance": 0.8 },
+        "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat" } } },
+        "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_door", "Properties": { "facing": "north", "half": "upper" } } } },
+        "F": { "block": { "type": "minecraft:weighted_state_provider", "entries": [{ "data": { "Name": "epos:brushwood", "Properties": { "facing": "north", "lit": "true" } }, "weight": 1 }, { "data": { "Name": "epos:brushwood", "Properties": { "facing": "north", "lit": "false" } }, "weight": 2 }, { "data": { "Name": "epos:ash_layer" }, "weight": 1 }] }, "data": { "Brushwood": 4 } },
+        "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_fence" } } },
+        "a": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "north" } } } },
+        "p": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+        "q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "north", "half": "top" } } } },
+        "b": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "south" } } } },
+        "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chopping_block" } } },
+        "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_door", "Properties": { "facing": "north", "half": "lower" } } } },
+        "e": { "block": { "type": "minecraft:weighted_state_provider", "entries": [{ "data": { "Name": "minecraft:coarse_dirt" }, "weight": 5 }, { "data": { "Name": "minecraft:dirt" }, "weight": 3 }, { "data": { "Name": "minecraft:rooted_dirt" }, "weight": 1 }] } },
+        "f": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "foot" } } } },
+        "h": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "head" } } } },
+        "k": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:copper_kettle" } } },
+        "m": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:packed_mud" } } },
+        "o": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_stool" } } },
+        "r": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_slab", "Properties": { "type": "bottom" } } } },
+        "s": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_litter", "Properties": { "segment_amount": "3" } } }, "chance": 0.8 },
+        "t": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_table" } } },
+        "v": { "block": { "type": "minecraft:weighted_state_provider", "entries": [{ "data": { "Name": "epos:brushwood", "Properties": { "facing": "north", "lit": "true" } }, "weight": 3 }, { "data": { "Name": "epos:ash_layer" }, "weight": 1 }] }, "data": { "Brushwood": 4 } },
+        "w": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_firewood", "Properties": { "count": "9", "facing": "north" } } }, "chance": 0.8 },
+        "x": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "x" } } } },
+        "y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "y" } } } },
+        "z": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "z" } } } }
+      },
+      "layers": [["                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   ", "                   "]],
+      "pieces": {
+        "burnt": [
+            [" AA  ", "AAAAA", "AeAAA", "AAAA ", "  AA "]
+          ],
+        "fire": [
+            ["z   z", "z F z"]
+          ],
+        "hut": [
+            ["  ww c", " xxxdxxx", " zf   fz", " zhs shz", " z  to z", " xxxxxxx"],
+            ["", " zxxDxxz", " z     z", " W     W", " z     z", " zxxxxxz"],
+            ["aaaaaaaaa", "pxxxxxxxp", " z     z", " z     z", " z     z", "qxxxxxxxq", "bbbbbbbbb"],
+            ["", "aaaaaaaaa", "pzpppppzp", " z     z", "qzqqqqqzq", "bbbbbbbbb"],
+            ["", "", "aaaaaaaaa", "xxxxxxxxx", "bbbbbbbbb"],
+            ["", "", "", "rrrrrrrrr"]
+          ],
+        "kiln": [
+            [" F   ", "mmm B", "mmm B", "mmm k"],
+            ["", "mmm", "mmm", "mmm"],
+            ["", "", " m "]
+          ],
+        "logs": [
+            ["xxxxx", "xxxxx", "xxxxx"],
+            ["", "xxxxx"]
+          ],
+        "mound": [
+            ["  eee  ", " eeeee ", "eeyyyee", "eeyyyee", "eeyyyee", " eeeee ", "  eee  "],
+            ["", "  eee  ", " eeyee ", " eyeye ", " eeyee ", "  eee  "],
+            ["", "", "  eee  ", "  eve  ", "  eee  "]
+          ],
+        "stack": [
+            [" yyy ", "yyyye", "yyyee", "yyeee", " yee "],
+            ["", " yy  ", " yye ", " yee ", "  e  "]
+          ]
+      },
+      "groups": [
+        [
+          { "weight": 3, "data": [{ "piece": "mound", "at": [0, 0, 0] }, { "piece": "stack", "at": [13, 0, 1] }] },
+          { "weight": 3, "data": [{ "piece": "stack", "at": [1, 0, 1] }, { "piece": "mound", "at": [12, 0, 0] }] },
+          { "weight": 2, "data": [{ "piece": "mound", "at": [0, 0, 0] }, { "piece": "mound", "at": [12, 0, 0] }] },
+          { "weight": 2, "data": [{ "piece": "mound", "at": [0, 0, 0] }, { "piece": "burnt", "at": [13, 0, 1] }] },
+          { "weight": 2, "data": [{ "piece": "burnt", "at": [1, 0, 1] }, { "piece": "mound", "at": [12, 0, 0] }] }
+        ],
+        [
+          { "weight": 1, "data": [{ "piece": "kiln", "at": [14, 0, 9] }, { "piece": "logs", "at": [0, 0, 10] }] },
+          { "weight": 1, "data": [{ "piece": "logs", "at": [14, 0, 10] }, { "piece": "kiln", "at": [0, 0, 9] }] }
+        ],
+        [
+          { "weight": 1, "data": [{ "piece": "fire", "at": [7, 0, 3] }, { "piece": "hut", "at": [5, 0, 9] }] }
+        ]
+      ]
+    } }
+  ],
+  "variants": [
+    { "biomes": ["epos:argelum"], "key": {
+      "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_door", "Properties": { "facing": "north", "half": "upper" } } } },
+      "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_fence" } } },
+      "a": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_stairs", "Properties": { "facing": "north" } } } },
+      "p": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+      "q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_stairs", "Properties": { "facing": "north", "half": "top" } } } },
+      "b": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_stairs", "Properties": { "facing": "south" } } } },
+      "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:acacia_chopping_block" } } },
+      "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_door", "Properties": { "facing": "north", "half": "lower" } } } },
+      "o": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:acacia_stool" } } },
+      "r": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_slab", "Properties": { "type": "bottom" } } } },
+      "t": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:acacia_table" } } },
+      "w": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:acacia_firewood", "Properties": { "count": "9", "facing": "north" } } }, "chance": 0.8 },
+      "x": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_log", "Properties": { "axis": "x" } } } },
+      "y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_log", "Properties": { "axis": "y" } } } },
+      "z": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:acacia_log", "Properties": { "axis": "z" } } } }
+    } },
+    { "biomes": ["epos:ichomis_jungles", "epos:ichomicot"], "key": {
+      "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_door", "Properties": { "facing": "north", "half": "upper" } } } },
+      "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_fence" } } },
+      "a": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_stairs", "Properties": { "facing": "north" } } } },
+      "p": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+      "q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_stairs", "Properties": { "facing": "north", "half": "top" } } } },
+      "b": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_stairs", "Properties": { "facing": "south" } } } },
+      "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:jungle_chopping_block" } } },
+      "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_door", "Properties": { "facing": "north", "half": "lower" } } } },
+      "o": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:jungle_stool" } } },
+      "r": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_slab", "Properties": { "type": "bottom" } } } },
+      "t": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:jungle_table" } } },
+      "w": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:jungle_firewood", "Properties": { "count": "9", "facing": "north" } } }, "chance": 0.8 },
+      "x": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_log", "Properties": { "axis": "x" } } } },
+      "y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_log", "Properties": { "axis": "y" } } } },
+      "z": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:jungle_log", "Properties": { "axis": "z" } } } }
+    } },
+    { "biomes": ["epos:garnnoir_lan_larch_forest", "epos:rovenolth_larch_forest", "epos:vilh_wilds_larch_forest"], "key": {
+      "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_planks_door", "Properties": { "facing": "north", "half": "upper" } } } },
+      "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_planks_fence" } } },
+      "a": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_planks_stairs", "Properties": { "facing": "north" } } } },
+      "p": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_planks_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+      "q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_planks_stairs", "Properties": { "facing": "north", "half": "top" } } } },
+      "b": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_planks_stairs", "Properties": { "facing": "south" } } } },
+      "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_chopping_block" } } },
+      "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_planks_door", "Properties": { "facing": "north", "half": "lower" } } } },
+      "o": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_stool" } } },
+      "r": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_planks_slab", "Properties": { "type": "bottom" } } } },
+      "t": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_table" } } },
+      "w": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_firewood", "Properties": { "count": "9", "facing": "north" } } }, "chance": 0.8 },
+      "x": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_log", "Properties": { "axis": "x" } } } },
+      "y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_log", "Properties": { "axis": "y" } } } },
+      "z": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:larch_log", "Properties": { "axis": "z" } } } }
+    } },
+    { "biomes": ["epos:baron_lanat_pinewoods", "epos:north_rivudon_woods", "epos:ottorlan_pinewoods", "epos:billuse", "epos:the_hub", "epos:lham_shang", "epos:targ_shang"], "key": {
+      "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_door", "Properties": { "facing": "north", "half": "upper" } } } },
+      "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_fence" } } },
+      "a": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_stairs", "Properties": { "facing": "north" } } } },
+      "p": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+      "q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_stairs", "Properties": { "facing": "north", "half": "top" } } } },
+      "b": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_stairs", "Properties": { "facing": "south" } } } },
+      "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_chopping_block" } } },
+      "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_door", "Properties": { "facing": "north", "half": "lower" } } } },
+      "o": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_stool" } } },
+      "r": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_slab", "Properties": { "type": "bottom" } } } },
+      "t": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_table" } } },
+      "w": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_firewood", "Properties": { "count": "9", "facing": "north" } } }, "chance": 0.8 },
+      "x": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_log", "Properties": { "axis": "x" } } } },
+      "y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_log", "Properties": { "axis": "y" } } } },
+      "z": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_log", "Properties": { "axis": "z" } } } }
+    } },
+    { "biomes": ["epos:crag_forest", "epos:south_rivudon_woods", "epos:garnnoir_lan", "epos:kingdom_moremia_forest", "epos:rovenolth_forest", "epos:vilh_wilds", "epos:coutze_wilds"], "key": {
+      "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper" } } } },
+      "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_fence" } } },
+      "a": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "north" } } } },
+      "p": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+      "q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "north", "half": "top" } } } },
+      "b": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "south" } } } },
+      "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_chopping_block" } } },
+      "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower" } } } },
+      "o": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_stool" } } },
+      "r": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "bottom" } } } },
+      "t": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_table" } } },
+      "w": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_firewood", "Properties": { "count": "9", "facing": "north" } } }, "chance": 0.8 },
+      "x": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_log", "Properties": { "axis": "x" } } } },
+      "y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_log", "Properties": { "axis": "y" } } } },
+      "z": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_log", "Properties": { "axis": "z" } } } }
+    } },
+    { "biomes": ["epos:ternus_oak_forest", "epos:ternus_forest_steppe", "epos:chimeras_forest", "epos:londuarc_forests", "epos:terrumbra_wilds", "epos:otar_woods", "epos:kamerlan_forest", "epos:regillistra_royal_forest", "epos:lyrallis_forest", "epos:thardu_lahn_forest", "epos:dareolant", "epos:lyratar", "epos:one_saint_empire", "epos:sokhmar"] }
+  ]
+}

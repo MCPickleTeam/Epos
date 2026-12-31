@@ -1,0 +1,25 @@
+{
+  "items" : {
+    "epos:ash" : 8,
+    "epos:spruce_bark" : 6,
+    "epos:vat" : 1,
+    "minecraft:bucket" : 1,
+    "minecraft:rabbit_hide" : 4,
+    "minecraft:stick" : 2,
+    "minecraft:water_bucket" : 2
+  },
+  "steps" : [
+    {
+      "translate" : "check.epos.vat.1"
+    },
+    {
+      "translate" : "check.epos.vat.2"
+    },
+    {
+      "translate" : "check.epos.vat.3"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.vat"
+  }
+}

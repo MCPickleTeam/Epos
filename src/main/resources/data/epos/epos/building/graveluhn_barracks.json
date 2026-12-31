@@ -1,0 +1,137 @@
+{
+  "emblem": {
+    "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:light_blue_wall_banner" } },
+    "data": {
+      "patterns": [
+        { "pattern": "epos:graveluhn_light_blue", "color": "light_blue" },
+        { "pattern": "epos:graveluhn_white", "color": "white" },
+        { "pattern": "epos:graveluhn_green", "color": "green" },
+        { "pattern": "epos:graveluhn_red", "color": "red" },
+        { "pattern": "epos:graveluhn_black", "color": "black" },
+        { "pattern": "epos:graveluhn_yellow", "color": "yellow" }
+      ]
+    }
+  },
+  "icon": "minecraft:shield",
+  "contents": [
+    {
+      "count": 4,
+      "chance": 1,
+      "parts": [
+        {
+          "side": 0,
+          "up": 0,
+          "out": 0,
+          "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "east", "part": "foot" } } }
+        },
+        {
+          "side": 1,
+          "up": 0,
+          "out": 0,
+          "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "east", "part": "head" } } }
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "blocks": [
+        { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_planks_slab", "Properties": { "type": "top" } } },
+        { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } }
+      ]
+    },
+    {
+      "count": 1,
+      "loot": "epos:furniture/table",
+      "parts": [
+        { "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_table" } } },
+        { "side": 1, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_table" } } },
+        {
+          "side": 0,
+          "up": 0,
+          "out": 1,
+          "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "foot" } } }
+        },
+        {
+          "side": 1,
+          "up": 0,
+          "out": 1,
+          "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "head" } } }
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "loot": "epos:furniture/table",
+      "parts": [
+        { "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_table" } } },
+        { "side": 0, "up": 0, "out": 1, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_chair", "Properties": { "facing": "south" } } } }
+      ]
+    },
+    {
+      "count": 1,
+      "parts": [
+        {
+          "side": 0,
+          "up": 0,
+          "out": 0,
+          "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "foot" } } }
+        },
+        {
+          "side": 1,
+          "up": 0,
+          "out": 0,
+          "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "head" } } }
+        }
+      ]
+    },
+    { "count": 3, "parts": [ { "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_stool" } } } ] },
+    {
+      "count": 2,
+      "loot": "epos:furniture/clothes",
+      "parts": [ { "side": 0, "up": 1, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:fiber_rack" } } } ]
+    },
+    {
+      "count": 1,
+      "loot": "epos:furniture/home",
+      "parts": [
+        { "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "part": "foot" } } } },
+        { "side": 1, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "part": "head" } } } }
+      ]
+    },
+    {
+      "count": 2,
+      "blocks": [ { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } ]
+    }
+  ],
+  "modules": [
+    {
+      "frame": "tower",
+      "size": { "width": 5, "depth": 5, "height": 11 },
+      "floor": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:coarse_dirt" } }
+    },
+    {
+      "frame": "pen",
+      "behind": true,
+      "size": { "width": 13, "depth": 9, "height": 2 },
+      "floor": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:coarse_dirt" } },
+      "contents": [
+        {
+          "count": 3,
+          "blocks": [
+            { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_fence" } },
+            { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_fence" } },
+            { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:carved_pumpkin" } }
+          ]
+        },
+        {
+          "count": 2,
+          "blocks": [ { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch" } }, { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch" } } ]
+        },
+        {
+          "count": 1,
+          "blocks": [ { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } ]
+        }
+      ]
+    }
+  ]
+}

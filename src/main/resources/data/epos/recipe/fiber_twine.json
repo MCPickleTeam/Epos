@@ -1,0 +1,1 @@
+{ "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["epos:dried_fiber", "epos:dried_fiber", "epos:dried_fiber"], "result": { "id": "epos:fiber_twine", "count": 1 } }

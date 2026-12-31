@@ -1,0 +1,30 @@
+{
+  "type": "epos:deposit",
+  "config": {
+    "shape": "lode",
+    "ore": "minecraft:lapis_ore",
+    "hosts": [
+      "minecraft:deepslate"
+    ],
+    "salt": 7218,
+    "spacing": 48,
+    "chance": 0.06,
+    "lands": [
+      {
+        "biomes": "#epos:ore_land/lapis_lodes",
+        "chance": 0.6,
+        "great_chance": 0.3
+      }
+    ],
+    "min_y": -56,
+    "max_y": -44,
+    "reach": 37.5,
+    "rise": 16.8,
+    "thickness": 3.5,
+    "beds": 2,
+    "density": 0.6,
+    "rich_share": 1,
+    "belt": 3000,
+    "trace": "minecraft:lapis_lazuli"
+  }
+}

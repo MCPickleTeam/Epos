@@ -1,0 +1,5 @@
+{
+  "replace": false,
+  "values": ["epos:red_slate", "epos:limestone", "epos:grey_granite", "epos:alabaster_block",
+    "epos:gneiss", "epos:buff_sandstone", "epos:greywacke", "epos:dark_slate", "epos:shell_limestone", "epos:gypsum"]
+}

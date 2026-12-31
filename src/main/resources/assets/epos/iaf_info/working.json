@@ -1,0 +1,1 @@
+{ "order": 40, "pages": [ { "picture": "epos:book/work_0", "frames": 3, "frame_time": 20, "recipe": "epos:fiber_rack" }, { "picture": "epos:book/work_1", "frames": 2, "frame_time": 16, "recipe": "epos:fiber_twine" }, { "picture": "epos:book/work_2", "frames": 2, "frame_time": 8 }, { "picture": "epos:book/work_3" }, { }, { }, { } ] }

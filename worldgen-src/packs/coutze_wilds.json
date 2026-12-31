@@ -1,0 +1,13 @@
+{
+  "pack": "Coutze Wilds",
+  "color": "#143224",
+  "terrain": "land",
+  "climate": { "temperature": 0.25 },
+  "flora": { "trees": { "oak": null, "fancy_oak": null,
+                        "birch": { "species": "epos:birch", "weight": 3 },
+                        "pine": { "species": "epos:pine", "weight": 2 },
+                        "spruce": { "species": "epos:spruce", "weight": 3 } } },
+  "biomes": {
+    "coutze_wilds": { "weight": 1, "template": "forest" }
+  }
+}

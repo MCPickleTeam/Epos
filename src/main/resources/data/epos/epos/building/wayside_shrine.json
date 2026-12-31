@@ -1,0 +1,37 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "key": {
+          "#": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [ { "weight": 4, "data": { "Name": "epos:limestone_cobbled" } }, { "weight": 1, "data": { "Name": "epos:limestone_cobbled_mossy" } } ]
+            }
+          },
+          "=": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dirt_path" } } },
+          "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:limewash" } } },
+          "|": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_fence" } } },
+          "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } } },
+          "-": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "bottom" } } } },
+          "P": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_planks" } } },
+          "f": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 2, "data": { "Name": "minecraft:oxeye_daisy" } },
+                { "weight": 1, "data": { "Name": "minecraft:cornflower" } },
+                { "weight": 1, "data": { "Name": "minecraft:poppy" } }
+              ]
+            },
+            "chance": 0.7
+          }
+        },
+        "layers": [ [ "  =", " ###", " ###", " ###" ], [ "", "f| |f", "f W f", "f| |f", " fff" ], [ "", " | |", "  c", " | |" ], [ "", " ---", " -P-", " ---" ], [ "", "", "  -" ] ]
+      }
+    }
+  ]
+}

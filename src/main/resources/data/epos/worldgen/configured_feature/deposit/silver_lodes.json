@@ -1,0 +1,34 @@
+{
+  "type": "epos:deposit",
+  "config": {
+    "shape": "lode",
+    "ore": "epos:silver_ore",
+    "hosts": [
+      "epos:gneiss",
+      "epos:limestone",
+      "epos:dark_slate",
+      "epos:greywacke",
+      "minecraft:stone"
+    ],
+    "salt": 7179,
+    "spacing": 40,
+    "chance": 0.06,
+    "lands": [
+      {
+        "biomes": "#epos:ore_land/silver_lodes",
+        "chance": 0.6,
+        "great_chance": 0.3
+      }
+    ],
+    "min_y": -40,
+    "max_y": 45,
+    "reach": 105,
+    "rise": 48,
+    "thickness": 2.9,
+    "beds": 3,
+    "density": 0.6,
+    "rich_share": 0.45,
+    "belt": 3000,
+    "trace": "epos:small_stony_silver_ore"
+  }
+}

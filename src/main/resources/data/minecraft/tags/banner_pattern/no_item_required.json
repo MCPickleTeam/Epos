@@ -1,0 +1,26 @@
+{
+  "values": [
+    "epos:ternus_gold",
+    "epos:ternus_red",
+    "epos:ternus_black",
+    "epos:moremia_white",
+    "epos:moremia_yellow",
+    "epos:moremia_red",
+    "epos:kamerlan_white",
+    "epos:kamerlan_red",
+    "epos:kamerlan_black",
+    "epos:ottorlan_black",
+    "epos:ottorlan_yellow",
+    "epos:ottorlan_white",
+    "epos:graveluhn_light_blue",
+    "epos:graveluhn_white",
+    "epos:graveluhn_green",
+    "epos:graveluhn_red",
+    "epos:graveluhn_black",
+    "epos:graveluhn_yellow",
+    "epos:rivudonlan_white",
+    "epos:rivudonlan_yellow",
+    "epos:rivudonlan_red",
+    "epos:rivudonlan_black"
+  ]
+}

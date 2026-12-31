@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": { "type": "neoforge:and", "values": [ "#epos:has_river_banks", "#epos:damp_lands" ] },
+  "features": [
+    "epos:currants",
+    "epos:tree_moss",
+    "epos:old_tree_moss",
+    "epos:river_tree_moss"
+  ],
+  "step": "vegetal_decoration"
+}

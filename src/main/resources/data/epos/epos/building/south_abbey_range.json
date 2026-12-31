@@ -1,0 +1,234 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "mirrored": true,
+        "key": {
+          ".": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:air" } } },
+          "#": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 5, "data": { "Name": "minecraft:cobblestone" } },
+                { "weight": 2, "data": { "Name": "minecraft:andesite" } },
+                { "weight": 1, "data": { "Name": "minecraft:mossy_cobblestone" } }
+              ]
+            }
+          },
+          "Q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:stone_bricks" } } },
+          "W": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:limewash" } } },
+          "P": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_planks" } } },
+          "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_planks" } } },
+          "T": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "north" } } } },
+          "t": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "south" } } } },
+          "k": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "south", "half": "top" } } } },
+          "q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "north", "half": "top" } } } },
+          "s": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "top" } } } },
+          "M": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "x" } } } },
+          "m": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_beam", "Properties": { "axis": "z" } } } },
+          "!": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:leaded_glass_pane" } } },
+          "=": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 4, "data": { "Name": "minecraft:gravel" } },
+                { "weight": 2, "data": { "Name": "minecraft:cobblestone" } },
+                { "weight": 2, "data": { "Name": "minecraft:dirt_path" } }
+              ]
+            }
+          },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:grass_block" } } },
+          "N": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower" } } } },
+          "n": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper" } } } },
+          "L": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:ladder", "Properties": { "facing": "south" } } } },
+          "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } } },
+          "h": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "foot" } } } },
+          "H": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "head" } } } },
+          "_": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_table" } } },
+          ":": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_stool" } } },
+          "v": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } },
+          "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:chimney" } } },
+          "S": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:hay_block" } } },
+          "y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "foot" } } } },
+          "z": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "head" } } } }
+        },
+        "layers": [ [ "     =            G", "", "", "", "", "", "", "", "", "", "G" ] ],
+        "groups": [
+          [
+            { "weight": 2, "data": [ { "piece": "guests", "at": [ 0, 0, 0 ] } ] },
+            { "weight": 2, "data": [ { "piece": "bakery", "at": [ 0, 0, 0 ] } ] },
+            { "weight": 2, "data": [ { "piece": "brewery", "at": [ 0, 0, 0 ] } ] },
+            { "weight": 2, "data": [ { "piece": "scriptorium", "at": [ 0, 0, 0 ] } ] }
+          ]
+        ],
+        "pieces": {
+          "guests": [
+            [
+              "     =",
+              "     =",
+              " #################",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #################"
+            ],
+            [ "", "", " Q###N###########Q", " #...............#", " #.....:.:.:.:...#", " #.....________..#", " #.....:.:.:.:...#", " #L..............#", " Q###############Q" ],
+            [ "", "", " QW!WnWW!WW!WW!WWQ", " W...............W", " W...............W", " W......c....c...W", " W...............W", " WL..............W", " QW!WWWW!WW!WW!WWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W...............W", " W...............W", " WL..............W", " QWWWWWWWWWWWWWWWQ" ],
+            [
+              "",
+              "   m  m  m  m  m",
+              " QWmWWmWWmWWmWWmWQ",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WLmssmssmssmssmsW",
+              " QWmWWmWWmWWmWWmWQ",
+              "   m  m  m  m  m"
+            ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W...............W", " W..h..h..h..h..hW", " W..H..H..H..H..HW", " QWWWWWWWWWWWWWWWQ" ],
+            [ "", "", " QW!WWWW!WW!WW!WWQ", " W...............W", " W...............W", " W...............W", " W...............W", " W...............W", " QW!WWWW!WW!WW!WWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W...............W", " W...............W", " W...............W", " QWWWWWWWWWWWWWWWQ" ],
+            [
+              "",
+              "TTTTTTTTTTTTTTTTTTT",
+              "kWPmPPmPPmPPmPPmPWk",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              "qWPmPPmPPmPPmPPmPWq",
+              "ttttttttttttttttttt"
+            ],
+            [ "", "", "TTTTTTTTTTTTTTTTTTT", "kW...............Wk", " W...............W", " W...............W", " W...............W", "qW...............Wq", "ttttttttttttttttttt" ],
+            [ "", "", "", "TTTTTTTTTTTTTTTTTTT", "kW...............Wk", " W...............W", "qW...............Wq", "ttttttttttttttttttt" ],
+            [ "", "", "", "", "TTTTTTTTTTTTTTTTTTT", "MW...............WM", "ttttttttttttttttttt" ],
+            [ "", "", "", "", "", "KKKKKKKKKKKKKKKKKKK" ]
+          ],
+          "bakery": [
+            [
+              "     =",
+              "     =",
+              " #################",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #################"
+            ],
+            [ "", "", " Q###N###########Q", " #.............SS#", " #.....:.:.:.:...#", " #.....________.C#", " #.....:.:.:.:...#", " #..............v#", " Q###############Q" ],
+            [ "", "", " QW!WnWW!WW!WW!WWQ", " W...............W", " W...............W", " W......c....c..CW", " W...............W", " W...............W", " QW!WWWW!WW!WW!WWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W..............CW", " W...............W", " W...............W", " QWWWWWWWWWWWWWWWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W..............CW", " W...............W", " W...............W", " QWWWWWWWWWWWWWWWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W..............CW", " W...............W", " W...............W", " QWWWWWWWWWWWWWWWQ" ],
+            [
+              "",
+              "TTTTTTTTTTTTTTTTTTT",
+              "kWPmPPmPPmPPmPPmPWk",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmCW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              "qWPmPPmPPmPPmPPmPWq",
+              "ttttttttttttttttttt"
+            ],
+            [ "", "", "TTTTTTTTTTTTTTTTTTT", "kW...............Wk", " W...............W", " W..............CW", " W...............W", "qW...............Wq", "ttttttttttttttttttt" ],
+            [ "", "", "", "TTTTTTTTTTTTTTTTTTT", "kW...............Wk", " W..............CW", "qW...............Wq", "ttttttttttttttttttt" ],
+            [ "", "", "", "", "TTTTTTTTTTTTTTTTTTT", "MW..............CWM", "ttttttttttttttttttt" ],
+            [ "", "", "", "", "", "KKKKKKKKKKKKKKKKCKK" ]
+          ],
+          "brewery": [
+            [
+              "     =",
+              "     =",
+              " #################",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #################"
+            ],
+            [ "", "", " Q###N###########Q", " #......v.v.v.v..#", " #...............#", " #..............C#", " #...............#", " #.S....v.v.v.v..#", " Q###############Q" ],
+            [ "", "", " QW!WnWW!WW!WW!WWQ", " W...............W", " W...............W", " W..............CW", " W...............W", " W...............W", " QW!WWWW!WW!WW!WWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W..............CW", " W...............W", " W...............W", " QWWWWWWWWWWWWWWWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W..............CW", " W...............W", " W...............W", " QWWWWWWWWWWWWWWWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W..............CW", " W...............W", " W...............W", " QWWWWWWWWWWWWWWWQ" ],
+            [
+              "",
+              "TTTTTTTTTTTTTTTTTTT",
+              "kWPmPPmPPmPPmPPmPWk",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmCW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              "qWPmPPmPPmPPmPPmPWq",
+              "ttttttttttttttttttt"
+            ],
+            [ "", "", "TTTTTTTTTTTTTTTTTTT", "kW...............Wk", " W...............W", " W..............CW", " W...............W", "qW...............Wq", "ttttttttttttttttttt" ],
+            [ "", "", "", "TTTTTTTTTTTTTTTTTTT", "kW...............Wk", " W..............CW", "qW...............Wq", "ttttttttttttttttttt" ],
+            [ "", "", "", "", "TTTTTTTTTTTTTTTTTTT", "MW..............CWM", "ttttttttttttttttttt" ],
+            [ "", "", "", "", "", "KKKKKKKKKKKKKKKKCKK" ]
+          ],
+          "scriptorium": [
+            [
+              "     =",
+              "     =",
+              " #################",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #PPPPPPPPPPPPPPP#",
+              " #################"
+            ],
+            [ "", "", " Q###N###########Q", " #...............#", " #......_.._.._..#", " #......:..:..:..#", " #...............#", " #L.....yz.yz.yz.#", " Q###############Q" ],
+            [ "", "", " QW!WnWW!WW!WW!WWQ", " W...............W", " W......c..c..c..W", " W...............W", " W...............W", " WL..............W", " QW!WWWW!WW!WW!WWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W...............W", " W...............W", " WL..............W", " QWWWWWWWWWWWWWWWQ" ],
+            [
+              "",
+              "   m  m  m  m  m",
+              " QWmWWmWWmWWmWWmWQ",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WLmssmssmssmssmsW",
+              " QWmWWmWWmWWmWWmWQ",
+              "   m  m  m  m  m"
+            ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W...............W", " W..h..h..h..h..hW", " W..H..H..H..H..HW", " QWWWWWWWWWWWWWWWQ" ],
+            [ "", "", " QW!WWWW!WW!WW!WWQ", " W...............W", " W...............W", " W...............W", " W...............W", " W...............W", " QW!WWWW!WW!WW!WWQ" ],
+            [ "", "", " QWWWWWWWWWWWWWWWQ", " W...............W", " W...............W", " W...............W", " W...............W", " W...............W", " QWWWWWWWWWWWWWWWQ" ],
+            [
+              "",
+              "TTTTTTTTTTTTTTTTTTT",
+              "kWPmPPmPPmPPmPPmPWk",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              " WsmssmssmssmssmsW",
+              "qWPmPPmPPmPPmPPmPWq",
+              "ttttttttttttttttttt"
+            ],
+            [ "", "", "TTTTTTTTTTTTTTTTTTT", "kW...............Wk", " W...............W", " W...............W", " W...............W", "qW...............Wq", "ttttttttttttttttttt" ],
+            [ "", "", "", "TTTTTTTTTTTTTTTTTTT", "kW...............Wk", " W...............W", "qW...............Wq", "ttttttttttttttttttt" ],
+            [ "", "", "", "", "TTTTTTTTTTTTTTTTTTT", "MW...............WM", "ttttttttttttttttttt" ],
+            [ "", "", "", "", "", "KKKKKKKKKKKKKKKKKKK" ]
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "criteria": {
+    "stick": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:stick", "count": { "min": 4 } } ] } },
+    "dried": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "epos:dried_fiber", "count": { "min": 3 } } ] } }
+  }
+}

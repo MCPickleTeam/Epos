@@ -1,0 +1,31 @@
+{
+  "climate": {
+    "cold": {
+      "terrain": "land",
+      "max_temperature": 0.15,
+      "fauna": {
+        "creature": { "rabbit": [10, 2, 3], "fox": [8, 2, 4], "polar_bear": [1, 1, 2] }
+      }
+    }
+  },
+  "tags": {
+    "minecraft:spawns_cold_variant_farm_animals": { "max_temperature": 0.3 },
+    "minecraft:spawns_warm_variant_farm_animals": { "min_temperature": 0.95,
+      "or_templates": ["desert", "savanna", "jungle", "canyons", "salt_flat", "salt_flat_puddles"] },
+    "minecraft:spawns_cold_variant_frogs": { "max_temperature": 0.15 },
+    "minecraft:spawns_warm_variant_frogs": { "min_temperature": 0.95,
+      "or_templates": ["desert", "savanna", "jungle", "canyons", "salt_flat", "salt_flat_puddles"] },
+    "minecraft:spawns_snow_foxes": { "max_temperature": 0.15 },
+    "minecraft:spawns_white_rabbits": { "max_temperature": 0.15 },
+    "minecraft:spawns_gold_rabbits": { "templates": ["desert", "salt_flat", "salt_flat_puddles"] },
+    "minecraft:polar_bears_spawn_on_alternate_blocks": { "biomes": ["icy_ocean"] },
+    "epos:wolf_variant/rusty": { "templates": ["jungle"] },
+    "epos:wolf_variant/spotted": { "templates": ["savanna"] },
+    "epos:wolf_variant/striped": { "templates": ["canyons", "desert"] },
+    "epos:wolf_variant/woods": { "templates": ["forest"], "min_temperature": 0.15 },
+    "epos:wolf_variant/chestnut": { "templates": ["larch_forest"], "min_temperature": 0.15 },
+    "epos:wolf_variant/black": { "templates": ["carpathians"] },
+    "epos:wolf_variant/ashen": { "templates": ["forest", "larch_forest", "fjords"], "max_temperature": 0.15 },
+    "epos:wolf_variant/snowy": { "templates": ["mountains", "foothills"], "max_temperature": 0.15 }
+  }
+}

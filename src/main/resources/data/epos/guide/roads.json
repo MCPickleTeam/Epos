@@ -1,0 +1,10 @@
+{
+  "quest": "epos:commoner_survival",
+  "tutorial": true,
+  "order": 30,
+  "info": "epos:roads",
+  "reward": { "skill": "agility", "xp": 20 },
+  "steps": [
+    { "advancement": "epos:guide/roads/map" }
+  ]
+}

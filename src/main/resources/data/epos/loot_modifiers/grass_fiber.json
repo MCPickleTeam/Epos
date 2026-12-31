@@ -1,0 +1,14 @@
+{
+  "type": "epos:add_item",
+  "conditions": [
+    { "condition": "minecraft:any_of", "terms": [
+      { "condition": "minecraft:block_state_property", "block": "minecraft:short_grass" },
+      { "condition": "minecraft:block_state_property", "block": "minecraft:tall_grass" },
+      { "condition": "minecraft:block_state_property", "block": "minecraft:fern" },
+      { "condition": "minecraft:block_state_property", "block": "epos:sedge" },
+      { "condition": "minecraft:block_state_property", "block": "epos:bracken" },
+      { "condition": "minecraft:block_state_property", "block": "minecraft:large_fern" } ] },
+    { "condition": "minecraft:random_chance", "chance": 0.2 }
+  ],
+  "item": "epos:plant_fiber"
+}

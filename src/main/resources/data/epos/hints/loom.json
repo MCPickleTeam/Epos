@@ -1,0 +1,12 @@
+{
+  "chapter": "epos:clothes",
+  "page": 6,
+  "craft": [
+    "epos:hand_loom",
+    "epos:straw_cloth"
+  ],
+  "pickup": [
+    "#minecraft:wool",
+    "minecraft:string"
+  ]
+}

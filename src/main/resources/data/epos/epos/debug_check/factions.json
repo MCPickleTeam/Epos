@@ -1,0 +1,20 @@
+{
+  "commands" : [
+    "epos map reveal all",
+    "epos map info"
+  ],
+  "steps" : [
+    {
+      "translate" : "check.epos.factions.1"
+    },
+    {
+      "translate" : "check.epos.factions.2"
+    },
+    {
+      "translate" : "check.epos.factions.3"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.factions"
+  }
+}

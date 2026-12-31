@@ -1,0 +1,17 @@
+{
+  "commands" : [
+    "time set day",
+    "epos debug tp place epos:ternus_watchtower"
+  ],
+  "steps" : [
+    {
+      "translate" : "check.epos.watchtower.1"
+    },
+    {
+      "translate" : "check.epos.watchtower.2"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.watchtower"
+  }
+}

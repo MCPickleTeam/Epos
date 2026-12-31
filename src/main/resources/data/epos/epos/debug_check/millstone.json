@@ -1,0 +1,18 @@
+{
+  "items" : {
+    "epos:millstone" : 1,
+    "minecraft:charcoal" : 8,
+    "minecraft:coal" : 8
+  },
+  "steps" : [
+    {
+      "translate" : "check.epos.millstone.1"
+    },
+    {
+      "translate" : "check.epos.millstone.2"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.millstone"
+  }
+}

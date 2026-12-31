@@ -1,0 +1,1 @@
+{ "items": ["epos:raw_silver", "epos:raw_poor_silver", "epos:silver_ingot", "epos:silver_nugget", "epos:silver_bloom"], "work": [400, 800], "nugget": "epos:silver_nugget", "burns": 940, "hardness": 0.55 }

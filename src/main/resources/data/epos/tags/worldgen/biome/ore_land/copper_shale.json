@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "epos:north_rivudon_steppe",
+    "epos:north_rivudon_fields",
+    "epos:north_rivudon_gullies",
+    "epos:north_rivudon_jura",
+    "epos:north_rivudon_woods",
+    "epos:dareolant",
+    "epos:ottorlan_plains",
+    "epos:ottorlan_pinewoods",
+    "epos:ottorlan_uplands",
+    "epos:garnnoir_lan",
+    "epos:garnnoir_lan_larch_forest",
+    "epos:garnnoir_lan_slopes",
+    "epos:garnnoir_lan_escarpment",
+    "epos:garnnoir_lan_glade",
+    "epos:antoiedu_lan_steppe",
+    "epos:antoiedu_lan_hills",
+    "epos:antoiedu_lan_dry_steppe"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "faction": "epos:moremia",
+  "size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 1,
+    "max_inclusive": 3
+  },
+  "members": [
+    {
+      "data": "epos:moremia_warrior",
+      "weight": 1
+    }
+  ],
+  "every": 90,
+  "chance": {
+    "calm": 0.25,
+    "wild": 0
+  },
+  "near": 40,
+  "far": 80,
+  "crowd": 1,
+  "settlements": 48
+}

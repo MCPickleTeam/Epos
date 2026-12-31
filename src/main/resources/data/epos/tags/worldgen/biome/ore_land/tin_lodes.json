@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "epos:kingdom_moremia_uplands",
+    "epos:kingdom_moremia_forest",
+    "epos:kingdom_moremia_ponds",
+    "epos:kingdom_moremia_rock_town",
+    "epos:rovenolth_forest",
+    "epos:rovenolth_larch_forest",
+    "epos:rovenolth_plains",
+    "epos:rovenolth_slopes",
+    "epos:rovenolth_escarpment",
+    "epos:rivudonlan_meadows",
+    "epos:rivudonlan_hills",
+    "epos:krovmar_mountains",
+    "epos:krovmar_peaks",
+    "epos:aramar_mountains"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "paint=none": { "type": "epos:framed", "texture": "epos:block/daub", "family": "epos:daub_walls" },
+    "paint=white": { "type": "epos:framed", "texture": "epos:block/daub_white", "family": "epos:daub_walls" },
+    "paint=orange": { "type": "epos:framed", "texture": "epos:block/daub_orange", "family": "epos:daub_walls" },
+    "paint=magenta": { "type": "epos:framed", "texture": "epos:block/daub_magenta", "family": "epos:daub_walls" },
+    "paint=light_blue": { "type": "epos:framed", "texture": "epos:block/daub_light_blue", "family": "epos:daub_walls" },
+    "paint=yellow": { "type": "epos:framed", "texture": "epos:block/daub_yellow", "family": "epos:daub_walls" },
+    "paint=lime": { "type": "epos:framed", "texture": "epos:block/daub_lime", "family": "epos:daub_walls" },
+    "paint=pink": { "type": "epos:framed", "texture": "epos:block/daub_pink", "family": "epos:daub_walls" },
+    "paint=gray": { "type": "epos:framed", "texture": "epos:block/daub_gray", "family": "epos:daub_walls" },
+    "paint=light_gray": { "type": "epos:framed", "texture": "epos:block/daub_light_gray", "family": "epos:daub_walls" },
+    "paint=cyan": { "type": "epos:framed", "texture": "epos:block/daub_cyan", "family": "epos:daub_walls" },
+    "paint=purple": { "type": "epos:framed", "texture": "epos:block/daub_purple", "family": "epos:daub_walls" },
+    "paint=blue": { "type": "epos:framed", "texture": "epos:block/daub_blue", "family": "epos:daub_walls" },
+    "paint=brown": { "type": "epos:framed", "texture": "epos:block/daub_brown", "family": "epos:daub_walls" },
+    "paint=green": { "type": "epos:framed", "texture": "epos:block/daub_green", "family": "epos:daub_walls" },
+    "paint=red": { "type": "epos:framed", "texture": "epos:block/daub_red", "family": "epos:daub_walls" },
+    "paint=black": { "type": "epos:framed", "texture": "epos:block/daub_black", "family": "epos:daub_walls" }
+  }
+}

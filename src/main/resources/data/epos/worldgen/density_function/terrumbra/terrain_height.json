@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:min",
+    "argument1": "epos:map_parameter/river_ceiling",
+    "argument2": {
+      "type": "epos:relief_forms",
+      "forms": "#epos:relief_forms",
+      "driest": 65,
+      "carve": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "epos:terrumbra/open_height",
+          "points": [
+            { "location": 63, "value": 63, "derivative": 1 },
+            { "location": 100, "derivative": 0.5, "value": {
+              "coordinate": "epos:terrumbra/lowlands",
+              "points": [
+                { "location": 0.05, "value": 100, "derivative": 0 },
+                { "location": 0.55, "value": 66, "derivative": 0 }
+              ]
+            } },
+            { "location": 170, "value": 170, "derivative": 1 }
+          ]
+        }
+      }
+    }
+  }
+}

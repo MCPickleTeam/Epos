@@ -1,0 +1,61 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "mirrored": true,
+        "key": {
+          ".": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:air" } } },
+          "#": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 5, "data": { "Name": "epos:limestone_cobbled" } },
+                { "weight": 2, "data": { "Name": "epos:limestone" } },
+                { "weight": 1, "data": { "Name": "epos:limestone_cobbled_mossy" } }
+              ]
+            }
+          },
+          "=": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 4, "data": { "Name": "minecraft:gravel" } },
+                { "weight": 2, "data": { "Name": "minecraft:cobblestone" } },
+                { "weight": 2, "data": { "Name": "minecraft:dirt_path" } }
+              ]
+            }
+          },
+          "f": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 2, "data": { "Name": "minecraft:oxeye_daisy" } },
+                { "weight": 2, "data": { "Name": "minecraft:cornflower" } },
+                { "weight": 2, "data": { "Name": "minecraft:azure_bluet" } },
+                { "weight": 1, "data": { "Name": "minecraft:poppy" } },
+                { "weight": 1, "data": { "Name": "epos:nettle" } }
+              ]
+            },
+            "chance": 0.8
+          },
+          "*": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:bell", "Properties": { "attachment": "ceiling", "facing": "north" } } } },
+          "g": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:cobblestone_wall" } } },
+          "l": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_leaves", "Properties": { "persistent": "true" } } } },
+          "Y": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "y" } } } }
+        },
+        "layers": [
+          [ "#### = ####", "#    =    #", "#    =    #", "#    =    #", "#    =    #", "#    =    #", "#    =    #", "#   ###   #", "#   ###   #", "#   ###   #", "###########" ],
+          [ "gggg   gggg", "g         g", "g f     f g", "g g     g g", "g         g", "g f     f g", "g g     g g", "g   ###   g", "g f ### f g", "g g ### g g", "ggggggggggg" ],
+          [ "", "", "", "", "", "", "", "", "    #.#" ],
+          [ "", "", "", "", "", "", "", "", "    #*#" ],
+          [ "", "", "", "", "", "", "", "", "    ###" ]
+        ],
+        "groups": [ [ { "weight": 1, "data": [] }, { "weight": 1, "data": [ { "piece": "tree", "at": [ 1, 1, 4 ] } ] } ] ],
+        "pieces": { "tree": [ [ "", " Y" ], [ "", " Y" ], [ "", " Y" ], [ "lll", "lYl", "lll" ], [ "lll", "lll", "lll" ], [ "", " l" ] ] }
+      }
+    }
+  ]
+}

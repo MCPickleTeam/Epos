@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#minecraft:fire",
+    "#minecraft:campfires",
+    "minecraft:lava",
+    "minecraft:magma_block",
+    "minecraft:furnace",
+    "minecraft:blast_furnace",
+    "minecraft:smoker",
+    "epos:brushwood",
+    "epos:ember",
+    "epos:forge",
+    "epos:bloomery",
+    { "id": "#farmersdelight:heat_sources", "required": false }
+  ]
+}

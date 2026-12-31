@@ -1,0 +1,1 @@
+{ "item": "epos:flint_hammer_head", "slot": "head", "kind": "hammer", "material": "flint", "sides": 2, "key": "hammer_flint", "style": "common", "made_with": ["minecraft:stick", "epos:fiber_twine"] }

@@ -1,0 +1,7 @@
+{ "replace": false, "values": [
+  { "id": "#c:is_snowy", "required": false }, { "id": "#c:is_icy", "required": false },
+  { "id": "epos:aramar_mountains", "required": false }, { "id": "epos:icy_ocean", "required": false },
+  { "id": "epos:isfal_crag_foothills", "required": false }, { "id": "epos:isfal_crag_mountains", "required": false },
+  { "id": "epos:krovmar_peaks", "required": false }, { "id": "epos:the_arc", "required": false },
+  { "id": "epos:vilh_wilds", "required": false }, { "id": "epos:vilh_wilds_escarpment", "required": false },
+  { "id": "epos:vilh_wilds_larch_forest", "required": false } ] }

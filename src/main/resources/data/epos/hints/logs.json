@@ -1,0 +1,8 @@
+{
+  "chapter": "epos:forestry",
+  "page": 2,
+  "pickup": [
+    "#minecraft:logs"
+  ],
+  "break_block": "#minecraft:logs"
+}

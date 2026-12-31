@@ -1,0 +1,52 @@
+{
+  "parent": "epos:ternus_peasant",
+  "behavior": "epos:trader",
+  "worth": 15,
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:wool_cotte",
+          "weight": 3,
+          "palette": "drab"
+        },
+        {
+          "item": "epos:linen_shirt",
+          "weight": 2,
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "shoes",
+      "chance": 1,
+      "options": [
+        {
+          "item": "epos:leather_shoes",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "tabard",
+      "chance": 0.6,
+      "options": [
+        {
+          "item": "epos:shoulder_mantle",
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.8,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    }
+  ]
+}

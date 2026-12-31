@@ -1,0 +1,53 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+repositories {
+    mavenCentral()
+    maven { url = rootProject.file('libs/maven'); metadataSources { artifact() } }
+    maven { url 'https://maven.theroer.dev/releases' }
+}
+
+dependencies {
+    api "dev.theroer:datacraft:${datacraft_version}"
+    api "dev.theroer:datacraft-neoforge:${datacraft_version}"
+
+    compileOnly 'dev.ua.theroer:magicutils-neoforge-bundle:1.27.4+java25'
+
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    compileOnly 'org.projectlombok:lombok:1.18.42'
+    annotationProcessor 'org.projectlombok:lombok:1.18.42'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('worldgenGen', JavaExec) {
+    group = 'datagen'
+    description = 'Generates Terrumbra biomes and features from worldgen-src'
+    mainClass.set('net.picklejar.ignemadferrum.common.worldgen.WorldgenDataGenerator')
+    classpath = sourceSets.main.runtimeClasspath
+    inputs.dir(project(':').file('worldgen-src'))
+    inputs.file(project(':').file('src/main/resources/data/epos/maps/terral_map.json'))
+    outputs.dir(project(':').file('src/generated/worldgen'))
+    args('--source', project(':').file('worldgen-src').absolutePath,
+            '--map', project(':').file('src/main/resources/data/epos/maps/terral_map.json').absolutePath,
+            '--output', project(':').file('src/generated/worldgen').absolutePath, '--clean')
+}
+
+tasks.register('packGen', JavaExec) {
+    group = 'datagen'
+    description = 'Generates Epos datapack/resources'
+    mainClass.set('net.picklejar.ignemadferrum.common.datagen.RunPackGenerator')
+    classpath = sourceSets.main.runtimeClasspath
+    systemProperty 'epos.worldgen.source', project(':').file('worldgen-src').absolutePath
+    args('--namespace', 'epos', '--output', project(':').file('src/generated/resources').absolutePath, '--clean',
+            '--textures', project(':').file('src/main/resources/assets/epos/textures').absolutePath,
+            '--lang', project(':').file('src/main/lang').absolutePath)
+}

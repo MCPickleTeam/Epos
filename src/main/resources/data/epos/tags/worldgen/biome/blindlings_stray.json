@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "epos:chimeras_forest",
+    "epos:crag_forest",
+    "epos:garnnoir_lan_larch_forest",
+    "epos:kamerlan_forest",
+    "epos:kingdom_moremia_forest",
+    "epos:londuarc_forests",
+    "epos:lyrallis_forest",
+    "epos:north_rivudon_woods",
+    "epos:otar_woods",
+    "epos:ottorlan_pinewoods",
+    "epos:regillistra_royal_forest",
+    "epos:south_rivudon_woods",
+    "epos:thardu_lahn_forest",
+    "epos:vilh_wilds_larch_forest",
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga"
+  ]
+}

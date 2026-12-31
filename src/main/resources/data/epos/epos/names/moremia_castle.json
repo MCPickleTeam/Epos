@@ -1,0 +1,24 @@
+{
+  "title": "settlement.epos.moremia_castle.named",
+  "sign": [ "settlement.epos.moremia_castle.sign.1", "settlement.epos.moremia_castle.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.moremia.root.oak",
+          "name.epos.moremia.root.linden",
+          "name.epos.moremia.root.beech",
+          "name.epos.moremia.root.fish",
+          "name.epos.moremia.root.mill",
+          "name.epos.moremia.root.king",
+          "name.epos.moremia.root.falcon",
+          "name.epos.moremia.root.deer",
+          "name.epos.moremia.root.silver",
+          "name.epos.moremia.root.hazel"
+        ],
+        [ "name.epos.moremia.end.ov", "name.epos.moremia.end.nice", "name.epos.moremia.end.any", "name.epos.moremia.end.in" ]
+      ],
+      "weight": 1
+    }
+  ]
+}

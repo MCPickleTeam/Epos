@@ -1,0 +1,81 @@
+Add-Type -AssemblyName System.Drawing
+$root = (Resolve-Path "$PSScriptRoot\..\..\src\main\resources\assets\epos\textures").Path
+$assets = (Resolve-Path "$PSScriptRoot\..\..\src\main\resources\assets\epos").Path
+$generated = (Resolve-Path "$PSScriptRoot\..\..\src\generated\resources\assets\epos").Path
+function C($h) { [System.Drawing.ColorTranslator]::FromHtml($h) }
+function Lum($c) { return (0.3 * $c.R + 0.59 * $c.G + 0.11 * $c.B) / 255.0 }
+function Ours($path) { $b = New-Object System.Drawing.Bitmap("$root\$path.png"); $c = New-Object System.Drawing.Bitmap($b); $b.Dispose(); return $c }
+function Save($b, $path) { $b.Save("$root\$path.png", [System.Drawing.Imaging.ImageFormat]::Png) }
+. "$PSScriptRoot\tint.ps1"
+$list = Get-Content "$PSScriptRoot\..\..\src\generated\texgen\metals.json" -Raw | ConvertFrom-Json
+
+function Covered($src, $hex, $rivet, $step) {
+  $b = Tint $src (HexTone $hex) 0.9 -all
+  $head = C $rivet
+  for ($y = 0; $y -lt $b.Height; $y++) { for ($x = 0; $x -lt $b.Width; $x++) {
+    if ((($x + 2 * $y) % $step) -ne 0 -or ($y % 2) -ne 0) { continue }
+    if ($b.GetPixel($x, $y).A -lt 128) { continue }
+    $inside = $true
+    foreach ($d in @(@(-1, 0), @(1, 0), @(0, -1), @(0, 1))) { $nx = $x + $d[0]; $ny = $y + $d[1]
+      if ($nx -lt 0 -or $ny -lt 0 -or $nx -ge $b.Width -or $ny -ge $b.Height -or $b.GetPixel($nx, $ny).A -lt 128) { $inside = $false } }
+    if ($inside) { $b.SetPixel($x, $y, $head) }
+  } }
+  return $b
+}
+function Under($plate, $mail) {
+  $b = New-Object System.Drawing.Bitmap($plate.Width, $plate.Height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  for ($y = 0; $y -lt $plate.Height; $y++) { for ($x = 0; $x -lt $plate.Width; $x++) {
+    if ($plate.GetPixel($x, $y).A -lt 128 -and $mail.GetPixel($x, $y).A -ge 128) { $b.SetPixel($x, $y, $mail.GetPixel($x, $y)) } } }
+  return $b
+}
+function Lining($plate) {
+  $b = New-Object System.Drawing.Bitmap($plate.Width, $plate.Height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  $cream = C "#D8CCB0"; $shade = C "#A89C80"
+  for ($y = 0; $y -lt $plate.Height - 1; $y++) { for ($x = 0; $x -lt $plate.Width; $x++) {
+    if ($plate.GetPixel($x, $y).A -ge 128 -and $plate.GetPixel($x, $y + 1).A -lt 128) { $b.SetPixel($x, $y + 1, $(if ($x % 3 -eq 0) { $shade } else { $cream })) } } }
+  return $b
+}
+$covers = [ordered]@{ riveted = @("#6A4428", "#9A9890", 4); moremian = @("#7A2422", "#D0A848", 3) }
+$under = @{ helmet = "mail_coif"; cuirass = "mail_hauberk"; vambraces = "mail_hauberk"; greaves = "mail_chausses"; gauntlets = $null }
+$mailIcon = Ours "item/iron_mail_coif"
+foreach ($metal in $list) {
+  foreach ($piece in "helmet", "cuirass", "vambraces", "greaves", "gauntlets") {
+    if ($metal.parts -notcontains $piece) { continue }
+    $id = "$($metal.id)_$piece"
+    if (-not (Test-Path "$root\entity\worn\$id.png")) { continue }
+    $worn = Ours "entity/worn/$id"
+    $icon = Ours "item/$id"
+    $cases = @()
+    foreach ($c in $covers.Keys) {
+      if ($piece -ne "cuirass") { continue }                   # only a body is armoured with a coat of plates
+      $spec = $covers[$c]
+      Save (Covered $worn $spec[0] $spec[1] $spec[2]) "entity/worn/${id}_$c"
+      if (Test-Path "$root\entity\worn\${id}_extra.png") { Save (Covered (Ours "entity/worn/${id}_extra") $spec[0] $spec[1] $spec[2]) "entity/worn/${id}_${c}_extra" }
+      Save (Covered $icon $spec[0] $spec[1] 3) "item/${id}_$c"
+      Set-Content -Path "$assets\models\item\${id}_$c.json" -Encoding ascii -Value "{ `"parent`": `"minecraft:item/generated`", `"textures`": { `"layer0`": `"epos:item/${id}_$c`" } }"
+      $cases += "{ `"when`": `"$c`", `"model`": { `"type`": `"minecraft:model`", `"model`": `"epos:item/${id}_$c`" } }"
+    }
+    if ($under[$piece] -ne $null) {
+      $mailId = "$($metal.id)_$($under[$piece])"
+      if (-not (Test-Path "$root\entity\worn\$mailId.png")) { $mailId = "iron_$($under[$piece])" }
+      Save (Under $worn (Ours "entity/worn/$mailId")) "entity/worn/${id}_chained"
+    }
+    Save (Lining $worn) "entity/worn/${id}_lined"
+    $base = "{ `"type`": `"minecraft:model`", `"model`": `"epos:item/$id`" }"
+    if ($cases.Count -gt 0) {
+      $base = "{ `"type`": `"minecraft:select`", `"property`": `"minecraft:component`", `"component`": `"epos:construction`", `"cases`": [ " + ($cases -join ", ") + " ], `"fallback`": $base }"
+    }
+    $chainIcon = New-Object System.Drawing.Bitmap(16, 16, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    for ($y = 12; $y -lt 16; $y++) { for ($x = 2; $x -lt 14; $x++) { $p = $mailIcon.GetPixel($x, $y - 4); if ($p.A -ge 128 -and $icon.GetPixel($x, $y).A -lt 128) { $chainIcon.SetPixel($x, $y, $p) } } }
+    Save $chainIcon "item/${id}_chained"
+    Save (Lining $icon) "item/${id}_lined"
+    foreach ($o in "chained", "lined") {
+      Set-Content -Path "$assets\models\item\${id}_$o.json" -Encoding ascii -Value "{ `"parent`": `"minecraft:item/generated`", `"textures`": { `"layer0`": `"epos:item/${id}_$o`" } }"
+    }
+    $empty = "{ `"type`": `"minecraft:empty`" }"
+    $chained = "{ `"type`": `"minecraft:select`", `"property`": `"minecraft:component`", `"component`": `"epos:chained`", `"cases`": [ { `"when`": true, `"model`": { `"type`": `"minecraft:model`", `"model`": `"epos:item/${id}_chained`" } } ], `"fallback`": $empty }"
+    $lined = "{ `"type`": `"minecraft:select`", `"property`": `"minecraft:component`", `"component`": `"epos:lining`", `"cases`": [ { `"when`": `"wool`", `"model`": { `"type`": `"minecraft:model`", `"model`": `"epos:item/${id}_lined`" } } ], `"fallback`": $empty }"
+    Set-Content -Path "$assets\items\$id.json" -Encoding ascii -Value "{ `"model`": { `"type`": `"minecraft:composite`", `"models`": [ $chained, $base, $lined ] } }"
+  }
+}
+"variants done"

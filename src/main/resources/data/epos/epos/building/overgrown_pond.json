@@ -1,0 +1,105 @@
+{
+  "frame": "pond",
+  "common": true,
+  "bodies": [
+    {
+      "weight": 2,
+      "data": {
+        "width": 9,
+        "depth": 9,
+        "height": 2
+      }
+    },
+    {
+      "weight": 3,
+      "data": {
+        "width": 11,
+        "depth": 9,
+        "height": 2
+      }
+    },
+    {
+      "weight": 2,
+      "data": {
+        "width": 9,
+        "depth": 11,
+        "height": 2
+      }
+    },
+    {
+      "weight": 1,
+      "data": {
+        "width": 13,
+        "depth": 9,
+        "height": 2
+      }
+    }
+  ],
+  "paving": {
+    "type": "minecraft:weighted_state_provider",
+    "entries": [
+      {
+        "weight": 5,
+        "data": {
+          "Name": "minecraft:mud"
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "Name": "minecraft:clay"
+        }
+      }
+    ]
+  },
+  "bedding": {
+    "blocks": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 6,
+          "data": {
+            "Name": "epos:cattail"
+          }
+        },
+        {
+          "weight": 5,
+          "data": {
+            "Name": "epos:bulrush"
+          }
+        },
+        {
+          "weight": 4,
+          "data": {
+            "Name": "epos:sedge"
+          }
+        },
+        {
+          "weight": 3,
+          "data": {
+            "Name": "epos:reedgrass"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "epos:yellow_iris"
+          }
+        },
+        {
+          "weight": 6,
+          "data": {
+            "Name": "minecraft:lily_pad"
+          }
+        },
+        {
+          "weight": 2,
+          "data": {
+            "Name": "minecraft:seagrass"
+          }
+        }
+      ]
+    },
+    "chance": 0.9
+  }
+}

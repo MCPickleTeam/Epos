@@ -1,0 +1,27 @@
+{
+  "parent": "epos:peasant",
+  "chases": 40,
+  "acts": {
+    "panic": {
+      "type": "epos:nothing",
+      "priority": 1
+    },
+    "fight": {
+      "type": "epos:fight",
+      "priority": 2
+    },
+    "arm": {
+      "type": "epos:arm_when_needed",
+      "priority": 0
+    },
+    "fight_back": {
+      "type": "epos:fight_back",
+      "priority": 1
+    },
+    "help_own": {
+      "type": "epos:help_own",
+      "priority": 2,
+      "within": 24
+    }
+  }
+}

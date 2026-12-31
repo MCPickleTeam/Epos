@@ -1,0 +1,12 @@
+{
+  "name": { "translate": "faction.epos.kamerlan" },
+  "color": "#A79A2B",
+  "lands": [ "Kamerlan" ],
+  "seats": [
+    { "x": 1555, "z": 1635, "radius": 55 }
+  ],
+  "relations": {
+    "epos:moremia": "enemy",
+    "epos:antoiedu_lan": "ally"
+  }
+}

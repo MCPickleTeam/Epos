@@ -1,0 +1,13 @@
+{
+  "quest": "epos:commoner_survival",
+  "tutorial": true,
+  "order": 50,
+  "info": "epos:fire",
+  "reward": { "skill": "vitality", "xp": 20 },
+  "steps": [
+    { "advancement": "epos:guide/fire/brushwood" },
+    { "advancement": "epos:guide/fire/drill" },
+    { "advancement": "epos:guide/fire/lit" },
+    { "advancement": "epos:guide/fire/cooked" }
+  ]
+}

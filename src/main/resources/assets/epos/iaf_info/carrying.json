@@ -1,0 +1,22 @@
+{
+  "order": 35,
+  "pages": [
+    {
+      "picture": "epos:book/carrying_0",
+      "frames": 2,
+      "frame_time": 14
+    },
+    {
+      "recipe": "epos:straw_cloth"
+    },
+    {
+      "recipe": "epos:straw_pouch"
+    },
+    {
+      "recipe": "epos:belt_pouch"
+    },
+    {
+      "recipe": "epos:satchel"
+    }
+  ]
+}

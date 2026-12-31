@@ -1,0 +1,17 @@
+{
+  "name": {
+    "translate": "reputation.epos.rank.stranger"
+  },
+  "from": -10,
+  "greetings": [
+    {
+      "translate": "reputation.epos.greeting.stranger.1"
+    },
+    {
+      "translate": "reputation.epos.greeting.stranger.2"
+    },
+    {
+      "translate": "reputation.epos.greeting.stranger.3"
+    }
+  ]
+}

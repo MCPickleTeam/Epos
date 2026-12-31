@@ -1,0 +1,12 @@
+{
+  "pack": "Lyratar",
+  "color": "#596135",
+  "terrain": "land",
+  "climate": { "temperature": 0.25 },
+  "flora": { "trees": { "oak": null, "birch": null, "maple": null,
+                        "jungle": { "species": "epos:jungle", "weight": 3 },
+                        "mahogany": { "species": "epos:mahogany", "weight": 2 } } },
+  "biomes": {
+    "lyratar": { "weight": 1, "template": "temperate" }
+  }
+}

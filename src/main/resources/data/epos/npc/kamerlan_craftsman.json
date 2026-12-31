@@ -1,0 +1,12 @@
+{
+  "parent": "epos:ternus_craftsman",
+  "faction": "epos:kamerlan",
+  "palettes": {
+    "drab": [
+      "#A79A2B",
+      "#7A6A2E",
+      "#5A2E2A",
+      "#4A4A3A"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{ "variants": {
+  "facing=north": { "model": "epos:block/fiber_rack" },
+  "facing=east": { "model": "epos:block/fiber_rack", "y": 90 },
+  "facing=south": { "model": "epos:block/fiber_rack", "y": 180 },
+  "facing=west": { "model": "epos:block/fiber_rack", "y": 270 } } }

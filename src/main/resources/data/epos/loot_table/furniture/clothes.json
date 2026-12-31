@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 0, "max": 2 },
+      "entries": [
+        { "type": "minecraft:item", "name": "epos:linen_shirt", "weight": 3 },
+        { "type": "minecraft:item", "name": "epos:linen_trousers", "weight": 2 },
+        { "type": "minecraft:item", "name": "epos:felt_hat", "weight": 3 },
+        { "type": "minecraft:item", "name": "epos:straw_sandals", "weight": 3 },
+        { "type": "minecraft:item", "name": "epos:foot_wraps", "weight": 2 },
+        { "type": "minecraft:item", "name": "epos:straw_pouch", "weight": 1 }
+      ]
+    }
+  ]
+}

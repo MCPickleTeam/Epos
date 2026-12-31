@@ -1,0 +1,4 @@
+{ "multipart": [
+  { "apply": { "model": "minecraft:block/short_grass" } },
+  { "apply": { "model": "epos:block/reedgrass_plume" } }
+] }

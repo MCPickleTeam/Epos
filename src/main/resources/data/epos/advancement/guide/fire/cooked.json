@@ -1,0 +1,5 @@
+{
+  "criteria": {
+    "done": { "trigger": "epos:action", "conditions": { "action": "epos:cooked" } }
+  }
+}

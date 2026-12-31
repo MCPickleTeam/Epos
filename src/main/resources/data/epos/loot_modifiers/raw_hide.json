@@ -1,0 +1,14 @@
+{
+  "type": "epos:replace_item",
+  "conditions": [
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "#epos:has_hide"
+      }
+    }
+  ],
+  "from": "minecraft:leather",
+  "to": "epos:raw_hide"
+}

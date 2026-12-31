@@ -1,0 +1,1 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PTP", "PTP", "PSP"], "key": { "P": "#minecraft:planks", "T": "epos:fiber_twine", "S": "#minecraft:wooden_slabs" }, "result": { "id": "epos:vat", "count": 1 } }

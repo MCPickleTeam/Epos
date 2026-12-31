@@ -1,0 +1,37 @@
+{
+  "common": true,
+  "layouts": [{ "weight": 1, "data": {
+    "sunk": 1,
+    "key": {
+      "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:blue_wool" } } },
+      "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:blue_wool_stairs", "Properties": { "facing": "east", "half": "bottom" } } } },
+      "C": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:blue_wool_stairs", "Properties": { "facing": "west", "half": "bottom" } } } },
+      "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:blue_wool_slab", "Properties": { "type": "bottom" } } } },
+      "E": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:white_wool" } } },
+      "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:white_wool_stairs", "Properties": { "facing": "east", "half": "bottom" } } } },
+      "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:white_wool_stairs", "Properties": { "facing": "west", "half": "bottom" } } } },
+      "H": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:white_wool_slab", "Properties": { "type": "bottom" } } } },
+      "I": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:white_wool_stairs", "Properties": { "facing": "west", "half": "top" } } } },
+      "J": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:white_wool_stairs", "Properties": { "facing": "east", "half": "top" } } } },
+      "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:blue_wool_stairs", "Properties": { "facing": "west", "half": "top" } } } },
+      "L": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:blue_wool_stairs", "Properties": { "facing": "east", "half": "top" } } } },
+      "M": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:air" } } },
+      "N": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:blue_banner", "Properties": { "rotation": "0" } } }, "data": { "patterns": [{ "pattern": "epos:ternus_gold", "color": "yellow" }, { "pattern": "epos:ternus_red", "color": "red" }, { "pattern": "epos:ternus_black", "color": "black" }] } },
+      "O": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dirt_path" } } },
+      "P": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "foot" } } } },
+      "Q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "head" } } } },
+      "R": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_table" } } },
+      "S": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chair", "Properties": { "facing": "north" } } } },
+      "T": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } },
+      "U": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:lantern", "Properties": { "hanging": "true" } } } }
+    },
+    "layers": [
+      ["   O", "", "", "", "", "", "", ""],
+      [" N   N", "AAAMAAA", "E     E", "A     A", "E     E", "AP   SA", "EQ  TRE", "AAAAAAA"],
+      ["", "BAAMAAC", "FI   JG", "BK   LC", "FI   JG", "BK   LC", "FI   JG", "BAAAAAC"],
+      ["", " BAAAC", " FI JG", " BK LC", " FI JG", " BK LC", " FI JG", " BAAAC"],
+      ["", "  BAC", "  F G", "  B C", "  FUG", "  B C", "  F G", "  BAC"],
+      ["", "   D", "   H", "   D", "   H", "   D", "   H", "   D"]
+    ]
+  } }]
+}

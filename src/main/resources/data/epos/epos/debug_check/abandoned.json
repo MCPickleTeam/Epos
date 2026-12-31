@@ -1,0 +1,14 @@
+{
+  "commands" : [
+    "time set day",
+    "epos debug tp place epos:ternus_homestead_abandoned random"
+  ],
+  "steps" : [
+    {
+      "translate" : "check.epos.abandoned.1"
+    }
+  ],
+  "title" : {
+    "translate" : "check.epos.abandoned"
+  }
+}

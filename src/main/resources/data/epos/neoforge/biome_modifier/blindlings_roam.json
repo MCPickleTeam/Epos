@@ -1,0 +1,7 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#epos:blindlings_roam",
+  "spawners": [
+    { "type": "epos:blindling", "weight": 2, "minCount": 2, "maxCount": 3 }
+  ]
+}

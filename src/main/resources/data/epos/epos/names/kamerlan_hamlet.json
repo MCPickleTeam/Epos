@@ -1,0 +1,48 @@
+{
+  "title": "settlement.epos.kamerlan_hamlet.named",
+  "sign": [ "settlement.epos.kamerlan_hamlet.sign.1", "settlement.epos.kamerlan_hamlet.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.kamerlan.kin.horak",
+          "name.epos.kamerlan.kin.hanak",
+          "name.epos.kamerlan.kin.vlach",
+          "name.epos.kamerlan.kin.kolar",
+          "name.epos.kamerlan.kin.slovacek",
+          "name.epos.kamerlan.kin.vinar",
+          "name.epos.kamerlan.kin.zelinka",
+          "name.epos.kamerlan.kin.matousek",
+          "name.epos.kamerlan.kin.kopecky",
+          "name.epos.kamerlan.kin.navratil"
+        ]
+      ],
+      "weight": 3
+    },
+    {
+      "data": [
+        [
+          "name.epos.kamerlan.trait.upper",
+          "name.epos.kamerlan.trait.lower",
+          "name.epos.kamerlan.trait.new",
+          "name.epos.kamerlan.trait.old",
+          "name.epos.kamerlan.trait.great",
+          "name.epos.kamerlan.trait.little",
+          "name.epos.kamerlan.trait.white",
+          "name.epos.kamerlan.trait.black",
+          "name.epos.kamerlan.trait.long",
+          "name.epos.kamerlan.trait.stony"
+        ],
+        [
+          "name.epos.kamerlan.place.hill",
+          "name.epos.kamerlan.place.cellar",
+          "name.epos.kamerlan.place.meadow",
+          "name.epos.kamerlan.place.vale",
+          "name.epos.kamerlan.place.guard",
+          "name.epos.kamerlan.place.well"
+        ]
+      ],
+      "weight": 2
+    }
+  ]
+}

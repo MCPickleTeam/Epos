@@ -1,0 +1,5 @@
+{
+  "texture": "epos:entity/blindling/snowy",
+  "climates": [ { "temperature": { "max": 0.1 } } ],
+  "priority": 1
+}

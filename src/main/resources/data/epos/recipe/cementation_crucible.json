@@ -1,0 +1,1 @@
+{ "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["epos:ceramic_crucible", "epos:charcoal_dust", "epos:charcoal_dust"], "result": { "id": "epos:cementation_crucible", "count": 1 } }

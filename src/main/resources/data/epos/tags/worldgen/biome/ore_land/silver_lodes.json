@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "epos:rivudonlan_meadows",
+    "epos:rivudonlan_hills",
+    "epos:kingdom_moremia_uplands",
+    "epos:kingdom_moremia_forest",
+    "epos:kingdom_moremia_ponds",
+    "epos:kingdom_moremia_rock_town",
+    "epos:south_rivudon_steppe",
+    "epos:south_rivudon_meadows",
+    "epos:south_rivudon_slopes",
+    "epos:south_rivudon_woods",
+    "epos:ottorlan_plains",
+    "epos:ottorlan_pinewoods",
+    "epos:ottorlan_uplands",
+    "epos:dareolant",
+    "epos:lyrmar_mountains"
+  ]
+}

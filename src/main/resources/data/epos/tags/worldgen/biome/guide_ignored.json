@@ -1,0 +1,2 @@
+{ "values": [ "#minecraft:is_river", "#minecraft:is_beach",
+  { "id": "epos:garnnoir_lan_shores", "required": false }, { "id": "epos:rovenolth_shores", "required": false } ] }

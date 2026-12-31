@@ -1,0 +1,1 @@
+{ "variants": { "facing=east": { "model": "epos:block/grindstone", "y": 270 }, "facing=north": { "model": "epos:block/grindstone", "y": 180 }, "facing=south": { "model": "epos:block/grindstone" }, "facing=west": { "model": "epos:block/grindstone", "y": 90 } } }

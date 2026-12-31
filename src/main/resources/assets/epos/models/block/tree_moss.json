@@ -1,0 +1,1 @@
+{ "parent": "epos:block/ivy", "textures": { "particle": "epos:block/tree_moss", "ivy": "epos:block/tree_moss" } }

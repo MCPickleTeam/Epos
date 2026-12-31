@@ -1,0 +1,431 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
+    srcDir('src/generated/worldgen')
+    srcDir(layout.buildDirectory.dir('generated/iaf-font-resources'))
+
+    exclude("**/*.bbmodel")
+    exclude("src/generated/**/.cache")
+}
+
+def iafFontResources = layout.buildDirectory.dir('generated/iaf-font-resources')
+def iafMenuFontFile = iafFontResources.map { it.file('assets/epos/font/alegreya_sc.ttf') }
+def iafMenuFontLicense = iafFontResources.map { it.file('META-INF/licenses/OFL-Alegreya.txt') }
+def iafMenuFontSha256 = '5c8fba800b848b851e308dfdfdc573b64135e498db41cbd0b6d78ba9d267d9a1'
+def sha256Of = { file -> java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString() }
+
+tasks.register('downloadIafMenuFont') {
+    def fontFile = iafMenuFontFile.get().asFile
+    def licenseFile = iafMenuFontLicense.get().asFile
+    outputs.files(fontFile, licenseFile)
+    outputs.upToDateWhen {
+        fontFile.isFile() && sha256Of(fontFile) == iafMenuFontSha256 && licenseFile.isFile()
+    }
+
+    doLast {
+        [
+                [url: 'https://raw.githubusercontent.com/google/fonts/5ece6cbcec0d6ecb11d65c7d64d9eb3975f81a1b/ofl/alegreyasc/AlegreyaSC-Regular.ttf', file: fontFile, sha256: iafMenuFontSha256],
+                [url: 'https://raw.githubusercontent.com/google/fonts/5ece6cbcec0d6ecb11d65c7d64d9eb3975f81a1b/ofl/alegreyasc/OFL.txt', file: licenseFile]
+        ].each { download ->
+            if (!download.file.isFile() || download.file.length() == 0
+                    || (download.sha256 && sha256Of(download.file) != download.sha256)) {
+                download.file.parentFile.mkdirs()
+                def connection = new URL(download.url).openConnection()
+                connection.connectTimeout = 15000
+                connection.readTimeout = 30000
+                connection.setRequestProperty('User-Agent', 'IgnemAdFerrum-build')
+                connection.inputStream.withCloseable { input ->
+                    download.file.withOutputStream { output -> output << input }
+                }
+            }
+        }
+
+        def actualFontSha256 = fontFile.isFile() ? sha256Of(fontFile) : 'missing'
+        if (actualFontSha256 != iafMenuFontSha256 || !licenseFile.isFile() || licenseFile.length() == 0) {
+            throw new GradleException("Could not download and verify Alegreya SC (SHA-256: ${actualFontSha256}, license exists: ${licenseFile.isFile()}, license bytes: ${licenseFile.length()}).")
+        }
+    }
+}
+
+tasks.named('processResources') {
+    dependsOn tasks.named('downloadIafMenuFont')
+}
+
+repositories {
+    mavenCentral()
+    maven { url = rootProject.file('libs/maven'); metadataSources { artifact() } }
+    maven { url = "https://maven.theroer.dev/releases" }
+    maven { url = "https://maven.blamejared.com"; content { includeGroup "mezz.jei" } }
+    maven { url = "https://maven.caffeinemc.net/releases"; content { includeGroup "net.caffeinemc" } }
+}
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets {
+    client {
+        compileClasspath += sourceSets.main.output
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    addModdingDependenciesTo sourceSets.client
+    addModdingDependenciesTo sourceSets.test
+
+    runs {
+        client {
+            client()
+        }
+
+        client2 {
+            client()
+            programArgument '--username=Player2'
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+
+        data {
+            clientData()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+}
+
+tasks.named('compileClientJava', JavaCompile) {
+    mustRunAfter('compileJava')
+}
+
+var embeddedRuntime = configurations.create('embeddedRuntime') {
+    canBeConsumed = false
+    canBeResolved = true
+    transitive = false
+    attributes.attribute(
+        org.gradle.api.attributes.Usage.USAGE_ATTRIBUTE,
+        objects.named(org.gradle.api.attributes.Usage, org.gradle.api.attributes.Usage.JAVA_RUNTIME)
+    )
+}
+
+dependencies {
+    compileOnly "dev.theroer:datacraft:${datacraft_version}"
+    compileOnly "dev.theroer:datacraft-neoforge:${datacraft_version}"
+    jarJar("dev.theroer:datacraft") { version { strictly "[${datacraft_version},0.2)"; prefer datacraft_version } }
+    jarJar("dev.theroer:datacraft-neoforge") { version { strictly "[${datacraft_version},0.2)"; prefer datacraft_version } }
+
+    compileOnly project(':common')
+    add('embeddedRuntime', project(':common'))
+
+    compileOnly 'dev.ua.theroer:magicutils-neoforge-bundle:1.27.4+java25'
+    jarJar 'dev.ua.theroer:magicutils-neoforge-bundle:1.27.4+java25'
+
+    compileOnly 'dev.ua.theroer:magicutils-commands-neoforge:1.27.4'
+    jarJar 'dev.ua.theroer:magicutils-commands-neoforge:1.27.4'
+
+    clientCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    clientCompileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    clientCompileOnly("net.caffeinemc:sodium-neoforge-api:${sodium_api_version}+mc${minecraft_version}") { transitive = false }
+
+    testImplementation project(":common")
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.named('processResources') {
+    dependsOn(':common:packGen')
+    dependsOn(':common:worldgenGen')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.named('jar', Jar) {
+    dependsOn(':common:jar')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(rootProject.file('LICENSE.md')) { into('META-INF') }
+    from(rootProject.file('THIRD_PARTY_NOTICES.md')) { into('META-INF') }
+    from(sourceSets.client.output)
+    from(provider {
+        embeddedRuntime.files.collect { file ->
+            if (file instanceof File && file.isDirectory()) file else zipTree(file)
+        }
+    })
+    exclude(
+        'META-INF/MANIFEST.MF',
+        'META-INF/*.DSA',
+        'META-INF/*.RSA',
+        'META-INF/*.SF',
+        'META-INF/maven/**',
+        'module-info.class',
+        'fabric.mod.json',
+        'com/google/gson/**',
+        'com/google/errorprone/**'
+    )
+}
+
+var runModsDir = project.file('run/mods')
+var syncRunMods = tasks.register('syncRunMods', Copy) {
+    dependsOn('jar', ':common:jar')
+    from(tasks.named('jar'))
+    into(runModsDir)
+    doFirst {
+        runModsDir.listFiles()?.findAll { it.name =~ /^(iaf|epos)-/ && it.name.endsWith('.jar') }?.each { it.delete() }
+    }
+    
+    doLast {
+        var gradleHome = System.getenv('USERPROFILE') + '/.gradle/caches/modules-2/files-2.1/dev.ua.theroer/magicutils-neoforge-bundle'
+        var magicUtilsDir = new File(gradleHome)
+        if (magicUtilsDir.exists()) {
+            var versions = magicUtilsDir.listFiles()
+            if (versions != null) {
+                for (File verDir : versions) {
+                    if (verDir.isDirectory()) {
+                        var hashes = verDir.listFiles()
+                        if (hashes != null) {
+                            for (File hashDir : hashes) {
+                                if (hashDir.isDirectory()) {
+                                    var jars = hashDir.listFiles()
+                                    if (jars != null) {
+                                        for (File f : jars) {
+                                            if (f.isFile() && f.name.contains('magicutils-neoforge-bundle') && f.name.endsWith('.jar')) {
+                                                java.nio.file.Files.copy(f.toPath(), new File(runModsDir, f.name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                                                println("syncRunMods: Copied ${f.name} to run/mods/")
+                                                return
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+neoForge.runs.configureEach {
+    taskBefore syncRunMods
+}
+
+tasks.matching { it.name in ['runClient', 'runClient2', 'runServer', 'runData'] }.configureEach {
+    dependsOn(syncRunMods)
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+var checkTimingForbiddenPatterns = tasks.register('checkTimingForbiddenPatterns') {
+    description = 'Checks timing files for forbidden hardcoded IDs (Blocks., Items., EntityType., "minecraft:")'
+    group = 'verification'
+
+    doLast {
+        var timingDirs = [
+            'src/main/java/net/picklejar/ignemadferrum/timing',
+            'src/main/java/net/picklejar/ignemadferrum/network',
+            'src/main/java/net/picklejar/ignemadferrum/commands',
+            'src/client/java/net/picklejar/ignemadferrum/client',
+            'common/src/main/java/net/picklejar/ignemadferrum/common/config'
+        ]
+        var timingFiles = [] as List<File>
+        for (String dir : timingDirs) {
+            var d = new File(dir)
+            if (d.exists()) {
+                d.eachFileRecurse { f ->
+                    if (f.name.endsWith('.java')) timingFiles.add(f)
+                }
+            }
+        }
+
+        var forbiddenPatterns = [
+            ~/[\s\.\(]Blocks\.[A-Z_]+\b/,
+            ~/[\s\.\(]Items\.[A-Z_]+\b/,
+            ~/[\s\.\(]EntityType\.[A-Z_]+\b/,
+            ~/"minecraft:[a-z_]+"/,
+            ~/getDescriptionId\(\)\.contains\(/,
+            ~/getPath\(\)\.contains\(/,
+        ]
+
+        var allowedExceptions = [
+            "BlockTags.BEDS", "BlockTags.CROPS", "BlockTags.SAPLINGS",
+            "ItemTags.VILLAGER_PLANTABLE_SEEDS", "ItemTags.SAPLINGS", "ItemTags.BOOKSHELF_BOOKS",
+            "DataComponents.CONSUMABLE", "DataComponents.BLOCKS_ATTACKS",
+            "DataComponents.KINETIC_WEAPON", "DataComponents.INSTRUMENT",
+            "DataComponents.ENTITY_DATA", "DataComponents.BUCKET", "DataComponents.FLUID_AMOUNT",
+            "BedBlock", "SelectableSlotContainer", "HangingEntityItem",
+            "BlockItem", "DispensibleContainerItem",
+            "ItemAbilities.HOE_TILL", "ItemAbilities.SHOVEL_FLATTEN",
+            "ItemAbilities.SHEARS_DIG", "ItemAbilities.SHEARS_HARVEST",
+            "Shearable", "IShearable", "Animal", "LivingEntity",
+            "Container", "MenuProvider", "BonemealableBlock",
+            "AbstractBoat", "Minecart",
+            "exemptBlockIds", "exemptItemIds", "exemptEntityIds",
+            "BuiltInRegistries",
+            "Identifier.fromNamespaceAndPath", "Identifier.tryParse",
+            "timedItems", "getTimedItems",
+            "epos:container", "epos:workstation", "epos:bed", "epos:till", "epos:path",
+            "epos:hang", "epos:shelf", "epos:plant", "epos:bone_meal", "epos:mount",
+            "epos:shear", "epos:milk", "epos:place_block", "epos:bucket", "epos:harvest",
+            "TimerTags",
+            "PackRegistrat",
+        ]
+
+        var errors = []
+        for (File f : timingFiles) {
+            var lines = f.readLines('UTF-8')
+            for (int i = 0; i < lines.size(); i++) {
+                var line = lines[i]
+                if (line.trim().startsWith('//') || line.trim().startsWith('*') || line.trim().startsWith('/*')) continue
+
+                for (def pattern : forbiddenPatterns) {
+                    if (pattern.matcher(line).find()) {
+                        var isAllowed = false
+                        for (String exc : allowedExceptions) {
+                            if (line.contains(exc)) {
+                                isAllowed = true
+                                break
+                            }
+                        }
+                        if (!isAllowed) {
+                            errors.add("${f.path}:${i + 1}: Forbidden pattern '${pattern}' in: ${line.trim()}")
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!errors.isEmpty()) {
+            println("\n=== checkTimingForbiddenPatterns FAILED ===")
+            for (String err : errors) println("  " + err)
+            println("==========================================\n")
+            throw new GradleException("${errors.size()} forbidden pattern(s) found in timing files. See above.")
+        }
+        println("checkTimingForbiddenPatterns: OK — no forbidden patterns found in ${timingFiles.size()} files.")
+    }
+}
+
+tasks.named('check') {
+    dependsOn checkTimingForbiddenPatterns
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+var syncDataCraft = tasks.register('syncDataCraft') {
+    var dcDir = project.findProperty('datacraft_dir') ?: file('../../datacraft').absolutePath
+    var dcVersion = project.property('datacraft_version')
+    var libsDir = layout.projectDirectory.dir('libs')
+
+    doLast {
+        println("=== syncDataCraft: Building DataCraft from ${dcDir} ===")
+        var gradlew = new File(dcDir, System.getProperty('os.name').toLowerCase().contains('windows') ? 'gradlew.bat' : 'gradlew')
+        if (!gradlew.exists()) {
+            throw new GradleException("DataCraft gradlew not found at ${gradlew}. Check datacraft_dir in gradle.properties.")
+        }
+        var buildProcess = [gradlew.absolutePath, 'clean', 'jar'].execute(null, new File(dcDir))
+        buildProcess.waitForProcessOutput(System.out, System.err)
+        if (buildProcess.exitValue() != 0) {
+            throw new GradleException("DataCraft build failed with exit code ${buildProcess.exitValue()}")
+        }
+        println("DataCraft build successful.")
+
+        var commonBuildLibs = new File(dcDir, 'build/libs')
+        var neoBuildLibs = new File(dcDir, 'datacraft-neoforge/build/libs')
+
+        var commonJars = commonBuildLibs.listFiles { f -> f.name.endsWith('.jar') && !f.name.contains('-sources') && !f.name.contains('-javadoc') }
+        var neoJars = neoBuildLibs.listFiles { f -> f.name.endsWith('.jar') && !f.name.contains('-sources') && !f.name.contains('-javadoc') }
+
+        if (commonJars == null || commonJars.length != 1) {
+            throw new GradleException("Expected exactly 1 common JAR in ${commonBuildLibs}, found ${commonJars == null ? 0 : commonJars.length}")
+        }
+        if (neoJars == null || neoJars.length != 1) {
+            throw new GradleException("Expected exactly 1 neoforge JAR in ${neoBuildLibs}, found ${neoJars == null ? 0 : neoJars.length}")
+        }
+
+        var commonJar = commonJars[0]
+        var neoJar = neoJars[0]
+
+        var existingLibs = libsDir.asFile.listFiles { f -> f.name.startsWith('datacraft') && f.name.endsWith('.jar') }
+        if (existingLibs != null && existingLibs.length > 2) {
+            println("WARNING: Found ${existingLibs.length} DataCraft JARs in libs/, expected at most 2:")
+            existingLibs.each { println("  ${it.name}") }
+        }
+
+        var targetCommon = new File(libsDir.asFile, "maven/dev/theroer/datacraft/${dcVersion}/datacraft-${dcVersion}.jar")
+        var targetNeo = new File(libsDir.asFile, "maven/dev/theroer/datacraft-neoforge/${dcVersion}/datacraft-neoforge-${dcVersion}.jar")
+        targetCommon.parentFile.mkdirs()
+        targetNeo.parentFile.mkdirs()
+
+        java.nio.file.Files.copy(commonJar.toPath(), targetCommon.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        java.nio.file.Files.copy(neoJar.toPath(), targetNeo.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+
+        println("=== syncDataCraft: Copied successfully ===")
+        println("  ${commonJar.name} -> ${targetCommon}")
+        println("  ${neoJar.name} -> ${targetNeo}")
+    }
+}
+
+tasks.named("test") { useJUnitPlatform() }

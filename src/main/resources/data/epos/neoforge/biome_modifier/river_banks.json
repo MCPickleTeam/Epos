@@ -1,0 +1,31 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#epos:has_river_banks",
+  "features": [
+    "epos:river_rocks",
+    "epos:river_boulders",
+    "epos:river_lone_rocks",
+    "epos:river_logs",
+    "epos:river_thickets",
+    "epos:river_cattails",
+    "epos:river_bulrush",
+    "epos:marsh_cattails",
+    "epos:marsh_bulrush",
+    "epos:marsh_fireflies",
+    "epos:marsh_sedge",
+    "epos:marsh_tall_grass",
+    "epos:river_seagrass",
+    "epos:river_pondweed",
+    "epos:river_lilies",
+    "epos:river_tall_grass",
+    "epos:river_ferns",
+    "epos:river_bushes",
+    "epos:river_fireflies",
+    "epos:river_pebbles",
+    "epos:river_flint",
+    "epos:river_flowers",
+    "epos:river_sedge",
+    "epos:undergrowth"
+  ],
+  "step": "vegetal_decoration"
+}

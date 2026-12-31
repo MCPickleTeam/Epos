@@ -1,0 +1,9 @@
+{
+  "settlements": [ "epos:kamerlan" ],
+  "buildings": [ "epos:kamerlan_town_row" ],
+  "people": [
+    { "npc": "epos:kamerlan_peasant", "count": { "type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 3 } },
+    { "npc": "epos:kamerlan_craftsman", "count": 1, "chance": 0.5 },
+    { "npc": "epos:kamerlan_trader", "count": 1, "chance": 0.3 }
+  ]
+}

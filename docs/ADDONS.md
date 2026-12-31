@@ -1,0 +1,57 @@
+# Configs and addons
+
+## Configs
+
+Each world keeps its own `gameplay.yml`, `timing.yml` and `ores.yml` in `<world>/serverconfig/epos/`, copied from
+`config/epos/` when the world is made. Modpacks put their defaults there. In `gameplay.yml`
+`vanilla_changes`, `vanilla_substitutes`, `block_stack_size`, `hearth_light` and the food tints, are read only from `config/`.
+
+`/epos config reload` and `/epos interaction reload` read the world's files again.
+`/epos settlements locate` finds the nearest settlement, `reveal` puts every settlement and road of the seed on your map, `conceal` takes them off.
+
+`/epos ores locate` finds the nearest ore deposit, `reveal` puts the ones within 6000 blocks on your map, `conceal` takes them off.
+`/epos ores strip` removes everything but ore and bedrock from the 3×3 chunks around you. There is no undo.
+
+## Data
+
+Metals, tool parts, anvil forms, bench work, knowledge, quests and hints are data: see `src/main/resources/data/epos/`.
+A datapack can add its own the same way.
+
+Lands work like that too: a landform is a density function in the tag `epos:relief_forms`, `epos/biome` gives a biome its ground and mixes
+landforms, `epos/biome_template` holds ready ones to build on, `epos/land` puts biomes on the map.
+
+People are data too. `npc/<id>.json` is a person: clothes, colours, weapons, height, health, `attributes`, `faction`, `outlaw`, `behavior`.
+With `parent` a file takes another one and changes only what it names: `outfit` slot by slot, `palettes` and `attributes` key by key, `null` removes.
+`epos/behavior` lists the `acts` of a group, also with `parent`: an act of the same name replaces the inherited one, `epos:nothing` removes it.
+`epos/household` settles people in buildings, `epos/reputation_rank` holds the ranks. New kinds of acts are registered from code in the registry `epos:act`.
+
+Ore deposits are features of the type `epos:deposit` (`worldgen/configured_feature/deposit/`). `shape` is `lode`, `seam`, `stock` or `pipe`,
+`hosts` the rocks it may lie in, `spacing` the size in chunks of the square that holds at most one, `chance` how often it does,
+`great_chance` how many of them are full size. With `lands`, a list of `biomes`, `chance` and `great_chance`, those lands have their own chance, and everywhere else `chance` gives small deposits only, in any rock.
+`belt` is the size in blocks of the belts the deposits gather in, `trace` the item that lies on the ground above them.
+The lands of the mod's deposits are the biome tags `epos:ore_land/<deposit>`. Add the placed feature, with an empty `placement`, to the tag `epos:deposits`, or to `epos:vanilla_deposits` to keep it out of Terrumbra;
+its name on the map is `deposit.<namespace>.<file name>`, in lower case, as it comes after "Large deposit:" or "Small deposit:". Small veins of the ores in the block tag `epos:scattered_ores` follow `mode` in `ores.yml`,
+ores of other mods stay as they are.
+
+The paper in the main menu shows `assets/<namespace>/iaf_menu/notes.json` of every mod and resource pack, then `config/epos/menu_notes.json`, meant for servers and modpacks:
+
+```json
+{ "replace": true, "notes": [ { "title": "Our server", "text": "Read the rules first.", "link": "https://example.com" } ] }
+```
+
+`replace` drops the notes that came before; with no notes left there is no paper. `title` and `text` are text components, so `{ "translate": "..." }` works, `link` may be left out.
+
+The big title of the main menu is `assets/epos/iaf_menu/branding/logo.png`: a resource pack can put any picture four times wider than tall there. The line under it is the translation key `menu.epos.land`; an empty text removes it. Buttons, background and embers are in the same folder.
+
+To use another main menu, put `main_menu=false` in `config/epos-client.properties`: the vanilla menu comes back, and menu mods work with it. A menu that another mod opens itself is never replaced.
+
+## Java API
+
+From code, use `net.picklejar.ignemadferrum.api`:
+- `IafCombat`: weapon and armour values
+- `IafSmithing`: quality, grade, metal, alloys
+- `IafKnowledge`: what a player knows, granting it, new ways to learn
+- `IafGuide`: quest actions
+- `IafEvents`: hits, guards, wounds, skill gains, knowledge, forged pieces
+
+Timed interactions are in `net.picklejar.ignemadferrum.timing.api.TimerBindings`. Everything else may change without notice.

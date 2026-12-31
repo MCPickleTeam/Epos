@@ -1,0 +1,20 @@
+{
+  "settlements": [
+    "epos:graveluhn"
+  ],
+  "people": [
+    {
+      "npc": "epos:graveluhn_peasant",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+      }
+    },
+    {
+      "npc": "epos:graveluhn_militia",
+      "count": 1,
+      "chance": 0.2
+    }
+  ]
+}

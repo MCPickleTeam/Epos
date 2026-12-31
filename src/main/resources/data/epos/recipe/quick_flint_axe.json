@@ -1,0 +1,7 @@
+{
+  "type": "epos:quick_tool",
+  "ingredients": [ "minecraft:flint", "minecraft:flint", "epos:fiber_twine", "minecraft:stick" ],
+  "head": "epos:flint_axe_head",
+  "parts": { "handle": "minecraft:stick", "binding": "epos:fiber_twine" },
+  "quality": 15
+}

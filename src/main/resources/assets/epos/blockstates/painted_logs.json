@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "paint=none": { "type": "epos:framed", "texture": "epos:block/painted_logs", "family": "epos:log_walls" },
+    "paint=white": { "type": "epos:framed", "texture": "epos:block/painted_logs_white", "family": "epos:log_walls" },
+    "paint=orange": { "type": "epos:framed", "texture": "epos:block/painted_logs_orange", "family": "epos:log_walls" },
+    "paint=magenta": { "type": "epos:framed", "texture": "epos:block/painted_logs_magenta", "family": "epos:log_walls" },
+    "paint=light_blue": { "type": "epos:framed", "texture": "epos:block/painted_logs_light_blue", "family": "epos:log_walls" },
+    "paint=yellow": { "type": "epos:framed", "texture": "epos:block/painted_logs_yellow", "family": "epos:log_walls" },
+    "paint=lime": { "type": "epos:framed", "texture": "epos:block/painted_logs_lime", "family": "epos:log_walls" },
+    "paint=pink": { "type": "epos:framed", "texture": "epos:block/painted_logs_pink", "family": "epos:log_walls" },
+    "paint=gray": { "type": "epos:framed", "texture": "epos:block/painted_logs_gray", "family": "epos:log_walls" },
+    "paint=light_gray": { "type": "epos:framed", "texture": "epos:block/painted_logs_light_gray", "family": "epos:log_walls" },
+    "paint=cyan": { "type": "epos:framed", "texture": "epos:block/painted_logs_cyan", "family": "epos:log_walls" },
+    "paint=purple": { "type": "epos:framed", "texture": "epos:block/painted_logs_purple", "family": "epos:log_walls" },
+    "paint=blue": { "type": "epos:framed", "texture": "epos:block/painted_logs_blue", "family": "epos:log_walls" },
+    "paint=brown": { "type": "epos:framed", "texture": "epos:block/painted_logs_brown", "family": "epos:log_walls" },
+    "paint=green": { "type": "epos:framed", "texture": "epos:block/painted_logs_green", "family": "epos:log_walls" },
+    "paint=red": { "type": "epos:framed", "texture": "epos:block/painted_logs_red", "family": "epos:log_walls" },
+    "paint=black": { "type": "epos:framed", "texture": "epos:block/painted_logs_black", "family": "epos:log_walls" }
+  }
+}

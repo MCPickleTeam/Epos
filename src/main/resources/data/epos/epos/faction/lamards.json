@@ -1,0 +1,10 @@
+{
+  "name": { "translate": "faction.epos.lamards" },
+  "color": "#2F8F86",
+  "lands": [ "Lamards Swamps", "Lantar Swamp", "Lantar Dead Swamp" ],
+  "seats": [
+    { "x": 1940, "z": 1775, "radius": 65 },
+    { "x": 2095, "z": 1720, "radius": 125, "strength": 0.9 },
+    { "x": 2060, "z": 1825, "radius": 115, "strength": 0.8 }
+  ]
+}

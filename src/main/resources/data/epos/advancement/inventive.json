@@ -1,0 +1,26 @@
+{
+  "parent": "epos:guide/first_steps",
+  "display": {
+    "icon": { "id": "epos:assembly_bench" },
+    "title": { "translate": "advancement.epos.inventive" },
+    "description": { "translate": "advancement.epos.inventive.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "assembled": {
+      "trigger": "epos:action",
+      "conditions": {
+        "action": "epos:assembled",
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "stats": [ { "type": "minecraft:custom", "stat": "epos:assembled", "value": { "min": 100 } } ]
+          }
+        }
+      }
+    }
+  }
+}

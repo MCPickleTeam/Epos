@@ -1,0 +1,7 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#epos:blindlings_haunt",
+  "spawners": [
+    { "type": "epos:blindling", "weight": 20, "minCount": 2, "maxCount": 4 }
+  ]
+}

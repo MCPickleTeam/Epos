@@ -1,0 +1,512 @@
+{
+  "sign": "epos:watchtower",
+  "spacing": 1000,
+  "settlements": 60,
+  "path": { "width": 2, "least": 16, "most": 800 },
+  "border": { "faction": "epos:ternus", "least": 0.35, "most": 0.65 },
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 2,
+        "walled": true,
+        "ground": {
+          "blocks": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [ { "data": { "Name": "minecraft:coarse_dirt" }, "weight": 3 }, { "data": { "Name": "minecraft:dirt_path" }, "weight": 1 } ]
+          },
+          "chance": 0.4
+        },
+        "key": {
+          "0": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "y" } } } },
+          "1": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_fence" } } },
+          "2": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_beam", "Properties": { "axis": "y" } } } },
+          "3": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_planks_fence" } } },
+          "4": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "y" } } } },
+          "5": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:birch_log", "Properties": { "axis": "y" } } } },
+          "6": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:birch_fence" } } },
+          "7": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:stripped_oak_log", "Properties": { "axis": "y" } } } },
+          "8": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_beam", "Properties": { "axis": "y" } } } },
+          "9": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_planks_fence" } } },
+          "!": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_log", "Properties": { "axis": "y" } } } },
+          "#": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_stairs", "Properties": { "facing": "east" } } } },
+          "$": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_stairs", "Properties": { "facing": "west" } } } },
+          "%": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "south" } } } },
+          "&": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } },
+          "(": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:hay_block", "Properties": { "axis": "y" } } } },
+          ")": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_slab", "Properties": { "type": "bottom" } } } },
+          "*": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:water_cauldron", "Properties": { "level": "3" } } } },
+          "+": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "data": { "Name": "epos:brushwood", "Properties": { "facing": "north", "lit": "true" } }, "weight": 1 },
+                { "data": { "Name": "epos:brushwood", "Properties": { "facing": "north", "lit": "false" } }, "weight": 2 }
+              ]
+            },
+            "data": { "Brushwood": 4 }
+          },
+          ",": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chopping_block" } } },
+          "-": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "true" } } } },
+          ".": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:air" } } },
+          "A": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "false", "north": "false", "south": "true", "west": "true" } }
+            }
+          },
+          "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_beam", "Properties": { "axis": "y" } } } },
+          "C": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "false", "north": "true", "south": "false", "west": "true" } }
+            }
+          },
+          "D": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:limestone_cobbled" } } },
+          "E": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:limestone" } } },
+          "F": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "head" } } } },
+          "G": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "H": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:ladder", "Properties": { "facing": "south" } } } },
+          "I": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower", "hinge": "right", "open": "false" } }
+            }
+          },
+          "J": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "head" } } } },
+          "K": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "north", "part": "foot" } } } },
+          "L": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "true", "north": "false", "south": "true", "west": "false" } }
+            }
+          },
+          "M": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "true", "north": "true", "south": "false", "west": "false" } }
+            }
+          },
+          "N": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_beam", "Properties": { "axis": "z" } } } },
+          "O": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_beam", "Properties": { "axis": "x" } } } },
+          "P": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper", "hinge": "right", "open": "false" } }
+            }
+          },
+          "Q": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "east", "half": "top", "open": "true" } } }
+          },
+          "R": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "north", "half": "bottom", "open": "true" } } }
+          },
+          "S": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "west", "half": "top", "open": "false" } } }
+          },
+          "T": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "north", "half": "top", "open": "true" } } }
+          },
+          "U": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "east", "half": "top", "open": "false" } } }
+          },
+          "V": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "top" } } } },
+          "W": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_stairs", "Properties": { "facing": "north", "half": "bottom", "shape": "straight" } } }
+          },
+          "X": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch_stairs", "Properties": { "facing": "east", "half": "bottom", "shape": "straight" } } }
+          },
+          "Y": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "east", "half": "bottom", "open": "false" } } }
+          },
+          "Z": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "north", "half": "bottom", "open": "false" } } }
+          },
+          "a": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "west", "half": "bottom", "shape": "straight" } } }
+          },
+          "b": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "south", "half": "bottom", "open": "false" } } }
+          },
+          "c": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "south", "half": "bottom", "shape": "straight" } } }
+          },
+          "d": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "north", "half": "bottom", "shape": "straight" } } }
+          },
+          "e": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:ladder", "Properties": { "facing": "north" } } } },
+          "f": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "east", "half": "bottom", "shape": "straight" } } }
+          },
+          "g": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "west", "half": "bottom", "open": "false" } } }
+          },
+          "h": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "north", "half": "top", "open": "false" } } }
+          },
+          "i": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "south", "half": "top", "open": "true" } } }
+          },
+          "j": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "west", "half": "top", "open": "true" } } }
+          },
+          "k": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "south", "half": "bottom", "open": "true" } } }
+          },
+          "l": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "west", "half": "bottom", "open": "true" } } }
+          },
+          "m": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "false", "north": "false", "south": "false", "west": "true" } }
+            }
+          },
+          "n": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "false", "north": "false", "south": "true", "west": "false" } }
+            }
+          },
+          "o": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "false", "north": "true", "south": "false", "west": "false" } }
+            }
+          },
+          "p": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "true", "north": "false", "south": "false", "west": "false" } }
+            }
+          },
+          "q": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_bench", "Properties": { "facing": "south", "part": "foot" } } } },
+          "r": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_bench", "Properties": { "facing": "south", "part": "head" } } } },
+          "s": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:bell", "Properties": { "attachment": "ceiling", "facing": "north" } } } },
+          "t": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "south", "half": "bottom", "shape": "outer_right" } }
+            }
+          },
+          "u": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "north", "half": "bottom", "shape": "outer_left" } }
+            }
+          },
+          "v": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "south", "half": "bottom", "shape": "outer_left" } }
+            }
+          },
+          "w": {
+            "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "east", "half": "bottom", "shape": "outer_left" } } }
+          },
+          "x": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "bottom" } } } },
+          "y": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "false", "north": "false", "south": "false", "west": "false" } }
+            }
+          },
+          "z": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                { "weight": 4, "data": { "Name": "minecraft:coarse_dirt" } },
+                { "weight": 2, "data": { "Name": "minecraft:dirt" } },
+                { "weight": 1, "data": { "Name": "minecraft:gravel" } }
+              ]
+            }
+          },
+          "~": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:water" } } }
+        },
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "  zzzzzzz   zzzzzzz",
+            " z                 z",
+            "z                   z",
+            "z                   z",
+            "z                   z",
+            "z  DDDDDD   DD      z",
+            "z  D~~DDDDDDDD      z",
+            "z  D~~D DDDDD       z",
+            "z  DDDD DDDDD       z",
+            "z       DDDDD       z",
+            "z      DDDDDDD      z",
+            "z      DD   DD      z",
+            "z                   z",
+            "z                   z",
+            " z                 z",
+            "  zzzzzzzzzzzzzzzzz"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "  .......   .......",
+            " .                 .",
+            ".   0B24B   B4574   .",
+            ".  5             4  .",
+            ". B               B .",
+            ". 8DDDDDD   DD    4 .",
+            ". 4D~~DDDDDDDD    7 .",
+            ". !D~~D DDDDD     ! .",
+            ". 7DDDD DDDDD     5 .",
+            ". 5     DDDDD     4 .",
+            ". 2    DDDDDDD    2 .",
+            ". 4    DD   DD    8 .",
+            ".  2             4  .",
+            ".   8245!74B8245!   .",
+            " .                 .",
+            "  ................."
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "    0B24B   B4574",
+            "   5             4",
+            "  B               B",
+            "  8DDDDMB   BC    4",
+            "  4D..DBBEIEBB    7",
+            "  !D..D E...E     !",
+            "  7DDDD DK.GD     5",
+            "  5     DJHFD     4",
+            "  2    BBDDEBB    2",
+            "  4    LB   BA    8",
+            "   2             4",
+            "    8245!74B8245!",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "    0B24B   B4574",
+            "   5             4",
+            "  B               B",
+            "  8    MB   BC    4",
+            "  4    BBOPOBB    7",
+            "  !     N...N     !",
+            "  7     N..GN     5",
+            "  5     N.HFN     4",
+            "  2    BBOOOBB    2",
+            "  4    LB   BA    8",
+            "   2             4",
+            "    8245!74B8245!",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "    1134B   B 671",
+            "   6             1",
+            "                  1",
+            "  8     BU SB     4",
+            "  1    BBOOOBB    1",
+            "       SN...NQ",
+            "  1     N...NQ    6",
+            "  5    SN.H.NQ    4",
+            "  3    BBOOOBB",
+            "  1     BTRRB     9",
+            "                 4",
+            "      469 41934 9",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "        B   B  1",
+            "",
+            "",
+            "  9     NWWWN",
+            "       OBOOOBO",
+            "       XNVVVN",
+            "       XNOOON",
+            "       XNVTVN     1",
+            "       OBOOOBO",
+            "        N   N",
+            "",
+            "      1",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "       OOOOOOO",
+            "",
+            "",
+            "        g   b",
+            "       gBdOdBY",
+            "        N.e.N",
+            "        f...a",
+            "        N...N",
+            "       gBcOcBY",
+            "        Z   Z",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [ "", "", "", "", "", "", "", "", "", "", "", "        BiOiB", "        N.e.N", "        j...Q", "        N...N", "        BhOhB", "", "", "", "", "" ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "         k k",
+            "        BOOOB",
+            "        N.e.N",
+            "       lN...NQ",
+            "        N...N",
+            "        BOOOB",
+            "         T R",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "        o   o",
+            "       pBOOOBm",
+            "        N.e.N",
+            "        N...N",
+            "        N...N",
+            "       pBOOOBm",
+            "        n   n",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "        b   b",
+            "       gBOOOBY",
+            "        NViVN",
+            "        NOOON",
+            "        NVVVN",
+            "       gBOOOBY",
+            "        Z   Z",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [ "", "", "", "", "", "", "", "", "", "", "", "        BdddB", "        f...a", "        fK..a", "        fJrqa", "        BcccB", "", "", "", "", "" ],
+          [ "", "", "", "", "", "", "", "", "", "", "", "        B   B", "         ...", "         ...", "         ...", "        B   B", "", "", "", "", "" ],
+          [ "", "", "", "", "", "", "", "", "", "", "", "        BV VB", "        V...V", "         .s.", "        V...V", "        BV VB", "", "", "", "", "" ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "       wdVVVdu",
+            "       fBOOOBa",
+            "       VN N NV",
+            "       VNOOONV",
+            "       VN N NV",
+            "       fBOOOBa",
+            "       vcVVVct",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [ "", "", "", "", "", "", "", "", "", "", "", "        xdddx", "        fVVVa", "        fVBVa", "        fVVVa", "        xcccx", "", "", "", "", "" ],
+          [ "", "", "", "", "", "", "", "", "", "", "", "", "          d", "         fBa", "          c", "", "", "", "", "", "" ],
+          [ "", "", "", "", "", "", "", "", "", "", "", "", "", "          B", "", "", "", "", "", "", "" ],
+          [ "", "", "", "", "", "", "", "", "", "", "", "", "", "          y", "", "", "", "", "", "", "" ]
+        ],
+        "pieces": {
+          "beacon": [ [ "", "", "" ], [ "", "", "" ], [ "---", "-4-", "---" ], [ " -", "-4-", " -" ], [ "", " -", "" ], [ "", " )", "" ] ],
+          "dugout": [
+            [ "", " zz", " zz", " zz", " zz", "" ],
+            [ " %%", " ..", " ..", " K.", " J&", "" ],
+            [ "#..$", "#..$", "#..$", "#..$", "#..$", "#OO$" ],
+            [ " #$", " #$", " #$", " #$", " #$", " #$" ]
+          ],
+          "fire": [ [ "", "", "" ], [ "", "", "" ], [ " ,", " + N", "" ] ],
+          "hitch": [ [ "", "", "", "", "" ], [ "", "", "", "", "" ], [ " 1 )", "   (", " 1", "   *", " 1" ], [ " 1", " 1", " 1", " 1", " 1" ] ]
+        },
+        "groups": [
+          [
+            { "weight": 1, "data": [ { "piece": "dugout", "at": [ 3, 0, 11 ] }, { "piece": "fire", "at": [ 3, 0, 8 ], "chance": 0.8 }, { "piece": "hitch", "at": [ 14, 0, 10 ] } ] },
+            { "weight": 1, "data": [ { "piece": "dugout", "at": [ 14, 0, 11 ] }, { "piece": "fire", "at": [ 14, 0, 8 ], "chance": 0.8 }, { "piece": "hitch", "at": [ 3, 0, 10 ] } ] }
+          ],
+          [ { "weight": 1, "data": [ { "piece": "beacon", "at": [ 1, 0, 0 ] } ] }, { "weight": 1, "data": [ { "piece": "beacon", "at": [ 17, 0, 0 ] } ] } ]
+        ]
+      }
+    }
+  ],
+  "variants": [ { "biomes": "#epos:has_settlement/ternus" } ]
+}

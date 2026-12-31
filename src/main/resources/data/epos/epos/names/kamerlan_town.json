@@ -1,0 +1,49 @@
+{
+  "title": "settlement.epos.kamerlan_town.named",
+  "sign": [ "settlement.epos.kamerlan_town.sign.1", "settlement.epos.kamerlan_town.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.kamerlan.root.vine",
+          "name.epos.kamerlan.root.plum",
+          "name.epos.kamerlan.root.walnut",
+          "name.epos.kamerlan.root.pear",
+          "name.epos.kamerlan.root.stork",
+          "name.epos.kamerlan.root.maple",
+          "name.epos.kamerlan.root.clay",
+          "name.epos.kamerlan.root.wheat",
+          "name.epos.kamerlan.root.hare",
+          "name.epos.kamerlan.root.pine"
+        ],
+        [ "name.epos.kamerlan.end.ovice", "name.epos.kamerlan.end.any", "name.epos.kamerlan.end.kov", "name.epos.kamerlan.end.ina" ]
+      ],
+      "weight": 5
+    },
+    {
+      "data": [
+        [
+          "name.epos.kamerlan.trait.upper",
+          "name.epos.kamerlan.trait.lower",
+          "name.epos.kamerlan.trait.new",
+          "name.epos.kamerlan.trait.old",
+          "name.epos.kamerlan.trait.great",
+          "name.epos.kamerlan.trait.little",
+          "name.epos.kamerlan.trait.white",
+          "name.epos.kamerlan.trait.black",
+          "name.epos.kamerlan.trait.long",
+          "name.epos.kamerlan.trait.stony"
+        ],
+        [
+          "name.epos.kamerlan.place.hill",
+          "name.epos.kamerlan.place.cellar",
+          "name.epos.kamerlan.place.meadow",
+          "name.epos.kamerlan.place.vale",
+          "name.epos.kamerlan.place.guard",
+          "name.epos.kamerlan.place.well"
+        ]
+      ],
+      "weight": 1
+    }
+  ]
+}

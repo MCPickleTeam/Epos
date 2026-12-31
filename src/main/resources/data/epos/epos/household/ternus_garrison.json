@@ -1,0 +1,20 @@
+{
+  "settlements": [
+    "epos:ternus"
+  ],
+  "buildings": [
+    "epos:kurin",
+    "epos:castle",
+    "epos:command_tent"
+  ],
+  "people": [
+    {
+      "npc": "epos:ternus_warrior",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+      }
+    }
+  ]
+}

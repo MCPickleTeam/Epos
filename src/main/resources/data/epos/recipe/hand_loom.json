@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "STS",
+    "SPS"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "P": "#epos:planks",
+    "T": "epos:fiber_twine"
+  },
+  "result": {
+    "id": "epos:hand_loom",
+    "count": 1
+  }
+}

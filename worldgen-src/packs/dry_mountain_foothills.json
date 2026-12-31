@@ -1,0 +1,13 @@
+{
+  "pack": "Dry Mountain Foothills",
+  "color": "#84796A",
+  "terrain": "land",
+  "climate": { "temperature": 0.8 },
+  "flora": { "trees": { "spruce": null, "pine": null,
+                        "acacia": { "species": "epos:acacia", "weight": 3 },
+                        "baobab": { "species": "epos:baobab", "weight": 1 } } },
+  "biomes": {
+    "dry_mountain_foothills": { "weight": 1, "template": "foothills",
+      "variants": { "large": [["forested_hills", 1], ["mossy_boulders", 1]] } }
+  }
+}

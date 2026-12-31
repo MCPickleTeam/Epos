@@ -1,0 +1,17 @@
+{
+  "name": { "translate": "faction.epos.moremia" },
+  "color": "#3F6B8C",
+  "lands": [ "Kingdom Moremia", "Rivudonlan" ],
+  "loosely_held": [ "North Rivudon", "South Rivudon" ],
+  "seats": [
+    { "x": 1645, "z": 1670, "radius": 75 },
+    { "x": 1745, "z": 1665, "radius": 70, "strength": 0.6 },
+    { "x": 1750, "z": 1575, "radius": 120, "strength": 0.35 },
+    { "x": 1745, "z": 1740, "radius": 110, "strength": 0.35 }
+  ],
+  "relations": {
+    "epos:kamerlan": "enemy",
+    "epos:antoiedu_lan": "enemy",
+    "epos:ottorlan": "ally"
+  }
+}

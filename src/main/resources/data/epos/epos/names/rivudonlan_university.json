@@ -1,0 +1,24 @@
+{
+  "title": "settlement.epos.rivudonlan_university.named",
+  "sign": [ "settlement.epos.rivudonlan_university.sign.1", "settlement.epos.rivudonlan_university.sign.2" ],
+  "patterns": [
+    {
+      "data": [
+        [
+          "name.epos.rivudonlan.root.crown",
+          "name.epos.rivudonlan.root.scholar",
+          "name.epos.rivudonlan.root.bell",
+          "name.epos.rivudonlan.root.sand",
+          "name.epos.rivudonlan.root.quill",
+          "name.epos.rivudonlan.root.swan",
+          "name.epos.rivudonlan.root.rose",
+          "name.epos.rivudonlan.root.willow",
+          "name.epos.rivudonlan.root.prince",
+          "name.epos.rivudonlan.root.garden"
+        ],
+        [ "name.epos.rivudonlan.end.ov", "name.epos.rivudonlan.end.ets", "name.epos.rivudonlan.end.yn", "name.epos.rivudonlan.end.ice" ]
+      ],
+      "weight": 1
+    }
+  ]
+}

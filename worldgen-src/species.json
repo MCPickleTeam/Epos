@@ -1,0 +1,217 @@
+{
+  "epos:old_oak": {
+    "log": "minecraft:oak_log", "leaves": "minecraft:oak_leaves", "sapling": "minecraft:oak_sapling",
+    "tree": { "trunk": { "min_height": 25, "max_height": 32, "thickness": 1, "bend": 0.06, "bare": 0.36, "youngest": 0.75 },
+              "crown": { "spread": 10, "outline": [0.7, 1.0, 1.0, 0.75, 0.4], "limbs": 24, "pitch": 26, "droop": 0.2, "wood": true },
+              "foliage": { "width": 3.1, "height": 2.1, "from": 0.45, "gaps": 0.35 } }
+  },
+
+  "epos:jungle_shrub": {
+    "log": "minecraft:jungle_log", "leaves": "minecraft:jungle_leaves", "sapling": "minecraft:jungle_sapling",
+    "tree": { "trunk": { "min_height": 3, "max_height": 5, "thickness": 0.5, "bend": 0.1, "bare": 0.1, "youngest": 0.6 },
+              "crown": { "spread": 2.8, "outline": [0.9, 1.0, 0.6], "limbs": 8, "pitch": 40, "droop": 0.3, "wood": false },
+              "foliage": { "width": 1.7, "height": 1.2, "from": 0.3, "gaps": 0.3 } }
+  },
+
+  "epos:pale_oak": {
+    "log": "minecraft:pale_oak_log", "leaves": "minecraft:pale_oak_leaves", "sapling": "minecraft:pale_oak_sapling",
+    "tree": { "trunk": { "min_height": 14, "max_height": 19, "thickness": 1, "bend": 0.06, "bare": 0.38, "youngest": 0.5 },
+              "crown": { "spread": 7.5, "outline": [0.9, 1.0, 0.8, 0.45], "limbs": 16, "pitch": 22, "droop": 0.35, "wood": true },
+              "foliage": { "width": 2.7, "height": 1.7, "from": 0.4, "gaps": 0.3 } }
+  },
+
+  "epos:mangrove": {
+    "log": "minecraft:mangrove_log", "leaves": "minecraft:mangrove_leaves", "sapling": "minecraft:mangrove_propagule",
+    "tree": { "trunk": { "min_height": 10, "max_height": 15, "thickness": 0.5, "bend": 0.1, "bare": 0.45, "youngest": 0.5 },
+              "crown": { "spread": 5.5, "outline": [0.9, 1.0, 0.7], "limbs": 13, "pitch": 24, "droop": 0.15, "wood": true },
+              "foliage": { "width": 2.4, "height": 1.5, "from": 0.4, "gaps": 0.3 }, "vines": 0.05,
+              "roots": { "block": "minecraft:mangrove_roots", "muddy": "minecraft:muddy_mangrove_roots" } }
+  },
+
+  "epos:azalea": {
+    "log": "minecraft:oak_log", "leaves": "minecraft:azalea_leaves", "sapling": "minecraft:azalea",
+    "blossom": { "block": "minecraft:flowering_azalea_leaves", "chance": 0.25 },
+    "tree": { "trunk": { "min_height": 5, "max_height": 8, "thickness": 0.5, "bend": 0.14, "bare": 0.35, "youngest": 0.7 },
+              "crown": { "spread": 3.6, "outline": [0.9, 1.0, 0.6], "limbs": 9, "pitch": 30, "droop": 0.2, "wood": true },
+              "foliage": { "width": 2.0, "height": 1.4, "from": 0.35, "gaps": 0.3 } }
+  },
+
+  "epos:oak": {
+    "log": "minecraft:oak_log", "leaves": "minecraft:oak_leaves", "sapling": "minecraft:oak_sapling",
+    "tree": { "trunk": { "min_height": 12, "max_height": 17, "thickness": 0.5, "bend": 0.06, "bare": 0.28, "youngest": 0.42 },
+              "crown": { "spread": 6.5, "outline": [0.75, 1.0, 0.95, 0.65, 0.3], "limbs": 13, "pitch": 28, "droop": 0.15, "wood": true },
+              "foliage": { "width": 2.5, "height": 1.8, "from": 0.45, "gaps": 0.35 } }
+  },
+
+  "epos:fancy_oak": {
+    "log": "minecraft:oak_log", "leaves": "minecraft:oak_leaves", "sapling": "minecraft:oak_sapling",
+    "tree": { "trunk": { "min_height": 17, "max_height": 23, "thickness": 1, "bend": 0.08, "bare": 0.24, "youngest": 0.6 },
+              "crown": { "spread": 9, "outline": [0.8, 1.0, 0.95, 0.7, 0.35], "limbs": 18, "pitch": 24, "droop": 0.2, "wood": true },
+              "foliage": { "width": 2.9, "height": 2, "from": 0.45, "gaps": 0.35 } }
+  },
+
+  "epos:dark_oak": {
+    "log": "minecraft:dark_oak_log", "leaves": "minecraft:dark_oak_leaves", "sapling": "minecraft:oak_sapling",
+    "tree": { "trunk": { "min_height": 13, "max_height": 18, "thickness": 1, "bend": 0.05, "bare": 0.36, "youngest": 0.42 },
+              "crown": { "spread": 7.5, "outline": [0.9, 1.0, 0.85, 0.5], "limbs": 16, "pitch": 26, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.8, "height": 1.8, "from": 0.4, "gaps": 0.25 } }
+  },
+
+  "epos:birch": {
+    "log": "minecraft:birch_log", "leaves": "minecraft:birch_leaves", "sapling": "minecraft:birch_sapling",
+    "tree": { "trunk": { "min_height": 13, "max_height": 19, "thickness": 0.5, "bend": 0.06, "bare": 0.42, "youngest": 0.42 },
+              "crown": { "spread": 3.4, "outline": [0.6, 1.0, 0.9, 0.6, 0.25], "limbs": 14, "pitch": 42, "droop": 0.45, "wood": false },
+              "foliage": { "width": 1.6, "height": 1.4, "from": 0.35, "gaps": 0.4, "curtain": 3, "curtain_chance": 0.18 } }
+  },
+
+  "epos:spruce": {
+    "log": "minecraft:spruce_log", "leaves": "minecraft:spruce_leaves", "sapling": "minecraft:spruce_sapling",
+    "tree": { "trunk": { "min_height": 17, "max_height": 25, "thickness": 0.5, "bend": 0, "bare": 0.3, "youngest": 0.42 },
+              "crown": { "spread": 5, "outline": [1.0, 0.82, 0.62, 0.42, 0.22, 0.08], "limbs": 44, "pitch": -8, "droop": 0.15, "wood": false },
+              "foliage": { "width": 1.9, "height": 1.3, "from": 0.15, "gaps": 0.3 } }
+  },
+
+  "epos:mega_spruce": {
+    "log": "minecraft:spruce_log", "leaves": "minecraft:spruce_leaves", "sapling": "minecraft:spruce_sapling",
+    "tree": { "trunk": { "min_height": 34, "max_height": 46, "thickness": 1, "bend": 0, "bare": 0.36, "youngest": 0.7 },
+              "crown": { "spread": 6.5, "outline": [1.0, 0.85, 0.65, 0.45, 0.25, 0.08], "limbs": 64, "pitch": -8, "droop": 0.15, "wood": true },
+              "foliage": { "width": 2.2, "height": 1.5, "from": 0.25, "gaps": 0.3 } }
+  },
+
+  "epos:mega_pine": {
+    "log": "minecraft:spruce_log", "leaves": "minecraft:spruce_leaves", "sapling": "minecraft:spruce_sapling",
+    "tree": { "trunk": { "min_height": 33, "max_height": 44, "thickness": 1, "bend": 0.02, "bare": 0.55, "youngest": 0.7 },
+              "crown": { "spread": 5.5, "outline": [0.7, 1.0, 0.8, 0.5, 0.2], "limbs": 30, "pitch": 4, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.2, "height": 1.3, "from": 0.4, "gaps": 0.35 } }
+  },
+
+  "epos:acacia": {
+    "log": "minecraft:acacia_log", "leaves": "minecraft:acacia_leaves", "sapling": "minecraft:acacia_sapling",
+    "tree": { "trunk": { "min_height": 8, "max_height": 12, "thickness": 0.5, "bend": 0.14, "bare": 0.72, "youngest": 0.42 },
+              "crown": { "spread": 7, "outline": [1.0, 1.0, 0.7], "limbs": 10, "pitch": 24, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.6, "height": 0.9, "from": 0.5, "gaps": 0.25 } }
+  },
+
+  "epos:jungle": {
+    "log": "minecraft:jungle_log", "leaves": "minecraft:jungle_leaves", "sapling": "minecraft:jungle_sapling",
+    "tree": { "trunk": { "min_height": 22, "max_height": 31, "thickness": 1, "bend": 0.04, "bare": 0.62, "youngest": 0.5 },
+              "crown": { "spread": 7.5, "outline": [0.8, 1.0, 0.7], "limbs": 14, "pitch": 28, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.8, "height": 1.6, "from": 0.45, "gaps": 0.3 },
+              "vines": 0.08 }
+  },
+
+  "epos:cherry": {
+    "log": "minecraft:cherry_log", "leaves": "minecraft:cherry_leaves", "sapling": "minecraft:cherry_sapling",
+    "tree": { "trunk": { "min_height": 7, "max_height": 11, "thickness": 0.5, "bend": 0.12, "bare": 0.4, "youngest": 0.6 },
+              "crown": { "spread": 6, "outline": [0.9, 1.0, 0.6], "limbs": 11, "pitch": 26, "droop": 0.35, "wood": true },
+              "foliage": { "width": 2.4, "height": 1.4, "from": 0.45, "gaps": 0.25, "curtain": 3, "curtain_chance": 0.15 } }
+  },
+
+  "epos:larch": {
+    "log": "epos:larch_log", "leaves": "epos:larch_leaves", "sapling": "epos:larch_sapling",
+    "tree": { "trunk": { "min_height": 17, "max_height": 24, "thickness": 0.5, "bend": 0.02, "bare": 0.32, "youngest": 0.42 },
+              "crown": { "spread": 4.2, "outline": [0.9, 1.0, 0.7, 0.45, 0.2, 0.08], "limbs": 28, "pitch": 4, "droop": 0.35, "wood": false },
+              "foliage": { "width": 1.7, "height": 1.2, "from": 0.3, "gaps": 0.4 } }
+  },
+
+  "epos:cypress": {
+    "log": "epos:cypress_log", "leaves": "epos:cypress_leaves", "sapling": "epos:cypress_sapling",
+    "tree": { "trunk": { "min_height": 13, "max_height": 19, "thickness": 0.5, "bend": 0, "bare": 0.06, "youngest": 0.5 },
+              "crown": { "spread": 1.6, "outline": [0.6, 1.0, 1.0, 0.8, 0.5, 0.15], "limbs": 26, "pitch": 50, "droop": 0, "wood": false },
+              "foliage": { "width": 1.4, "height": 1.8, "from": 0.2, "gaps": 0.15 } }
+  },
+
+  "epos:olive": {
+    "log": "epos:olive_log", "leaves": "epos:olive_leaves", "sapling": "epos:olive_sapling",
+    "tree": { "trunk": { "min_height": 6, "max_height": 8, "thickness": 0.5, "bend": 0.2, "bare": 0.32, "youngest": 0.7 },
+              "crown": { "spread": 4, "outline": [0.8, 1.0, 0.7], "limbs": 10, "pitch": 30, "droop": 0.2, "wood": true },
+              "foliage": { "width": 1.9, "height": 1.4, "from": 0.5, "gaps": 0.35 } }
+  },
+
+  "epos:date_palm": {
+    "log": "epos:palm_log", "leaves": "epos:palm_leaves", "sapling": "epos:palm_sapling",
+    "tree": { "trunk": { "min_height": 10, "max_height": 14, "thickness": 0.5, "bend": 0.14, "bare": 0.97, "youngest": 0.6 },
+              "crown": { "spread": 5, "outline": [1.0, 1.0], "limbs": 12, "pitch": 38, "droop": 1.1, "wood": false },
+              "foliage": { "width": 1.1, "height": 0.6, "from": 0.0, "gaps": 0.0 } }
+  },
+
+  "epos:fir": {
+    "log": "epos:fir_log", "leaves": "epos:fir_leaves", "sapling": "epos:fir_sapling",
+    "tree": { "trunk": { "min_height": 19, "max_height": 27, "thickness": 0.5, "bend": 0, "bare": 0.14, "youngest": 0.42 },
+              "crown": { "spread": 3.8, "outline": [1.0, 0.85, 0.68, 0.48, 0.28, 0.08], "limbs": 52, "pitch": -4, "droop": 0.1, "wood": false },
+              "foliage": { "width": 1.9, "height": 1.3, "from": 0.1, "gaps": 0.2 } }
+  },
+
+  "epos:pine": {
+    "log": "epos:pine_log", "leaves": "epos:pine_leaves", "sapling": "epos:pine_sapling",
+    "tree": { "trunk": { "min_height": 16, "max_height": 22, "thickness": 0.5, "bend": 0.07, "bare": 0.58, "youngest": 0.42 },
+              "crown": { "spread": 4.8, "outline": [0.6, 1.0, 0.9, 0.45], "limbs": 13, "pitch": 18, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.1, "height": 1.1, "from": 0.5, "gaps": 0.35 } }
+  },
+
+  "epos:willow": {
+    "log": "epos:willow_log", "leaves": "epos:willow_leaves", "sapling": "epos:willow_sapling",
+    "tree": { "trunk": { "min_height": 9, "max_height": 13, "thickness": 0.5, "bend": 0.1, "bare": 0.3, "youngest": 0.42 },
+              "crown": { "spread": 6, "outline": [0.85, 1.0, 0.9, 0.6], "limbs": 14, "pitch": 34, "droop": 0.6, "wood": true },
+              "foliage": { "width": 2.2, "height": 1.5, "from": 0.4, "gaps": 0.3, "curtain": 2, "curtain_chance": 0.3 },
+              "strands": { "block": "epos:willow_strands", "chance": 0.75, "longest": 6 }, "roots": { "block": "minecraft:mangrove_roots", "muddy": "minecraft:muddy_mangrove_roots" } }
+  },
+
+  "epos:maple": {
+    "log": "epos:maple_log", "leaves": "epos:maple_leaves", "sapling": "epos:maple_sapling",
+    "tree": { "trunk": { "min_height": 12, "max_height": 17, "thickness": 0.5, "bend": 0.04, "bare": 0.28, "youngest": 0.42 },
+              "crown": { "spread": 5.6, "outline": [0.8, 1.0, 0.95, 0.75, 0.4], "limbs": 14, "pitch": 40, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.3, "height": 1.9, "from": 0.45, "gaps": 0.25 } }
+  },
+
+  "epos:beech": {
+    "log": "epos:beech_log", "leaves": "epos:beech_leaves", "sapling": "epos:beech_sapling",
+    "tree": { "trunk": { "min_height": 17, "max_height": 24, "thickness": 0.6, "bend": 0.03, "bare": 0.36, "youngest": 0.42 },
+              "crown": { "spread": 6.2, "outline": [0.7, 1.0, 1.0, 0.85, 0.5], "limbs": 17, "pitch": 44, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.4, "height": 1.7, "from": 0.4, "gaps": 0.2 } }
+  },
+
+  "epos:hornbeam": {
+    "log": "epos:hornbeam_log", "leaves": "epos:hornbeam_leaves", "sapling": "epos:hornbeam_sapling",
+    "tree": { "trunk": { "min_height": 10, "max_height": 15, "thickness": 0.5, "bend": 0.09, "bare": 0.2, "youngest": 0.42 },
+              "crown": { "spread": 4.8, "outline": [0.7, 0.95, 1.0, 0.8, 0.45], "limbs": 14, "pitch": 46, "droop": 0.15, "wood": true },
+              "foliage": { "width": 2.0, "height": 1.6, "from": 0.4, "gaps": 0.25 } }
+  },
+
+  "epos:linden": {
+    "log": "epos:linden_log", "leaves": "epos:linden_leaves", "sapling": "epos:linden_sapling",
+    "tree": { "trunk": { "min_height": 15, "max_height": 21, "thickness": 0.6, "bend": 0.03, "bare": 0.22, "youngest": 0.42 },
+              "crown": { "spread": 5.4, "outline": [0.85, 1.0, 0.9, 0.65, 0.35], "limbs": 17, "pitch": 34, "droop": 0.35, "wood": true },
+              "foliage": { "width": 2.3, "height": 1.9, "from": 0.4, "gaps": 0.2 } }
+  },
+
+  "epos:baobab": {
+    "log": "epos:baobab_log", "leaves": "epos:baobab_leaves", "sapling": "epos:baobab_sapling",
+    "tree": { "trunk": { "min_height": 12, "max_height": 16, "thickness": 2, "bend": 0, "bare": 0.74, "youngest": 0.6 },
+              "crown": { "spread": 8, "outline": [1.0, 0.9, 0.6], "limbs": 14, "pitch": 26, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.3, "height": 1.1, "from": 0.6, "gaps": 0.3 } }
+  },
+
+  "epos:mahogany": {
+    "log": "epos:mahogany_log", "leaves": "epos:mahogany_leaves", "sapling": "epos:mahogany_sapling",
+    "tree": { "trunk": { "min_height": 20, "max_height": 28, "thickness": 1, "bend": 0.03, "bare": 0.6, "youngest": 0.5 },
+              "crown": { "spread": 7.5, "outline": [0.8, 1.0, 0.85, 0.5], "limbs": 15, "pitch": 30, "droop": 0.1, "wood": true },
+              "foliage": { "width": 2.7, "height": 1.7, "from": 0.45, "gaps": 0.3 },
+              "vines": 0.06 }
+  },
+
+  "epos:dry_oak_trunk": {
+    "feature": {
+      "type": "minecraft:block_column",
+      "config": {
+        "layers": [ { "height": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 5 },
+                      "provider": { "type": "minecraft:simple_state_provider",
+                                    "state": { "Name": "minecraft:oak_log", "Properties": { "axis": "y" } } } } ],
+        "direction": "up",
+        "allowed_placement": { "type": "minecraft:matching_blocks", "blocks": "minecraft:air" },
+        "prioritize_tip": false
+      }
+    },
+    "sapling": "minecraft:oak_sapling"
+  }
+}

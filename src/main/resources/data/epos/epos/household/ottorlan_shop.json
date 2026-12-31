@@ -1,0 +1,20 @@
+{
+  "settlements": [
+    "epos:ottorlan"
+  ],
+  "buildings": [
+    "epos:merchant",
+    "epos:tavern"
+  ],
+  "people": [
+    {
+      "npc": "epos:ottorlan_trader",
+      "count": 1
+    },
+    {
+      "npc": "epos:ottorlan_peasant",
+      "count": 1,
+      "chance": 0.4
+    }
+  ]
+}

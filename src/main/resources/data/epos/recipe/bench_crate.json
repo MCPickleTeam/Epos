@@ -1,0 +1,1 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PSP", "S S", "PSP"], "key": { "P": "#minecraft:planks", "S": "minecraft:stick" }, "result": { "id": "epos:bench_crate", "count": 1 } }

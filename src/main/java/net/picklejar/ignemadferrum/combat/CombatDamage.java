@@ -1,0 +1,467 @@
+package net.picklejar.ignemadferrum.combat;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.picklejar.ignemadferrum.guide.Guide;
+import net.picklejar.ignemadferrum.IgnemAdFerrum;
+import net.picklejar.ignemadferrum.equipment.EquipmentItem;
+import net.picklejar.ignemadferrum.api.IafEvents;
+import net.picklejar.ignemadferrum.entity.Person;
+import net.picklejar.ignemadferrum.equipment.EquipmentSlotKind;
+import net.picklejar.ignemadferrum.equipment.PlayerEquipment;
+import net.picklejar.ignemadferrum.network.SwingS2C;
+import net.picklejar.ignemadferrum.settings.Features;
+import net.picklejar.ignemadferrum.skills.Skills;
+
+public final class CombatDamage {
+    public static final TagKey<EntityType<?>> CLAWED =
+            TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(IgnemAdFerrum.MODID, "clawed"));
+    public static final TagKey<EntityType<?>> HUMANOID =
+            TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(IgnemAdFerrum.MODID, "humanoid"));
+    private static final double REACH = 6.0;
+    private static final double PENETRATION_PER_DAMAGE = 6.0;
+    private static final double BLUNT_SOAK = 0.7;
+    private static final double WINDED_FLOOR = 0.25;
+    private static final EquipmentSlot[] ARMOR_SLOTS =
+            {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+    private CombatDamage() {
+    }
+
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        DamageSource source = event.getSource();
+        if (source.getDirectEntity() instanceof Projectile projectile) {
+            Archery.onProjectileHit(event, projectile);
+            return;
+        }
+        if (source.getEntity() instanceof LivingEntity sparring && source.getDirectEntity() == sparring && !source.is(DamageTypes.THORNS)
+                && CombatData.weapon(sparring.getMainHandItem()).isTraining()
+                && !(event.getEntity() instanceof Player dodger && Dodge.evading(dodger))) {
+            trainingBlow(event, sparring);
+            return;
+        }
+        if (!(source.getEntity() instanceof LivingEntity attacker) || source.getDirectEntity() != attacker
+                || !(source.is(DamageTypes.PLAYER_ATTACK) || source.is(DamageTypes.MOB_ATTACK)
+                        || source.is(DamageTypes.MOB_ATTACK_NO_AGGRO))) {
+            return;
+        }
+        if (!Features.on(Features.Feature.COMBAT)) {
+            event.setAmount((float) (event.getAmount() * (1 - plainProtection(event.getEntity()))));
+            return;
+        }
+        if (event.getEntity() instanceof Player dodger && Dodge.evading(dodger)) {
+            event.setCanceled(true);
+            Skills.dodged(dodger);
+            return;
+        }
+        LivingEntity target = event.getEntity();
+        if (!target.typeHolder().is(HUMANOID)) {
+            WeaponWear.flesh(attacker);
+            return;
+        }
+        WeaponStats weapon = CombatData.weapon(attacker);
+        if (weapon.panel().total() <= 0) {
+            return;
+        }
+        AttackDirection direction = AttackDirection.of(attacker);
+        DamageProfile panel = direction.panel(weapon.panel());
+        double base = event.getAmount() * Stamina.attackMultiplier(attacker) * Wounds.attackMultiplier(attacker)
+                * Swing.masterDamage()
+                * direction.effectiveness(weapon.panel())
+                * Skills.meleeDamage(attacker, weapon.style());
+        BodyPart part = attacker instanceof Player && Features.on(Features.Feature.BODY_AIM)
+                ? direction.part(aimedPart(attacker, target)) : randomPart(attacker.getRandom());
+        boolean armoured = worn(target).stream().anyMatch(layer -> layer.column() == 2 && layer.stats().coverOf(part) != null);
+        base *= Skills.againstArmour(attacker, weapon.style(), armoured);
+        var hitEvent = NeoForge.EVENT_BUS.post(new IafEvents.CombatHit(attacker, target, attacker.getMainHandItem(),
+                part.name().toLowerCase(Locale.ROOT), base));
+        if (hitEvent.isCanceled()) {
+            return;
+        }
+        base = hitEvent.damage();
+        List<WornLayer> layers = worn(target);
+        Hit hit = resolveLayers(base, panel, part, layers, 1 - Stamina.armourReduction(target), Stamina.winded(target),
+                piercing(attacker.getMainHandItem()));
+        WeaponWear.struck(attacker, hit, layers);
+        double soaked = base * part.damageMultiplier - hit.damage();
+        if (soaked > 0.1) {
+            Stamina.spend(target, soaked * 0.8);
+        }
+        HitFlow.send(attacker, target, hit);
+        Wounds.afterHit(target, hit);
+        hitSound(target, hit);
+        Swing.broadcast(target, SwingS2C.HIT, direction, 7,
+                (hit.damage() > 0 ? 1 : 0) | (hit.damage() > 0.5 && hit.kind() != STRIKE ? 2 : 0));
+        event.setAmount((float) hit.damage());
+        if (hit.damage() > 0) {
+            Guard.afterHit(attacker, target, hit);
+        }
+        Skills.landed(attacker, weapon.style(), hit.damage());
+        event.addReductionModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> 0.0F);
+    }
+
+    private static void trainingBlow(LivingIncomingDamageEvent event, LivingEntity attacker) {
+        LivingEntity target = event.getEntity();
+        event.setAmount(0);
+        AttackDirection direction = AttackDirection.of(attacker);
+        Swing.broadcast(target, SwingS2C.HIT, direction, 7, 0);
+        if (attacker.getRandom().nextDouble() >= CombatData.weapon(attacker.getMainHandItem()).training()) {
+            return;
+        }
+        BodyPart part = attacker instanceof Player && Features.on(Features.Feature.BODY_AIM)
+                ? direction.part(aimedPart(attacker, target)) : randomPart(attacker.getRandom());
+        for (WornLayer layer : worn(target)) {
+            if (layer.stats().coverOf(part) != null) {
+                if (Wounds.wear(layer.stack(), 1)) {
+                    Guide.did(target, "clothes_broken");
+                }
+                if (target instanceof Player player) {
+                    PlayerEquipment.of(player).setChanged();
+                }
+                return;
+            }
+        }
+    }
+
+    public record Hit(double damage, BodyPart part, double impactMitigation, int[] layers, int kind,
+                      List<LayerHit> worn) {
+        public Hit(double damage, BodyPart part, double impactMitigation) {
+            this(damage, part, impactMitigation, new int[]{NONE, NONE, NONE}, SLASH, List.of());
+        }
+    }
+
+    public record LayerHit(ItemStack stack, ArmorStats.Material material, int result) {
+    }
+
+    public static final int NONE = -1;
+    public static final int BLOCKED = 0;
+    public static final int WORN = 1;
+    public static final int PIERCED = 2;
+    public static final int SLASH = 0;
+    public static final int THRUST = 1;
+    public static final int STRIKE = 2;
+
+    public record WornLayer(ArmorStats stats, int column, ItemStack stack) {
+        public WornLayer(ArmorStats stats, int column) {
+            this(stats, column, ItemStack.EMPTY);
+        }
+
+        public double condition() {
+            return stack.isEmpty() || !stack.isDamageableItem() ? 1.0
+                    : 1.0 - stack.getDamageValue() / (double) Math.max(1, stack.getMaxDamage());
+        }
+
+        public double holds() {
+            return EquipmentItem.broken(stack) ? EquipmentItem.BROKEN_SHARE : 0.35 + 0.65 * condition();
+        }
+    }
+
+    public static Hit resolve(double base, DamageProfile panel, BodyPart part, List<ArmorStats> layers) {
+        return resolve(base, panel, part, layers, 1.0);
+    }
+
+    public static Hit resolve(double base, DamageProfile panel, BodyPart part, List<ArmorStats> layers, double defenseScale) {
+        List<WornLayer> placed = new ArrayList<>();
+        for (int i = 0; i < layers.size(); i++) {
+            placed.add(new WornLayer(layers.get(i), Math.max(0, 2 - i)));
+        }
+        return resolveLayers(base, panel, part, placed, defenseScale);
+    }
+
+    public static Hit resolveLayers(double base, DamageProfile panel, BodyPart part, List<WornLayer> layers,
+            double defenseScale) {
+        return resolveLayers(base, panel, part, layers, defenseScale, false);
+    }
+
+    public static Hit resolveLayers(double base, DamageProfile panel, BodyPart part, List<WornLayer> layers,
+            double defenseScale, boolean winded) {
+        return resolveLayers(base, panel, part, layers, defenseScale, winded, 1.0);
+    }
+
+    public static double piercing(net.minecraft.world.item.ItemStack weapon) {
+        return weapon.has(net.picklejar.ignemadferrum.smithing.Smithing.QUALITY.get())
+                ? net.picklejar.ignemadferrum.smithing.Quality.effect("penetration", net.picklejar.ignemadferrum.smithing.Quality.factor(weapon)) : 1.0;
+    }
+
+    public static double penetration(double base, double weight, double piercing) {
+        return Math.ceil(base * weight * PENETRATION_PER_DAMAGE * piercing);
+    }
+
+    public static Hit resolveLayers(double base, DamageProfile panel, BodyPart part, List<WornLayer> layers,
+            double defenseScale, boolean winded, double piercing) {
+        int[] results = {NONE, NONE, NONE};
+        List<LayerHit> hits = new ArrayList<>();
+        int kind = panel.thrust() >= panel.slash() && panel.thrust() >= panel.strike() ? THRUST
+                : panel.strike() > panel.slash() ? STRIKE : SLASH;
+        double thrust = base * panel.thrust() / panel.total();
+        double strike = base * panel.strike() / panel.total();
+        double slash = base * panel.slash() / panel.total();
+        double penThrust = penetration(base, panel.thrust(), piercing);
+        double penStrike = penetration(base, panel.strike(), piercing);
+        double penSlash = penetration(base, panel.slash(), piercing);
+        double impact = 0;
+        for (WornLayer worn : layers) {
+            ArmorStats layer = worn.stats();
+            ArmorStats.Cover cover = layer.coverOf(part);
+            if (cover == null) {
+                continue;
+            }
+            double before = thrust + strike + slash;
+            double protection = cover.protection() * defenseScale * worn.holds();
+            double most = 1 - passThrough(worn, winded);
+            double mostBlunt = 1 - bluntPassThrough(worn, winded);
+            double floor = layer.floor() * protection;
+            thrust *= 1 - Math.min(most, Math.max(floor, reduction(penThrust, layer.defense().thrust() * protection)));
+            strike *= 1 - Math.min(mostBlunt, reduction(penStrike, layer.defense().strike() * protection));
+            strike *= 1 - cover.impactMitigation() * BLUNT_SOAK * worn.holds() * defenseScale;
+            slash *= 1 - Math.min(most, Math.max(floor, reduction(penSlash, layer.defense().slash() * protection)));
+            impact = Math.max(impact, cover.impactMitigation() * (EquipmentItem.broken(worn.stack()) ? EquipmentItem.BROKEN_SHARE : 1));
+            double stopped = before <= 0 ? 1 : 1 - (thrust + strike + slash) / before;
+            int result = stopped >= 0.9 ? BLOCKED : stopped >= 0.3 ? WORN : PIERCED;
+            int column = Math.clamp(worn.column(), 0, 2);
+            results[column] = results[column] == NONE ? result : Math.min(results[column], result);
+            hits.add(new LayerHit(worn.stack(), layer.material(), result));
+        }
+        double damage = (thrust + strike + slash) * part.damageMultiplier;
+        if (winded && !hits.isEmpty()) {
+            damage = Math.max(damage, base * part.damageMultiplier * WINDED_FLOOR);
+        }
+        return new Hit(damage, part, impact, results, kind, hits);
+    }
+
+    public static DamageProfile defenseOf(List<WornLayer> layers, Collection<BodyPart> parts) {
+        double thrust = 0;
+        double strike = 0;
+        double slash = 0;
+        for (BodyPart part : parts) {
+            for (WornLayer worn : layers) {
+                ArmorStats.Cover cover = worn.stats().coverOf(part);
+                if (cover != null) {
+                    double protection = cover.protection() * worn.holds();
+                    thrust += worn.stats().defense().thrust() * protection;
+                    strike += worn.stats().defense().strike() * protection;
+                    slash += worn.stats().defense().slash() * protection;
+                }
+            }
+        }
+        int count = Math.max(1, parts.size());
+        return new DamageProfile(thrust / count, strike / count, slash / count);
+    }
+
+    public static List<BodyPart> partsOfZone(int zone) {
+        return Arrays.stream(BodyPart.values()).filter(part -> Wounds.zoneOf(part) == zone).toList();
+    }
+
+    static void hitSound(LivingEntity target, Hit hit) {
+        if (!(target.level() instanceof ServerLevel level)) {
+            return;
+        }
+        for (LayerHit layer : hit.worn()) {
+            if (layer.stack().isEmpty()) {
+                continue;
+            }
+            SoundEvent sound;
+            float pitch;
+            if (layer.material() == ArmorStats.Material.MAIL) {
+                sound = SoundEvents.CHAIN_HIT;
+                pitch = 1.1F;
+            } else if (layer.material() == ArmorStats.Material.PLATE) {
+                sound = SoundEvents.ANVIL_PLACE;
+                pitch = 1.7F + target.getRandom().nextFloat() * 0.2F;
+            } else {
+                sound = SoundEvents.WOOL_HIT;
+                pitch = 0.8F;
+            }
+            level.playSound(null, target.getX(), target.getEyeY() - 0.4, target.getZ(), sound,
+                    SoundSource.PLAYERS, layer.result() == BLOCKED ? 0.55F : 0.4F, pitch);
+            if (sound != SoundEvents.WOOL_HIT) {
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(),
+                        target.getEyeY() - 0.45, target.getZ(), layer.result() == BLOCKED ? 10 : 5, 0.2, 0.2, 0.2, 0.25);
+                level.sendParticles(ParticleTypes.CRIT, target.getX(),
+                        target.getEyeY() - 0.45, target.getZ(), 4, 0.15, 0.15, 0.15, 0.3);
+            }
+            return;
+        }
+    }
+
+    public static double passThrough(WornLayer worn, boolean winded) {
+        if (worn.stack().isEmpty()) {
+            return worn.column() <= 0 || worn.column() >= 3 ? 0.35 : winded ? (worn.column() == 1 ? 0.3 : 0.2) : 0;
+        }
+        return switch (worn.stats().material()) {
+            case MAIL -> winded ? 0.3 : 0;
+            case PLATE -> winded ? 0.2 : 0;
+            case SOFT -> 0.35;
+        };
+    }
+
+    public static double bluntPassThrough(WornLayer worn, boolean winded) {
+        double any = passThrough(worn, false);
+        if (any > 0) {
+            return any;
+        }
+        return winded ? 0.4 : 0.25;
+    }
+
+    public static double reduction(double penetration, double defense) {
+        if (defense <= 0) {
+            return 0;
+        }
+        double over = penetration - defense;
+        if (over <= 0) {
+            return 1;
+        }
+        if (over <= 10) {
+            return 1 - 0.5 * over / 10;
+        }
+        return Math.max(0, 0.5 * (1 - (over - 10) / Math.max(10, defense)));
+    }
+
+    public static double plainProtection(LivingEntity target) {
+        double held = 0;
+        int parts = BodyPart.values().length;
+        for (WornLayer layer : worn(target)) {
+            var d = layer.stats().defense();
+            double defense = (d.thrust() + d.strike() + d.slash()) / 3 / 100;
+            double cover = 0;
+            for (BodyPart part : BodyPart.values()) {
+                var c = layer.stats().coverOf(part);
+                cover += c == null ? 0 : c.protection();
+            }
+            held += defense * cover / parts;
+        }
+        return Math.min(0.8, held);
+    }
+
+    public static List<WornLayer> worn(LivingEntity target) {
+        List<WornLayer> layers = new ArrayList<>();
+        if (target instanceof Player player) {
+            add(layers, PlayerEquipment.of(player).get(EquipmentSlotKind.TABARD), 3);
+        } else if (target instanceof Person bandit) {
+            add(layers, bandit.worn(EquipmentSlotKind.TABARD), 3);
+        }
+        for (EquipmentSlot slot : ARMOR_SLOTS) {
+            add(layers, target.getItemBySlot(slot), 2);
+        }
+        if (target instanceof Player player) {
+            PlayerEquipment kept = PlayerEquipment.of(player);
+            for (int column = 2; column >= 0; column--) {
+                for (EquipmentSlotKind kind : EquipmentSlotKind.KEPT) {
+                    if (kind.layer == column) {
+                        add(layers, kept.get(kind), column);
+                    }
+                }
+            }
+        } else if (target instanceof Person bandit) {
+            for (int column = 2; column >= 0; column--) {
+                for (EquipmentSlotKind kind : EquipmentSlotKind.KEPT) {
+                    if (kind.layer == column) {
+                        add(layers, bandit.worn(kind), column);
+                    }
+                }
+            }
+        }
+        return layers;
+    }
+
+    public static List<ArmorStats> wornLayers(LivingEntity target) {
+        return worn(target).stream().map(WornLayer::stats).toList();
+    }
+
+    private static void add(List<WornLayer> layers, ItemStack stack, int column) {
+        ArmorStats stats = CombatData.armor(stack);
+        if (!stats.parts().isEmpty()) {
+            layers.add(new WornLayer(stats, column, stack));
+        }
+    }
+
+    static BodyPart partAt(LivingEntity target, Vec3 point, Vec3 from) {
+        AABB box = target.getBoundingBox().inflate(0.05);
+        double height = Math.clamp((point.y - box.minY) / Math.max(0.01, box.getYsize()), 0, 1);
+        double yaw = Math.toRadians(target.getYRot());
+        double forwardX = -Math.sin(yaw);
+        double forwardZ = Math.cos(yaw);
+        double dx = point.x - target.getX();
+        double dz = point.z - target.getZ();
+        double side = Math.abs(dx * forwardZ - dz * forwardX) / Math.max(0.01, box.getXsize() / 2);
+        Vec3 toSource = from.subtract(target.position()).normalize();
+        return BodyPart.at(height, side, toSource.x * forwardX + toSource.z * forwardZ > 0.5);
+    }
+
+    static BodyPart aimedPart(LivingEntity attacker, LivingEntity target) {
+        AABB box = target.getBoundingBox().inflate(0.05);
+        Vec3 eye = attacker.getEyePosition();
+        Vec3 point = box.clip(eye, eye.add(attacker.getViewVector(1.0F).scale(REACH)))
+                .orElse(new Vec3(box.getCenter().x, Math.clamp(eye.y, box.minY, box.maxY), box.getCenter().z));
+        double height = (point.y - box.minY) / Math.max(0.01, box.getYsize());
+        double yaw = Math.toRadians(target.getYRot());
+        double forwardX = -Math.sin(yaw);
+        double forwardZ = Math.cos(yaw);
+        double dx = point.x - target.getX();
+        double dz = point.z - target.getZ();
+        double side = Math.abs(dx * forwardZ - dz * forwardX) / Math.max(0.01, box.getXsize() / 2);
+        Vec3 toAttacker = attacker.position().subtract(target.position()).normalize();
+        boolean front = toAttacker.x * forwardX + toAttacker.z * forwardZ > 0.5;
+        return BodyPart.at(height, side, front);
+    }
+
+    static BodyPart randomPart(RandomSource random) {
+        int roll = random.nextInt(100);
+        if (roll < 6) {
+            return BodyPart.SIDE_HEAD;
+        }
+        if (roll < 10) {
+            return BodyPart.CROWN;
+        }
+        if (roll < 13) {
+            return BodyPart.FACE;
+        }
+        if (roll < 40) {
+            return BodyPart.CHEST;
+        }
+        if (roll < 55) {
+            return BodyPart.ABDOMEN;
+        }
+        if (roll < 63) {
+            return BodyPart.SHOULDER;
+        }
+        if (roll < 73) {
+            return BodyPart.ARM;
+        }
+        if (roll < 76) {
+            return BodyPart.HAND;
+        }
+        if (roll < 88) {
+            return BodyPart.THIGH;
+        }
+        if (roll < 92) {
+            return BodyPart.KNEE;
+        }
+        return roll < 98 ? BodyPart.CALF : BodyPart.FOOT;
+    }
+}

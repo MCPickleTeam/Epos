@@ -1,0 +1,20 @@
+{
+  "parent": "epos:ternus_warrior",
+  "faction": "epos:moremia",
+  "palettes": {
+    "drab": [
+      "#3F6B8C",
+      "#6E2E2E",
+      "#4E5A3A",
+      "#5C4632",
+      "#7A7266"
+    ],
+    "livery": [
+      "#3F6B8C",
+      "#3F6B8C",
+      "#375E7B",
+      "#30516A",
+      "#45769A"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "pack": "Ottorlan",
+  "color": "#555724",
+  "terrain": "land",
+  "climate": { "temperature": 0.45, "downfall": 0.6 },
+  "ground": { "rock_layers": [
+    { "block": "epos:greywacke", "down_to": 20, "variation": 18, "noise": "epos:terrumbra_rock" },
+    { "block": "epos:gneiss", "down_to": -40, "variation": 15, "noise": "epos:terrumbra_rock" },
+    { "block": "minecraft:deepslate" } ] },
+  "biomes": {
+    "ottorlan_plains": { "weight": 40, "template": "plains",
+      "relief": { "base_height": 68, "height_multiplier": 0.15, "forms": { "epos:relief/rampart": 0 } },
+      "flora": { "trees": { "oak": { "species": "epos:oak", "weight": 2 },
+                            "birch": { "species": "epos:birch", "weight": 2 } },
+                 "density": 0.12 },
+      "variants": { "chance": 0.3, "large": [["light_forest", 1]], "small": [["flowers", 1], ["clearing", 1]] },
+      "features": { "wildflowers": "minecraft:wildflowers_meadow", "pumpkins": "minecraft:patch_pumpkin" } },
+
+    "ottorlan_pinewoods": { "weight": 30, "template": "forest",
+      "relief": { "base_height": 70, "height_multiplier": 0.25 },
+      "ground": { "patches": [
+        { "block": "minecraft:coarse_dirt", "noise": "epos:terrumbra_surface_variation", "min_threshold": 0.5, "max_threshold": 1.0 },
+        { "block": "minecraft:podzol", "noise": "epos:terrumbra_surface_grain", "min_threshold": 0.4, "max_threshold": 1.0 } ] },
+      "flora": { "trees": { "oak": null, "fancy_oak": null,
+                            "pine": { "species": "epos:pine", "weight": 5 },
+                            "birch": { "weight": 2 } },
+                 "density": 10 },
+      "features": { "berries": "minecraft:patch_berry_common", "brown_mushrooms": "minecraft:brown_mushroom_taiga", "red_mushrooms": "minecraft:red_mushroom_taiga", "fallen_trees": "epos:fallen_birch_sparse", "grass": "minecraft:patch_grass_taiga" },
+      "variants": { "chance": 0.3, "large": [["old_growth_taiga", 1]], "small": [["clearing", 2]] } },
+
+    "ottorlan_uplands": { "weight": 30, "template": "hills",
+      "relief": { "base_height": 92, "height_multiplier": 0.75,
+                  "transition": { "radius_blocks": 96, "falloff": 1.4, "width_variation": 0.3, "variation_scale_blocks": 384 } },
+      "flora": { "trees": { "oak": { "species": "epos:oak", "weight": 1 },
+                            "spruce": { "species": "epos:spruce", "weight": 3 },
+                            "fir": { "species": "epos:fir", "weight": 1 } },
+                 "density": 1.5 },
+      "features": { "fern": "minecraft:patch_large_fern", "fallen_trees": "epos:fallen_spruce_sparse", "grass": "minecraft:patch_grass_taiga" } }
+  }
+}

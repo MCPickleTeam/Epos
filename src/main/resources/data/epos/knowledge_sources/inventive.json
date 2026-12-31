@@ -1,0 +1,1 @@
+{ "type": "epos:advancement", "when": { "advancement": "epos:inventive" }, "grants": [ "epos:inventive" ] }

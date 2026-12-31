@@ -1,0 +1,1 @@
+{ "items": ["epos:raw_tin", "epos:raw_poor_tin", "epos:tin_ingot", "epos:tin_nugget", "epos:tin_bloom"], "work": [60, 180], "nugget": "epos:tin_nugget", "burns": 225, "hardness": 0.35 }

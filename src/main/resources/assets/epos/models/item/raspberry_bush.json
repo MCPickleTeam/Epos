@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "epos:block/raspberry_bush_3", "layer1": "epos:block/raspberry_bush_3_detail" } }

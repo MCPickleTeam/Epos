@@ -1,0 +1,13 @@
+{
+  "parent": "epos:ternus_craftsman",
+  "faction": "epos:moremia",
+  "palettes": {
+    "drab": [
+      "#3F6B8C",
+      "#6E2E2E",
+      "#4E5A3A",
+      "#5C4632",
+      "#7A7266"
+    ]
+  }
+}

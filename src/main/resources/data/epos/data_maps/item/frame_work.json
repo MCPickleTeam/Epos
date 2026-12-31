@@ -1,0 +1,29 @@
+{
+  "values": {
+    "epos:fiber_twine": {
+      "station": "hand_loom",
+      "result": "epos:linen_cloth",
+      "needs": 4,
+      "strokes": 4
+    },
+    "minecraft:string": {
+      "station": "hand_loom",
+      "result": "epos:linen_cloth",
+      "needs": 4,
+      "strokes": 4
+    },
+    "#minecraft:wool": {
+      "station": "hand_loom",
+      "result": "epos:wool_cloth",
+      "count": 2,
+      "needs": 1,
+      "strokes": 4
+    },
+    "epos:raw_hide": {
+      "station": "hide_frame",
+      "result": "epos:scraped_hide",
+      "needs": 1,
+      "strokes": 4
+    }
+  }
+}

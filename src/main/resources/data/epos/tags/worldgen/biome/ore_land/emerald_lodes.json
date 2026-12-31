@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "epos:krovmar_mountains",
+    "epos:krovmar_peaks",
+    "epos:krovmar_slopes",
+    "epos:aramar_mountains",
+    "epos:isfal_crag_mountains",
+    "epos:almis_eye_mountains"
+  ]
+}

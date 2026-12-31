@@ -1,0 +1,19 @@
+{
+  "settlements": [
+    "epos:south_rivudon"
+  ],
+  "buildings": [
+    "epos:barracks",
+    "epos:manor"
+  ],
+  "people": [
+    {
+      "npc": "epos:south_rivudon_watchman",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+      }
+    }
+  ]
+}
