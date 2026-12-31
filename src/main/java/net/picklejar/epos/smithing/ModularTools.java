@@ -369,6 +369,10 @@ public final class ModularTools {
         return HeadKinds.of(kind).blade();
     }
 
+    public static String handleLength(String kind) {
+        return HeadKinds.of(kind).handle();
+    }
+
     public static boolean isWeapon(String kind) {
         return HeadKinds.of(kind).weapon();
     }

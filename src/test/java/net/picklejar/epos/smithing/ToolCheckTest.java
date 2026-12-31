@@ -69,7 +69,7 @@ class ToolCheckTest {
         assertTrue(found.get(0).startsWith("trial:smithing/modules/head.json: unknown kind \"axxe\""));
         assertTrue(found.get(1).startsWith("trial:smithing/modules/head.json: unknown material \"irn\""));
         assertEquals(1, check("{\"item\":\"trial:head\",\"slot\":\"hed\"}").size());
-        assertEquals(1, check("{\"item\":\"trial:head\",\"slot\":\"handle\",\"holds\":\"tnag\"}").size());
+        assertEquals(1, check("{\"item\":\"trial:head\",\"slot\":\"binding\",\"holds\":\"tnag\"}").size());
     }
 
     @Test
@@ -92,6 +92,14 @@ class ToolCheckTest {
     void onlyTheHammerForges() throws IOException {
         assertEquals(List.of("hammer"), kinds().stream().filter(HeadKinds.Kind::hammer).map(HeadKinds.Kind::id).toList());
         assertTrue(HeadKinds.parse("sledge", JsonParser.parseString("{\"hammer\":true}").getAsJsonObject()).hammer());
+    }
+
+    @Test
+    void handlesAreAsLongAsBefore() throws IOException {
+        for (HeadKinds.Kind kind : kinds()) {
+            boolean pole = kind.id().equals("spear") || kind.id().equals("broad_axe");
+            assertEquals(kind.blade() ? "short" : pole ? "long" : "normal", kind.handle(), kind.id());
+        }
     }
 
     @Test

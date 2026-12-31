@@ -30,7 +30,15 @@ final class ToolCheck {
                 unknown(found, where, "material", module.material(), materials);
             }
         }
-        kinds.forEach(kind -> unknown(found, "smithing/kinds/" + kind.id() + ".json", "holds", kind.holds(), parts));
+        Set<String> lengths = new TreeSet<>();
+        modules.stream().filter(module -> module.slot().equals(ToolSlots.HANDLE)).forEach(module -> lengths.add(module.length()));
+        for (HeadKinds.Kind kind : kinds) {
+            String where = "smithing/kinds/" + kind.id() + ".json";
+            unknown(found, where, "holds", kind.holds(), parts);
+            if (!lengths.isEmpty()) {
+                unknown(found, where, "handle", kind.handle(), lengths);
+            }
+        }
         found.sort(null);
         return found;
     }

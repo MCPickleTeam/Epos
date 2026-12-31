@@ -33,7 +33,7 @@ final class AssemblyCraft extends Craft<AssemblyCraft.Tool> {
                 continue;
             }
             boolean blade = ModularTools.isBlade(head.kind());
-            String length = blade ? "short" : head.kind().equals("spear") || head.kind().equals("broad_axe") ? "long" : "normal";
+            String length = ModularTools.handleLength(head.kind());
             Map<String, List<ItemStack>> parts = new LinkedHashMap<>();
             ItemStack tool = ModularTools.asTool(stack(head.item(), 1));
             parts.put("head", List.of(stack(head.item(), 1)));
