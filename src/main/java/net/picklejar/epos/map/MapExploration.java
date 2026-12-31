@@ -41,7 +41,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.core.registries.Registries;
 
 public final class MapExploration {
-    private static final ResourceKey<Level> NOWHERE = Registries.levelStemToLevel(Epos.TERRUMBRA_STEM);
+    public static final ResourceKey<Level> NOWHERE = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(Epos.MODID, "nowhere"));
     private static final int UPDATE_INTERVAL_TICKS = 10;
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =

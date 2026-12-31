@@ -38,12 +38,16 @@ public final class SettlementCommands {
     private static int reveal(CommandSourceStack source, String region) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         ServerLevel level = MappedLand.level(source.getServer());
+        if (level == null) {
+            source.sendFailure(Component.translatable("commands.epos.debug.no_world"));
+            return 0;
+        }
         TerrumbraMapRuntime.RuntimeData runtime = TerrumbraMapRuntime.current();
         if (region != null && !runtime.map().regions().contains(region)) {
             source.sendFailure(Component.translatable("commands.epos.debug.no_region", region));
             return 0;
         }
-        if (level == null || !KnownSettlements.survey(player, level, site -> region == null || runtime.map().locationAt(
+        if (!KnownSettlements.survey(player, level, site -> region == null || runtime.map().locationAt(
                 site.centre().getX(), site.centre().getZ(), runtime.seed()).name().equals(region), totals -> source.sendSuccess(() ->
                 Component.translatable("commands.epos.settlements.revealed", totals[0], totals[1]), false))) {
             source.sendFailure(Component.translatable("commands.epos.settlements.busy"));

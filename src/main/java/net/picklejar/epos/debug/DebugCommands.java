@@ -54,7 +54,8 @@ public final class DebugCommands {
     private static final AtomicBoolean SEARCHING = new AtomicBoolean();
 
     public static final SuggestionProvider<CommandSourceStack> REGIONS = (context, builder) ->
-            SharedSuggestionProvider.suggest(TerrumbraMapRuntime.current().map().regions(), builder);
+            MappedLand.of(context.getSource().getServer()).isEmpty() ? builder.buildFuture()
+                    : SharedSuggestionProvider.suggest(TerrumbraMapRuntime.current().map().regions(), builder);
 
     private DebugCommands() {
     }

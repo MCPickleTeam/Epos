@@ -25,6 +25,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.item.ModCreativeModeTabs;
+import net.picklejar.epos.worldgen.MappedLand;
 
 public final class MapScrollItem extends Item {
     private static final DeferredRegister.DataComponents COMPONENTS =
@@ -74,6 +75,10 @@ public final class MapScrollItem extends Item {
             return InteractionResult.FAIL;
         }
         if (player instanceof ServerPlayer serverPlayer) {
+            if (MappedLand.of(serverPlayer.level().getServer()).isEmpty()) {
+                serverPlayer.sendSystemMessage(Component.translatable("commands.epos.debug.no_world").withStyle(ChatFormatting.GRAY), true);
+                return InteractionResult.FAIL;
+            }
             if (!MapExploration.chart(serverPlayer, pack)) {
                 serverPlayer.sendSystemMessage(Component.translatable("map.epos.already_charted", pack)
                         .withStyle(ChatFormatting.GRAY), true);

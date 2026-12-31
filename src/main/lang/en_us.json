@@ -3324,7 +3324,7 @@
   "commands.epos.debug.no_check": "No such check: %s",
   "commands.epos.debug.no_kind": "No such kind of place: %s",
   "commands.epos.debug.no_region": "No region called %s",
-  "commands.epos.debug.no_world": "This world has no Terrumbra",
+  "commands.epos.debug.no_world": "This world has no map",
   "commands.epos.debug.not_found": "Found no %s here",
   "commands.epos.debug.note_failed": "Could not write the note, see the log",
   "commands.epos.debug.noted": "Written to %s",

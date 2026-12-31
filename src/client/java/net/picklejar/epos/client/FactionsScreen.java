@@ -63,7 +63,7 @@ public class FactionsScreen extends Screen {
     }
 
     private boolean mappable() {
-        return selected != null && !factions.all().get(selected).seats().isEmpty() && (FullMapScreen.canSurvey()
+        return FullMapScreen.mapped() && selected != null && !factions.all().get(selected).seats().isEmpty() && (FullMapScreen.canSurvey()
                 || minecraft.player != null && RegionLore.knowsAny(minecraft.player, factions.all().get(selected).lands()));
     }
 
@@ -89,7 +89,9 @@ public class FactionsScreen extends Screen {
         for (int i = 0; i < visible() && i + scroll < ids.size(); i++) {
             Identifier id = ids.get(i + scroll);
             int y = listTop() + i * LIST_ROW;
-            Territories.draw(graphics, id, factions.all().get(id), start, y, THUMB_WIDTH, THUMB_HEIGHT);
+            if (FullMapScreen.mapped()) {
+                Territories.draw(graphics, id, factions.all().get(id), start, y, THUMB_WIDTH, THUMB_HEIGHT);
+            }
             String name = factions.all().get(id).name().getString();
             graphics.text(font, font.plainSubstrByWidth(name, middle - MARGIN - start - THUMB_WIDTH - 6), start + THUMB_WIDTH + 6, y + 4,
                     id.equals(selected) || id.equals(over) ? PaperUi.accent() : PaperUi.ink(), false);
@@ -114,7 +116,7 @@ public class FactionsScreen extends Screen {
         PaperUi.heading(graphics, font, faction.name().getString(), (start + end) / 2, y, start, end);
         y += 18;
         int bottom = top + BOOK_HEIGHT - MARGIN - 12;
-        if (!faction.lands().isEmpty()) {
+        if (FullMapScreen.mapped() && !faction.lands().isEmpty()) {
             Territories.draw(graphics, selected, faction, start, y, end - start, PICTURE_HEIGHT);
             y += PICTURE_HEIGHT + 6;
         }

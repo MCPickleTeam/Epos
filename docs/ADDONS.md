@@ -6,7 +6,7 @@ To start an addon, take [Epos: Addon template](https://github.com/MCPickleTeam/E
 
 Each world keeps its own `gameplay.yml`, `timing.yml` and `ores.yml` in `<world>/serverconfig/epos/`, copied from
 `config/epos/` when the world is made. Modpacks put their defaults there. In `gameplay.yml`
-`vanilla_changes`, `vanilla_substitutes`, `block_stack_size`, `hearth_light` and the food tints, are read only from `config/`.
+`vanilla_changes`, `terrumbra`, `vanilla_substitutes`, `block_stack_size`, `hearth_light` and the food tints, are read only from `config/`.
 
 `/epos config reload` and `/epos interaction reload` read the world's files again.
 `/epos settlements locate` finds the nearest settlement, `reveal` puts every settlement and road of the seed on your map, `conceal` takes them off.
@@ -33,6 +33,11 @@ landforms, `epos/biome_template` holds ready ones to build on, `epos/land` puts 
 You can bring a map of your own. It is a picture and a file like `data/epos/maps/terral_map.json`, say `data/<addon>/maps/<name>.json`, both also in `assets` for the map screen.
 The world names it in its biome source: `"type": "epos:map_biome_source", "map": "<addon>:maps/<name>"`, without `map` it is ours. `map_size` makes it bigger.
 The dimension may have any name: settlements, the map, roads and spawn go where that biome source is. There is one such land in a world, and if there are more, Terrumbra comes first.
+The world size screen shows every world preset on the same map, with the name `world_size.<addon>.<preset>`.
+
+Terrumbra can be turned off, then it is not offered for new worlds; worlds already made keep it. A modpack writes `terrumbra: false` in `config/epos/gameplay.yml`.
+An addon takes it out of the list in `data/minecraft/tags/worldgen/world_preset/normal.json`: `{ "values": ["<addon>:<preset>"], "remove": ["epos:terrumbra"] }`, and loads after Epos (`ordering="AFTER"`).
+In a world without a mapped land everything else works, and the map and settlements are off.
 A land says which map it is on with `"map": "<addon>:maps/<name>"`; the lands of Terrumbra stay off yours, so colors may repeat.
 
 People are data too. `npc/<id>.json` is a person: clothes, colours, weapons, height, health, `attributes`, `faction`, `outlaw`, `behavior`.

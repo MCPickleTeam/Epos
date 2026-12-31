@@ -12,6 +12,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.picklejar.epos.debug.DebugCommands;
 import net.picklejar.epos.faction.Factions;
 import net.picklejar.epos.map.MapExploration;
+import net.picklejar.epos.worldgen.MappedLand;
 import net.picklejar.epos.worldgen.TerrumbraMapData;
 import net.picklejar.epos.worldgen.TerrumbraMapRuntime;
 
@@ -38,6 +39,10 @@ public final class MapCommands {
 
     private static int reveal(CommandSourceStack source, String region) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
+        if (MappedLand.of(source.getServer()).isEmpty()) {
+            source.sendFailure(Component.translatable("commands.epos.debug.no_world"));
+            return 0;
+        }
         Set<String> regions = TerrumbraMapRuntime.current().map().regions();
         if (region != null && !regions.contains(region)) {
             source.sendFailure(Component.translatable("commands.epos.debug.no_region", region));
@@ -61,12 +66,14 @@ public final class MapCommands {
         String dimension = player.level().dimension().identifier().toString();
         String biome = player.level().getBiome(position).unwrapKey()
                 .map(key -> key.identifier().toString()).orElse("unknown");
+        source.sendSuccess(() -> Component.translatable("commands.epos.map.position", dimension,
+                position.getX(), position.getY(), position.getZ(), biome), false);
+        if (!MappedLand.is(player.level())) {
+            return 1;
+        }
         TerrumbraMapRuntime.RuntimeData runtime = TerrumbraMapRuntime.current();
         TerrumbraMapData.MapLocation mapLocation = runtime.map().locationAt(
                 position.getX(), position.getZ(), runtime.seed());
-
-        source.sendSuccess(() -> Component.translatable("commands.epos.map.position", dimension,
-                position.getX(), position.getY(), position.getZ(), biome), false);
 
         if (!mapLocation.inBounds()) {
             source.sendSuccess(() -> Component.translatable("commands.epos.map.outside"), false);

@@ -20,6 +20,7 @@ import net.picklejar.epos.common.map.RiverNetwork;
 import net.minecraft.server.permissions.Permissions;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.picklejar.epos.map.MapDescriptorLoader;
+import net.picklejar.epos.map.MapExploration;
 import net.picklejar.epos.map.MapMarks;
 import net.picklejar.epos.worldgen.MapDrivenBiomeSource;
 import net.picklejar.epos.network.MapMarkC2S;
@@ -197,7 +198,7 @@ public class FullMapScreen extends Screen {
     }
 
     private static void loadMap(Minecraft minecraft) {
-        if (mapLoadAttempted) {
+        if (mapLoadAttempted || !mapped()) {
             return;
         }
         preload(minecraft);
@@ -224,16 +225,23 @@ public class FullMapScreen extends Screen {
     }
 
     static void show(ResourceKey<Level> where, Identifier shown, int times) {
+        boolean before = mapped();
         land = where;
         size = times;
-        if (!map.equals(shown)) {
+        if (!map.equals(shown) || mapped() != before) {
             map = shown;
             forget();
-            preload(Minecraft.getInstance());
+            if (mapped()) {
+                preload(Minecraft.getInstance());
+            }
         }
         if (descriptor != null) {
             project();
         }
+    }
+
+    static boolean mapped() {
+        return !MapExploration.NOWHERE.equals(land);
     }
 
     private static void forget() {
@@ -549,7 +557,7 @@ public class FullMapScreen extends Screen {
         drawSheet(graphics, style);
 
         if (projection == null) {
-            graphics.centeredText(font, Component.translatable("map.epos.load_error").getString(),
+            graphics.centeredText(font, Component.translatable(mapped() ? "map.epos.load_error" : "commands.epos.debug.no_world").getString(),
                     width / 2, height / 2 - 10, accent);
             if (loadError != null) {
                 graphics.centeredText(font, loadError, width / 2, height / 2 + 4, ink);

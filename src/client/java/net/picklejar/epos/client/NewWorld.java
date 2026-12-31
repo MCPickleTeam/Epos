@@ -10,8 +10,10 @@ import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.network.chat.Component;
+import net.picklejar.epos.common.config.ModConfigs;
 import net.picklejar.epos.common.config.OreConfig;
 import net.picklejar.epos.common.config.WorldChoice;
+import net.picklejar.epos.worldgen.MapDrivenBiomeSource;
 import net.picklejar.epos.worldgen.MappedLand;
 
 public interface NewWorld {
@@ -46,7 +48,13 @@ public interface NewWorld {
         });
     }
 
-    private static boolean mapped(WorldCreationUiState world) {
+    static boolean hidden(WorldCreationUiState.WorldTypeEntry entry) {
+        return !ModConfigs.getInstall().isTerrumbra() && entry.preset() != null
+                && MappedLand.in(entry.preset().value().createWorldDimensions().dimensions().entrySet())
+                        .filter(land -> land.source().map().equals(MapDrivenBiomeSource.TERRAL)).isPresent();
+    }
+
+    static boolean mapped(WorldCreationUiState world) {
         return MappedLand.in(world.getSettings().selectedDimensions().dimensions().entrySet()).isPresent();
     }
 

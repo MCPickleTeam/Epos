@@ -17,6 +17,10 @@ public final class GameplayConfig extends WorldGameplayConfig {
             """)
     private boolean vanillaChanges = true;
 
+    @ConfigValue("terrumbra")
+    @Comment("false = Terrumbra is not offered when making a new world (for modpacks n addons with a land of their own). Worlds already made keep it.")
+    private boolean terrumbra = true;
+
     @ConfigValue("vanilla_substitutes")
     @Comment("While vanilla_changes is on, other mods' recipes take these items instead of removed vanilla ones: from=to.")
     private java.util.List<String> vanillaSubstitutes = new java.util.ArrayList<>(java.util.List.of("minecraft:campfire=epos:brushwood"));

@@ -39,7 +39,8 @@
     "MouseHandlerMixin",
     "CreateWorldScreenMixin",
     "WorldOpenFlowsMixin",
-    "WorldTabMixin"
+    "WorldTabMixin",
+    "WorldCreationUiStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

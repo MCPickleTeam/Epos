@@ -49,14 +49,15 @@ public final class WorldSizeScreen extends Screen {
     private record Measure(double width, double height, double metresPerBlock) {
     }
 
-    private WorldSizeScreen(CreateWorldScreen parent, WorldCreationContext settings) {
-        super(Component.translatable("createWorld.epos.title"));
+    public WorldSizeScreen(CreateWorldScreen parent, WorldCreationContext settings) {
+        super(source(settings.selectedDimensions()).filter(source -> !source.map().equals(MapDrivenBiomeSource.TERRAL)).isPresent()
+                ? parent.getUiState().getWorldType().describePreset() : Component.translatable("createWorld.epos.title"));
         this.parent = parent;
         Identifier map = source(settings.selectedDimensions()).map(MapDrivenBiomeSource::map).orElse(MapDrivenBiomeSource.TERRAL);
         sizes = settings.worldgenLoadContext().lookupOrThrow(Registries.WORLD_PRESET).listElements()
                 .filter(preset -> source(preset.value().createWorldDimensions()).filter(source -> source.map().equals(map)).isPresent())
                 .map(preset -> new Size(times(preset.value().createWorldDimensions()),
-                        Component.translatable(preset.key().identifier().toLanguageKey("world_size")), preset.value().createWorldDimensions()))
+                        name(preset.key().identifier()), preset.value().createWorldDimensions()))
                 .sorted(Comparator.comparingInt(Size::times)).toList();
         int now = times(settings.selectedDimensions());
         chosen = sizes.stream().filter(size -> size.times() == now).findFirst().orElse(sizes.getFirst());
@@ -66,6 +67,11 @@ public final class WorldSizeScreen extends Screen {
 
     public static void register(RegisterPresetEditorsEvent event) {
         event.register(PRESET, WorldSizeScreen::new);
+    }
+
+    private static Component name(Identifier preset) {
+        return Component.translatableWithFallback(preset.toLanguageKey("world_size"),
+                Component.translatable(preset.toLanguageKey("generator")).getString());
     }
 
     private static int times(WorldDimensions world) {

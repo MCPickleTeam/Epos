@@ -3324,7 +3324,7 @@
   "commands.epos.debug.no_check": "Немає такої перевірки: %s",
   "commands.epos.debug.no_kind": "Немає такого виду місць: %s",
   "commands.epos.debug.no_region": "Немає регіону %s",
-  "commands.epos.debug.no_world": "У цьому світі немає Терумбри",
+  "commands.epos.debug.no_world": "У цьому світі немає мапи",
   "commands.epos.debug.not_found": "Тут немає %s",
   "commands.epos.debug.note_failed": "Не вдалося записати, дивись журнал",
   "commands.epos.debug.noted": "Записано у %s",
