@@ -7,13 +7,13 @@ discuss their licenses and the presence of their work in the mod; what is agreed
 
 ## Kingdom Come Combat
 
-The combat damage rule (`src/main/java/net/picklejar/ignemadferrum/combat/`) follows the armour-penetration model of
+The combat damage rule (`src/main/java/net/picklejar/epos/combat/`) follows the armour-penetration model of
 Kingdom Come Combat, and the combat values of vanilla weapons and armour in
 `src/main/resources/data/epos/combat/weapons/vanilla*.json`, `src/main/resources/data/epos/combat/armor/vanilla.json`
 and the item tags `src/main/resources/data/epos/tags/item/vanilla_*.json` are taken from it (comments and animation
 fields removed, namespace changed). The body animations in `src/main/resources/assets/epos/player_animations/` (attacks,
 blocks, stances, stagger) are copied unchanged from its `player_animations`, and the way they are laid onto the player
-model (`src/client/java/net/picklejar/ignemadferrum/client/anim/CombatAnimator.java`) follows its biped applier. The
+model (`src/client/java/net/picklejar/epos/client/anim/CombatAnimator.java`) follows its biped applier. The
 feel of blows (`client/CombatFeedback.java`: hit stop, view recoil and roll, reddened sight, dodge roll; its timings
 and strengths) and the body hit reactions in `CombatAnimator` follow its hit feedback and hit-reaction code, and the
 blade trail (`client/SwingTrail.java`) its blade trail renderer; the over-the-shoulder lock-on camera
@@ -59,13 +59,13 @@ SOFTWARE.
 - Author: THEROER
 - License: MIT (its full text and NOTICE ship inside its JAR, `META-INF/LICENSE`, `META-INF/NOTICE`; it bundles
   FastDoubleParser under its own license, `META-INF/FastDoubleParser-LICENSE`)
-- Use: configuration, commands, runtime helpers. Bundled in the IAF JAR via jar-in-jar, unchanged.
+- Use: configuration, commands, runtime helpers. Bundled in the Epos JAR via jar-in-jar, unchanged.
 
 ## DataCraft (bundled)
 
 - Author: THEROER (Pickle.jar)
-- License: Pickle License 1.0, same as IAF (LICENSE.md): addons may use it freely (Part A2)
-- Use: block and item catalogs, pack generation. Nested in the IAF JAR as separate jars (jarJar), unchanged.
+- License: Pickle License 1.0, same as Epos (LICENSE.md): addons may use it freely (Part A2)
+- Use: block and item catalogs, pack generation. Nested in the Epos JAR as separate jars (jarJar), unchanged.
 
 ## Minecraft (Mojang Studios)
 

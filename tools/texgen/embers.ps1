@@ -44,7 +44,7 @@ if ($sheet) {
   } }
   $shot.Save($sheet)
 }
-$sprites = New-Object System.Drawing.Bitmap ((Resolve-Path "$tex\..\..\iaf_menu\animation\ember_sprites.png").Path)
+$sprites = New-Object System.Drawing.Bitmap ((Resolve-Path "$tex\..\..\epos_menu\animation\ember_sprites.png").Path)
 New-Item -ItemType Directory -Force "$tex\..\particle" | Out-Null
 for ($stage = 0; $stage -lt 4; $stage++) {
   $spark = New-Object System.Drawing.Bitmap 9, 9

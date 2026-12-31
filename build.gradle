@@ -15,29 +15,29 @@ group = mod_group_id
 sourceSets.main.resources {
     srcDir('src/generated/resources')
     srcDir('src/generated/worldgen')
-    srcDir(layout.buildDirectory.dir('generated/iaf-font-resources'))
+    srcDir(layout.buildDirectory.dir('generated/epos-font-resources'))
 
     exclude("**/*.bbmodel")
     exclude("src/generated/**/.cache")
 }
 
-def iafFontResources = layout.buildDirectory.dir('generated/iaf-font-resources')
-def iafMenuFontFile = iafFontResources.map { it.file('assets/epos/font/alegreya_sc.ttf') }
-def iafMenuFontLicense = iafFontResources.map { it.file('META-INF/licenses/OFL-Alegreya.txt') }
-def iafMenuFontSha256 = '5c8fba800b848b851e308dfdfdc573b64135e498db41cbd0b6d78ba9d267d9a1'
+def eposFontResources = layout.buildDirectory.dir('generated/epos-font-resources')
+def eposMenuFontFile = eposFontResources.map { it.file('assets/epos/font/alegreya_sc.ttf') }
+def eposMenuFontLicense = eposFontResources.map { it.file('META-INF/licenses/OFL-Alegreya.txt') }
+def eposMenuFontSha256 = '5c8fba800b848b851e308dfdfdc573b64135e498db41cbd0b6d78ba9d267d9a1'
 def sha256Of = { file -> java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString() }
 
-tasks.register('downloadIafMenuFont') {
-    def fontFile = iafMenuFontFile.get().asFile
-    def licenseFile = iafMenuFontLicense.get().asFile
+tasks.register('downloadEposMenuFont') {
+    def fontFile = eposMenuFontFile.get().asFile
+    def licenseFile = eposMenuFontLicense.get().asFile
     outputs.files(fontFile, licenseFile)
     outputs.upToDateWhen {
-        fontFile.isFile() && sha256Of(fontFile) == iafMenuFontSha256 && licenseFile.isFile()
+        fontFile.isFile() && sha256Of(fontFile) == eposMenuFontSha256 && licenseFile.isFile()
     }
 
     doLast {
         [
-                [url: 'https://raw.githubusercontent.com/google/fonts/5ece6cbcec0d6ecb11d65c7d64d9eb3975f81a1b/ofl/alegreyasc/AlegreyaSC-Regular.ttf', file: fontFile, sha256: iafMenuFontSha256],
+                [url: 'https://raw.githubusercontent.com/google/fonts/5ece6cbcec0d6ecb11d65c7d64d9eb3975f81a1b/ofl/alegreyasc/AlegreyaSC-Regular.ttf', file: fontFile, sha256: eposMenuFontSha256],
                 [url: 'https://raw.githubusercontent.com/google/fonts/5ece6cbcec0d6ecb11d65c7d64d9eb3975f81a1b/ofl/alegreyasc/OFL.txt', file: licenseFile]
         ].each { download ->
             if (!download.file.isFile() || download.file.length() == 0
@@ -46,7 +46,7 @@ tasks.register('downloadIafMenuFont') {
                 def connection = new URL(download.url).openConnection()
                 connection.connectTimeout = 15000
                 connection.readTimeout = 30000
-                connection.setRequestProperty('User-Agent', 'IgnemAdFerrum-build')
+                connection.setRequestProperty('User-Agent', 'Epos-build')
                 connection.inputStream.withCloseable { input ->
                     download.file.withOutputStream { output -> output << input }
                 }
@@ -54,14 +54,14 @@ tasks.register('downloadIafMenuFont') {
         }
 
         def actualFontSha256 = fontFile.isFile() ? sha256Of(fontFile) : 'missing'
-        if (actualFontSha256 != iafMenuFontSha256 || !licenseFile.isFile() || licenseFile.length() == 0) {
+        if (actualFontSha256 != eposMenuFontSha256 || !licenseFile.isFile() || licenseFile.length() == 0) {
             throw new GradleException("Could not download and verify Alegreya SC (SHA-256: ${actualFontSha256}, license exists: ${licenseFile.isFile()}, license bytes: ${licenseFile.length()}).")
         }
     }
 }
 
 tasks.named('processResources') {
-    dependsOn tasks.named('downloadIafMenuFont')
+    dependsOn tasks.named('downloadEposMenuFont')
 }
 
 repositories {
@@ -214,7 +214,7 @@ var syncRunMods = tasks.register('syncRunMods', Copy) {
     from(tasks.named('jar'))
     into(runModsDir)
     doFirst {
-        runModsDir.listFiles()?.findAll { it.name =~ /^(iaf|epos)-/ && it.name.endsWith('.jar') }?.each { it.delete() }
+        runModsDir.listFiles()?.findAll { it.name =~ /^epos-/ && it.name.endsWith('.jar') }?.each { it.delete() }
     }
     
     doLast {
@@ -280,11 +280,11 @@ var checkTimingForbiddenPatterns = tasks.register('checkTimingForbiddenPatterns'
 
     doLast {
         var timingDirs = [
-            'src/main/java/net/picklejar/ignemadferrum/timing',
-            'src/main/java/net/picklejar/ignemadferrum/network',
-            'src/main/java/net/picklejar/ignemadferrum/commands',
-            'src/client/java/net/picklejar/ignemadferrum/client',
-            'common/src/main/java/net/picklejar/ignemadferrum/common/config'
+            'src/main/java/net/picklejar/epos/timing',
+            'src/main/java/net/picklejar/epos/network',
+            'src/main/java/net/picklejar/epos/commands',
+            'src/client/java/net/picklejar/epos/client',
+            'common/src/main/java/net/picklejar/epos/common/config'
         ]
         var timingFiles = [] as List<File>
         for (String dir : timingDirs) {

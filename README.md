@@ -1,10 +1,10 @@
-<p align="center"><img src="src/main/resources/assets/epos/iaf_menu/branding/logo.png" alt="Epos" width="640"></p>
+<p align="center"><img src="src/main/resources/assets/epos/epos_menu/branding/logo.png" alt="Epos" width="640"></p>
 
 # Epos
 
-**Version:** 0.7.1 | **Minecraft:** 26.1.2 | **Loader:** NeoForge
+**Version:** 0.7.2 | **Minecraft:** 26.1.2 | **Loader:** NeoForge
 
-Epos (formerly Ignem Ad Ferrum) is a survival overhaul set in the Renaissance. It replaces vanilla combat and crafting with directional
+Epos is a survival overhaul set in the Renaissance. It replaces vanilla combat and crafting with directional
 fighting and smithing done by hand, and adds Terrumbra, a world generated from its own map.
 
 The world leans towards realism. It is inspired by the many mods that left a mark on Lyhvyn Maryn's childhood, and by

@@ -1,5 +1,5 @@
 Add-Type -AssemblyName System.Drawing
-$vanilla = Join-Path ([IO.Path]::GetTempPath()) "iaf_book_vanilla"
+$vanilla = Join-Path ([IO.Path]::GetTempPath()) "epos_book_vanilla"
 $textures = Join-Path $PSScriptRoot "..\..\src\main\resources\assets\epos\textures"
 
 function Gray($src, $dst, [double]$light, [int]$r, [int]$g, [int]$b) {

@@ -2,7 +2,7 @@ param([string]$jar = (Get-ChildItem "$PSScriptRoot\..\..\build\moddev\artifacts\
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Add-Type -ReferencedAssemblies System.Drawing -Path "$PSScriptRoot\BookArt.cs", "$PSScriptRoot\BookScenes.cs"
-$vanilla = Join-Path ([IO.Path]::GetTempPath()) "iaf_book_vanilla"
+$vanilla = Join-Path ([IO.Path]::GetTempPath()) "epos_book_vanilla"
 if (-not (Test-Path "$vanilla\block\oak_log.png")) {
     $zip = [IO.Compression.ZipFile]::OpenRead($jar)
     foreach ($e in $zip.Entries) {

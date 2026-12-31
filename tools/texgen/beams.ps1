@@ -12,7 +12,7 @@ $woods = [ordered]@{}
 foreach ($w in 'oak','spruce','birch','jungle','acacia','dark_oak','mangrove','cherry','pale_oak') { $woods[$w] = @((Vanilla "${w}_log"), (Vanilla "${w}_log_top")) }
 foreach ($w in 'crimson','warped') { $woods[$w] = @((Vanilla "${w}_stem"), (Vanilla "${w}_stem_top")) }
 foreach ($w in 'aspen','baobab','cedar','cypress','fir','larch','mahogany','mangrove','maple','beech','hornbeam','linden','pine','redwood','willow','olive','palm') {
-  $id = if ($woods.Contains($w)) { "iaf_$w" } else { $w }
+  $id = if ($woods.Contains($w)) { "epos_$w" } else { $w }
   $woods[$id] = @((New-Object System.Drawing.Bitmap "$dir\${w}_log_side.png"), (New-Object System.Drawing.Bitmap "$dir\${w}_log_top.png"))
 }
 $round = 0.6, 0.86, 1.02, 1.1, 1.1, 1.02, 0.86, 0.6

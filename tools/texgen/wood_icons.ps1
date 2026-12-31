@@ -13,7 +13,7 @@ $woods = [ordered]@{}
 foreach ($w in 'oak','spruce','birch','jungle','acacia','dark_oak','mangrove','cherry','pale_oak') { $woods[$w] = @((Vanilla "${w}_planks"), (Vanilla "stripped_${w}_log"), (Vanilla "${w}_log_top"), (Vanilla "${w}_log")) }
 foreach ($w in 'crimson','warped') { $woods[$w] = @((Vanilla "${w}_planks"), (Vanilla "stripped_${w}_stem"), (Vanilla "${w}_stem_top"), (Vanilla "${w}_stem")) }
 foreach ($w in 'aspen','baobab','cedar','cypress','fir','larch','mahogany','mangrove','maple','beech','hornbeam','linden','pine','redwood','willow','olive','palm') {
-  $id = if ($woods.Contains($w)) { "iaf_$w" } else { $w }
+  $id = if ($woods.Contains($w)) { "epos_$w" } else { $w }
   $woods[$id] = @((Own "${w}_planks"), (Own "stripped_${w}_log_side"), (Own "${w}_log_top"), (Own "${w}_log_side"))
 }
 foreach ($id in $woods.Keys) {
@@ -55,7 +55,7 @@ foreach ($id in $stones.Keys) {
 }
 if ($sheet) {
   $shot = New-Object System.Drawing.Bitmap 1330, 480; $g = [System.Drawing.Graphics]::FromImage($shot); $g.InterpolationMode = 'NearestNeighbor'; $g.PixelOffsetMode = 'Half'; $g.Clear([System.Drawing.Color]::FromArgb(139, 139, 139)); $n = 0
-  $names = @($stones.Keys | ForEach-Object { "${_}_pebble" }) + @('oak', 'birch', 'maple', 'dark_oak', 'cherry', 'crimson', 'cedar', 'olive', 'spruce', 'iaf_mangrove' | ForEach-Object { "${_}_plank" }) + @('oak', 'birch', 'maple', 'dark_oak', 'cherry', 'crimson', 'cedar', 'olive', 'spruce', 'iaf_mangrove' | ForEach-Object { "${_}_firewood" })
+  $names = @($stones.Keys | ForEach-Object { "${_}_pebble" }) + @('oak', 'birch', 'maple', 'dark_oak', 'cherry', 'crimson', 'cedar', 'olive', 'spruce', 'epos_mangrove' | ForEach-Object { "${_}_plank" }) + @('oak', 'birch', 'maple', 'dark_oak', 'cherry', 'crimson', 'cedar', 'olive', 'spruce', 'epos_mangrove' | ForEach-Object { "${_}_firewood" })
   foreach ($name in $names) { $i = [System.Drawing.Image]::FromFile("$tex\item\$name.png"); $g.DrawImage($i, [int](($n % 10) * 132 + 6), [int]([Math]::Floor($n / 10) * 160 + 12), 128, 128); $i.Dispose(); $n++ }
   $shot.Save($sheet)
 }

@@ -2,10 +2,10 @@
 
 Version 1.0
 
-Copyright (c) 2026 Pickle.jar (the Ignem Ad Ferrum development team) — the Code and Assets.
+Copyright (c) 2026 Pickle.jar (the Epos development team) — the Code and Assets.
 Copyright (c) 2026 Lyhvyn Maryn — the World of Terrumbra.
 
-This license applies to Ignem Ad Ferrum ("the Mod") and to every release of it that ships with this file.
+This license applies to Epos ("the Mod") and to every release of it that ships with this file.
 It has three parts: **A** covers the Mod's code and assets, **B** covers the World of Terrumbra, and **C** covers
 third-party material. Part D applies to all of them.
 
@@ -52,7 +52,7 @@ Holder: **Pickle.jar**.
    downloaded for free (platform rewards and donations are fine, see "Commercial"). Modpack authors are welcome
    to contact Pickle.jar for help with adapting the Mod or for compatibility with other mods.
 4. **Use and copy the Code, in whole or in part,** in other projects that are not Addons, for non-commercial use. Credit
-   ("based on Ignem Ad Ferrum by Pickle.jar", with a link) is expected; leaving it out is not recommended,
+   ("based on Epos by Pickle.jar", with a link) is expected; leaving it out is not recommended,
    but giving it is a gesture of good will, not a condition.
 5. **Adapt and use the Assets** in other non-commercial projects, with credit that says where they come from.
 6. **Make Forks and their own builds**, and publish them, for non-commercial use, if the Fork:

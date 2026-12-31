@@ -33,7 +33,7 @@ The lands of the mod's deposits are the biome tags `epos:ore_land/<deposit>`. Ad
 its name on the map is `deposit.<namespace>.<file name>`, in lower case, as it comes after "Large deposit:" or "Small deposit:". Small veins of the ores in the block tag `epos:scattered_ores` follow `mode` in `ores.yml`,
 ores of other mods stay as they are.
 
-The paper in the main menu shows `assets/<namespace>/iaf_menu/notes.json` of every mod and resource pack, then `config/epos/menu_notes.json`, meant for servers and modpacks:
+The paper in the main menu shows `assets/<namespace>/epos_menu/notes.json` of every mod and resource pack, then `config/epos/menu_notes.json`, meant for servers and modpacks:
 
 ```json
 { "replace": true, "notes": [ { "title": "Our server", "text": "Read the rules first.", "link": "https://example.com" } ] }
@@ -41,17 +41,17 @@ The paper in the main menu shows `assets/<namespace>/iaf_menu/notes.json` of eve
 
 `replace` drops the notes that came before; with no notes left there is no paper. `title` and `text` are text components, so `{ "translate": "..." }` works, `link` may be left out.
 
-The big title of the main menu is `assets/epos/iaf_menu/branding/logo.png`: a resource pack can put any picture four times wider than tall there. The line under it is the translation key `menu.epos.land`; an empty text removes it. Buttons, background and embers are in the same folder.
+The big title of the main menu is `assets/epos/epos_menu/branding/logo.png`: a resource pack can put any picture four times wider than tall there. The line under it is the translation key `menu.epos.land`; an empty text removes it. Buttons, background and embers are in the same folder.
 
 To use another main menu, put `main_menu=false` in `config/epos-client.properties`: the vanilla menu comes back, and menu mods work with it. A menu that another mod opens itself is never replaced.
 
 ## Java API
 
-From code, use `net.picklejar.ignemadferrum.api`:
-- `IafCombat`: weapon and armour values
-- `IafSmithing`: quality, grade, metal, alloys
-- `IafKnowledge`: what a player knows, granting it, new ways to learn
-- `IafGuide`: quest actions
-- `IafEvents`: hits, guards, wounds, skill gains, knowledge, forged pieces
+From code, use `net.picklejar.epos.api`:
+- `EposCombat`: weapon and armour values
+- `EposSmithing`: quality, grade, metal, alloys
+- `EposKnowledge`: what a player knows, granting it, new ways to learn
+- `EposGuide`: quest actions
+- `EposEvents`: hits, guards, wounds, skill gains, knowledge, forged pieces
 
-Timed interactions are in `net.picklejar.ignemadferrum.timing.api.TimerBindings`. Everything else may change without notice.
+Timed interactions are in `net.picklejar.epos.timing.api.TimerBindings`. Everything else may change without notice.

@@ -108,7 +108,7 @@ const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++
 const crc = b => { let c = 0xFFFFFFFF; for (const v of b) c = table[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
 const chunk = (type, data) => { const body = Buffer.concat([Buffer.from(type), data]), o = Buffer.alloc(body.length + 8); o.writeUInt32BE(data.length, 0); body.copy(o, 4); o.writeUInt32BE(crc(body), body.length + 4); return o; };
 const png = (w, h, data) => { const head = Buffer.alloc(13); head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 6; const raw = Buffer.alloc(h * (w * 4 + 1)); for (let y = 0; y < h; y++) data.copy(raw, y * (w * 4 + 1) + 1, y * w * 4, (y + 1) * w * 4); return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]); };
-fs.writeFileSync(path.join(__dirname, '../../src/main/resources/assets/epos/iaf_menu/branding/logo.png'), png(OUT_W, OUT_H, px));
+fs.writeFileSync(path.join(__dirname, '../../src/main/resources/assets/epos/epos_menu/branding/logo.png'), png(OUT_W, OUT_H, px));
 if (process.argv[2]) {
   const shown = Buffer.from(px);
   for (let o = 0; o < shown.length; o += 4) {

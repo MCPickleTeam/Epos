@@ -1,0 +1,38 @@
+package net.picklejar.epos.network;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.picklejar.epos.Epos;
+import net.picklejar.epos.equipment.TooHeavyTho;
+import net.picklejar.epos.fire.Hearths;
+import net.picklejar.epos.settings.Features;
+
+public record InventoryPresetS2C(String preset, Map<String, Boolean> features, List<Hearths.Fuel> fuels) implements CustomPacketPayload {
+    public static final Type<InventoryPresetS2C> TYPE =
+            new Type<>(Identifier.fromNamespaceAndPath(Epos.MODID, "inventory_preset"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, InventoryPresetS2C> STREAM_CODEC =
+            StreamCodec.composite(ByteBufCodecs.STRING_UTF8, InventoryPresetS2C::preset,
+                    ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.BOOL), InventoryPresetS2C::features,
+                    Hearths.Fuel.STREAM_CODEC.apply(ByteBufCodecs.list()), InventoryPresetS2C::fuels,
+                    InventoryPresetS2C::new);
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+    public static void handle(InventoryPresetS2C packet, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            TooHeavyTho.preset = TooHeavyTho.Preset.of(packet.preset());
+            Features.apply(packet.features());
+            Hearths.fuels(packet.fuels());
+        });
+    }
+}

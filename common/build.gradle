@@ -31,7 +31,7 @@ tasks.withType(JavaCompile).configureEach {
 tasks.register('worldgenGen', JavaExec) {
     group = 'datagen'
     description = 'Generates Terrumbra biomes and features from worldgen-src'
-    mainClass.set('net.picklejar.ignemadferrum.common.worldgen.WorldgenDataGenerator')
+    mainClass.set('net.picklejar.epos.common.worldgen.WorldgenDataGenerator')
     classpath = sourceSets.main.runtimeClasspath
     inputs.dir(project(':').file('worldgen-src'))
     inputs.file(project(':').file('src/main/resources/data/epos/maps/terral_map.json'))
@@ -44,7 +44,7 @@ tasks.register('worldgenGen', JavaExec) {
 tasks.register('packGen', JavaExec) {
     group = 'datagen'
     description = 'Generates Epos datapack/resources'
-    mainClass.set('net.picklejar.ignemadferrum.common.datagen.RunPackGenerator')
+    mainClass.set('net.picklejar.epos.common.datagen.RunPackGenerator')
     classpath = sourceSets.main.runtimeClasspath
     systemProperty 'epos.worldgen.source', project(':').file('worldgen-src').absolutePath
     args('--namespace', 'epos', '--output', project(':').file('src/generated/resources').absolutePath, '--clean',
