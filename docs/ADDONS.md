@@ -53,6 +53,23 @@ The lands of the mod's deposits are the biome tags `epos:ore_land/<deposit>`. Ad
 its name on the map is `deposit.<namespace>.<file name>`, in lower case, as it comes after "Large deposit:" or "Small deposit:". Small veins of the ores in the block tag `epos:scattered_ores` follow `mode` in `ores.yml`,
 ores of other mods stay as they are.
 
+## Guidebook, info and knowledge
+
+An addon puts these files in its own folder. A modpack puts them in a datapack (`data`) or a resource pack (`assets`); a file with the same path replaces ours.
+
+- `data/<namespace>/guide/<quest>.json` is a quest: `steps` with an `advancement` each, `order`, `info` for the chapter it opens, `quest` to join a chain, `reward` with `skill` and `xp`, `tutorial` if it goes away with the guide.
+  Its texts are `guide.<namespace>.<quest>` and `guide.<namespace>.<quest>.<step>`. The trigger `epos:action` counts what a player does in Epos.
+- `data/<namespace>/hints/<hint>.json` opens a chapter at the right moment: `action`, `pickup`, `craft`, `use_block` or `break_block`, then `chapter` and `page`.
+- `assets/<namespace>/epos_info/<chapter>.json` is a chapter of the info book: `order` and `pages` with `text`, `picture` or `recipe`. Texts without `text` are `info.<namespace>.<chapter>.title` and `.0`, `.1`...
+- `data/<namespace>/knowledge/<id>.json` is a knowledge: `category`, `requires`, `implies`, `items` it is needed for. With `"start": true` everyone has it from the beginning, that is how to open something of ours too.
+- `data/<namespace>/knowledge_sources/<id>.json` is a way to learn: `type`, `when`, `grants`.
+- `assets/<namespace>/lore/<language>.json` tells about lands: `{ "<land>": "text" }`. The texts of all mods and packs are put together.
+
+`{ "enabled": false }` in place of a quest, a hint, a chapter or a way to learn turns it off. The title of the chronicle is the translation key `lore.epos.title`.
+The whole guide or knowledge is turned off in `features` of `gameplay.yml`: `guide: false`, `knowledge: false`.
+
+## Main menu
+
 The paper in the main menu shows `assets/<namespace>/epos_menu/notes.json` of every mod and resource pack, then `config/epos/menu_notes.json`, meant for servers and modpacks:
 
 ```json

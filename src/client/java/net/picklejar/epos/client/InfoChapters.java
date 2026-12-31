@@ -119,6 +119,7 @@ public final class InfoChapters {
         @Override
         protected void apply(List<Chapter> loaded, ResourceManager resources, ProfilerFiller profiler) {
             all = List.copyOf(loaded);
+            LoreBookScreen.forget();
         }
     }
 }

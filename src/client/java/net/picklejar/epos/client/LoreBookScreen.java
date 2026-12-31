@@ -302,6 +302,10 @@ public class LoreBookScreen extends Screen {
         minecraft.setScreen(parent);
     }
 
+    static void forget() {
+        loreTexts = null;
+    }
+
     private static String loreText(String territory) {
         String language = Minecraft.getInstance().getLanguageManager().getSelected();
         if (loreTexts == null || !language.equals(loreLanguage)) {
@@ -317,19 +321,16 @@ public class LoreBookScreen extends Screen {
     }
 
     private static void read(String language, Map<String, String> into) {
-        try {
-            var resource = Minecraft.getInstance().getResourceManager().getResource(
-                    Identifier.fromNamespaceAndPath(Epos.MODID, "lore/" + language + ".json"));
-            if (resource.isPresent()) {
-                try (Reader reader = new InputStreamReader(resource.get().open(), StandardCharsets.UTF_8)) {
-                    JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
-                    for (String key : root.keySet()) {
-                        into.put(key, root.get(key).getAsString());
+        var resources = Minecraft.getInstance().getResourceManager();
+        resources.getNamespaces().stream().sorted(Comparator.comparing((String space) -> !space.equals(Epos.MODID)).thenComparing(Comparator.naturalOrder()))
+                .map(space -> Identifier.fromNamespaceAndPath(space, "lore/" + language + ".json"))
+                .forEach(file -> resources.getResourceStack(file).forEach(resource -> {
+                    try (Reader reader = new InputStreamReader(resource.open(), StandardCharsets.UTF_8)) {
+                        JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+                        root.keySet().forEach(key -> into.put(key, root.get(key).getAsString()));
+                    } catch (Exception exception) {
+                        Epos.LOGGER.warn("Couldnt read " + file + " from " + resource.sourcePackId() + ": " + exception);
                     }
-                }
-            }
-        } catch (Exception exception) {
-            Epos.LOGGER.warn("Couldnt read lore/" + language + ".json: " + exception);
-        }
+                }));
     }
 }

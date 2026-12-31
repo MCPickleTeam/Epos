@@ -144,6 +144,9 @@ public final class KnowledgeSources {
                 String id = file.getKey().getNamespace() + ":" + path.substring(FOLDER.length() + 1, path.length() - 5);
                 try (Reader reader = file.getValue().openAsReader()) {
                     JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+                    if (json.has("enabled") && !json.get("enabled").getAsBoolean()) {
+                        continue;
+                    }
                     String type = Identifier.parse(json.get("type").getAsString()).toString();
                     List<String> grants = new ArrayList<>();
                     json.getAsJsonArray("grants").forEach(element -> grants.add(Identifier.parse(element.getAsString()).toString()));

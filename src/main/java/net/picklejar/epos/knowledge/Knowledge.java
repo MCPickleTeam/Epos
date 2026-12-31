@@ -39,6 +39,7 @@ public final class Knowledge {
                     .serialize(Codec.STRING.listOf().fieldOf("known")).copyOnDeath().build());
 
     private static volatile Map<String, KnowledgeGraph.Entry> entries = Map.of();
+    private static volatile Set<String> starting = Set.of();
     private static volatile Set<String> clientKnown = Set.of();
     private static volatile Map<String, String> categories = Map.of();
     private static volatile Map<String, String> clientCategories = Map.of();
@@ -52,7 +53,7 @@ public final class Knowledge {
         NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> event.addListener(Loader.ID, new Loader()));
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
             if (event.getEntity() instanceof ServerPlayer player) {
-                sync(player, List.of());
+                start(player);
             }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> {
@@ -62,6 +63,11 @@ public final class Knowledge {
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.OnDatapackSyncEvent event) -> event.getRelevantPlayers()
                 .forEach(player -> PacketDistributor.sendToPlayer(player, net.picklejar.epos.network.KnowledgeRulesS2C.of(ItemRules.all()))));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.OnDatapackSyncEvent event) -> {
+            if (event.getPlayer() == null) {
+                event.getPlayerList().getPlayers().forEach(Knowledge::start);
+            }
+        });
         NeoForge.EVENT_BUS.addListener(KnowledgeCommands::register);
         KnowledgeSources.register();
         BlueprintItem.register(modEventBus);
@@ -128,6 +134,19 @@ public final class Knowledge {
     }
 
     public static List<String> grant(ServerPlayer player, Collection<String> ids, String source) {
+        List<String> fresh = learn(player, ids, source);
+        if (!fresh.isEmpty()) {
+            sync(player, off() ? List.of() : fresh);
+        }
+        return fresh;
+    }
+
+    private static void start(ServerPlayer player) {
+        learn(player, starting, "start");
+        sync(player, List.of());
+    }
+
+    private static List<String> learn(ServerPlayer player, Collection<String> ids, String source) {
         List<String> had = player.getData(KNOWN.get());
         List<String> fresh = KnowledgeGraph.resolve(Set.copyOf(had), ids, graph());
         if (fresh.isEmpty()) {
@@ -139,7 +158,6 @@ public final class Knowledge {
         for (String id : fresh) {
             NeoForge.EVENT_BUS.post(new EposEvents.KnowledgeGranted(player, id, source));
         }
-        sync(player, off() ? List.of() : fresh);
         return fresh;
     }
 
@@ -199,12 +217,14 @@ public final class Knowledge {
         static final Identifier ID = Identifier.fromNamespaceAndPath(Epos.MODID, "knowledge");
         private static final String FOLDER = "knowledge";
         private final Map<String, String> kinds = new HashMap<>();
+        private final Set<String> first = new java.util.TreeSet<>();
         private final List<ItemRules.Rule> rules = new ArrayList<>();
 
         @Override
         protected Map<String, KnowledgeGraph.Entry> prepare(ResourceManager resources, ProfilerFiller profiler) {
             Map<String, KnowledgeGraph.Entry> found = new HashMap<>();
             kinds.clear();
+            first.clear();
             rules.clear();
             for (var file : resources.listResources(FOLDER, path -> path.getPath().endsWith(".json")).entrySet()) {
                 String path = file.getKey().getPath();
@@ -213,6 +233,9 @@ public final class Knowledge {
                     JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
                     found.put(id, new KnowledgeGraph.Entry(list(json, "requires"), list(json, "implies")));
                     kinds.put(id, json.has("category") ? Identifier.parse(json.get("category").getAsString()).toString() : OTHER);
+                    if (json.has("start") && json.get("start").getAsBoolean()) {
+                        first.add(id);
+                    }
                     list(json, "items").forEach(item -> rules.add(new ItemRules.Rule(item, id)));
                 } catch (Exception exception) {
                     Epos.LOGGER.warn("Bad knowledge " + file.getKey() + ": " + exception.getMessage());
@@ -234,6 +257,7 @@ public final class Knowledge {
         protected void apply(Map<String, KnowledgeGraph.Entry> loaded, ResourceManager resources, ProfilerFiller profiler) {
             entries = Map.copyOf(loaded);
             categories = Map.copyOf(kinds);
+            starting = Set.copyOf(first);
             ItemRules.set(rules);
         }
     }
