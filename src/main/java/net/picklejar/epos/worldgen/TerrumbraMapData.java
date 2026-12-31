@@ -35,7 +35,6 @@ import net.picklejar.epos.common.worldgen.RegionCells;
 
 public final class TerrumbraMapData {
     private static final int REGION_EDGE = 8;
-    private static final Identifier DESCRIPTOR_ID = Identifier.fromNamespaceAndPath("epos", "maps/terral_map");
     private static final int ZOOM_CACHE_LIMIT = 65_536;
     private static final int TERRAIN_PROFILE_CACHE_LIMIT = 65_536;
     private static final int TILES = 32;
@@ -148,8 +147,8 @@ public final class TerrumbraMapData {
                         .max().orElse(0));
     }
 
-    public static TerrumbraMapData load(ResourceManager manager, MapDescriptor descriptor, long seed) throws IOException {
-        JsonObject root = readJson(manager, DESCRIPTOR_ID);
+    public static TerrumbraMapData load(ResourceManager manager, Identifier id, MapDescriptor descriptor, long seed) throws IOException {
+        JsonObject root = readJson(manager, id);
         JsonObject colorNamesJson = root.getAsJsonObject("color_names");
         if (colorNamesJson == null || colorNamesJson.isEmpty()) {
             throw new IOException("Terrumbra map descriptor has no color_names");
@@ -169,7 +168,7 @@ public final class TerrumbraMapData {
         }
 
         TerrainDefaults defaults = readTerrainDefaults(root);
-        JsonObject biomeIndex = LandLoader.load(manager).index();
+        JsonObject biomeIndex = LandLoader.load(manager).of(id.toString()).index();
         Map<Integer, BiomePack> biomePacks = readBiomePacks(biomeIndex, colorNames, defaults);
         Map<Identifier, TerrainProfile> biomeTerrainProfiles = readBiomeTerrainProfiles(biomeIndex, defaults, biomePacks);
         SurfaceMaterials surfaceMaterials = readSurfaceMaterials(biomeIndex, biomePacks);

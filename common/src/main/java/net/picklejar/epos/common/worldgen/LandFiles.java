@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 public final class LandFiles {
     public static final String LAND = "epos/land";
@@ -14,6 +15,7 @@ public final class LandFiles {
     public static final String TEMPLATE = "epos/biome_template";
     public static final String VARIANT = "epos/land_variant";
     public static final String DEFAULTS = "epos:default";
+    public static final String MAP = "epos:maps/terral_map";
 
     private final Map<String, JsonObject> lands;
     private final Map<String, JsonObject> biomes;
@@ -26,6 +28,23 @@ public final class LandFiles {
         this.biomes = new TreeMap<>(biomes);
         this.templates = new TreeMap<>(templates);
         this.variants = new TreeMap<>(variants);
+    }
+
+    public LandFiles of(String map) {
+        Map<String, JsonObject> own = new TreeMap<>(lands);
+        own.values().removeIf(land -> !map.equals(map(land)));
+        return new LandFiles(own, biomes, templates, variants);
+    }
+
+    public Set<String> maps() {
+        Set<String> maps = new TreeSet<>();
+        lands.values().forEach(land -> maps.add(map(land)));
+        return maps;
+    }
+
+    private String map(JsonObject land) {
+        JsonObject target = land.has("land") ? lands.getOrDefault(land.get("land").getAsString(), land) : land;
+        return target.has("map") ? target.get("map").getAsString() : MAP;
     }
 
     public JsonObject index() {

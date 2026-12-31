@@ -11,10 +11,9 @@ import net.minecraft.resources.Identifier;
 import net.picklejar.epos.handler.ServerState;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public final class TerrumbraMapRuntime {
-    private static final Identifier DESCRIPTOR_ID = Identifier.fromNamespaceAndPath(Epos.MODID, "maps/terral_map");
-
     private static volatile RuntimeData cached;
 
     private static volatile boolean warned;
@@ -40,9 +39,16 @@ public final class TerrumbraMapRuntime {
     }
 
     public static MapDescriptor descriptor(MinecraftServer server) throws IOException {
+        return MapDescriptorLoader.load(server.getResourceManager(), map(server)).enlarged(source(server).map(MapDrivenBiomeSource::mapSize).orElse(1));
+    }
+
+    public static Identifier map(MinecraftServer server) {
+        return source(server).map(MapDrivenBiomeSource::map).orElse(MapDrivenBiomeSource.TERRAL);
+    }
+
+    private static Optional<MapDrivenBiomeSource> source(MinecraftServer server) {
         var stem = server.getWorldGenSettings().dimensions().dimensions().get(Epos.TERRUMBRA_STEM);
-        int size = stem != null && stem.generator().getBiomeSource() instanceof MapDrivenBiomeSource source ? source.mapSize() : 1;
-        return MapDescriptorLoader.load(server.getResourceManager(), DESCRIPTOR_ID).enlarged(size);
+        return stem != null && stem.generator().getBiomeSource() instanceof MapDrivenBiomeSource source ? Optional.of(source) : Optional.empty();
     }
 
     public static RuntimeData current() {
@@ -62,7 +68,7 @@ public final class TerrumbraMapRuntime {
             current = cached;
             if (current == null || current.resources() != resources || current.seed() != seed) {
                 try {
-                    current = new RuntimeData(resources, seed, TerrumbraMapData.load(resources, descriptor(server), seed));
+                    current = new RuntimeData(resources, seed, TerrumbraMapData.load(resources, map(server), descriptor(server), seed));
                     cached = current;
                 } catch (IOException exception) {
                     throw new IllegalStateException("Unable to load Terrumbra map data", exception);

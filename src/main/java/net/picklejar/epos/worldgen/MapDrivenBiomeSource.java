@@ -14,22 +14,31 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
+import net.picklejar.epos.common.worldgen.LandFiles;
 
 public final class MapDrivenBiomeSource extends BiomeSource {
+    public static final Identifier TERRAL = Identifier.parse(LandFiles.MAP);
     private static final Codec<HolderSet<Biome>> BIOME_SET_CODEC =
             RegistryCodecs.homogeneousList(Registries.BIOME);
     public static final MapCodec<MapDrivenBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             BIOME_SET_CODEC.fieldOf("biomes").forGetter(source -> source.biomes),
-            Codec.intRange(1, 16).optionalFieldOf("map_size", 1).forGetter(source -> source.mapSize)
+            Codec.intRange(1, 16).optionalFieldOf("map_size", 1).forGetter(source -> source.mapSize),
+            Identifier.CODEC.optionalFieldOf("map", TERRAL).forGetter(source -> source.map)
     ).apply(instance, MapDrivenBiomeSource::new));
 
     private final HolderSet<Biome> biomes;
     private final int mapSize;
+    private final Identifier map;
     private volatile Map<Identifier, Holder<Biome>> biomeById;
 
-    public MapDrivenBiomeSource(HolderSet<Biome> biomes, int mapSize) {
+    public MapDrivenBiomeSource(HolderSet<Biome> biomes, int mapSize, Identifier map) {
         this.biomes = biomes;
         this.mapSize = mapSize;
+        this.map = map;
+    }
+
+    public Identifier map() {
+        return map;
     }
 
     public int mapSize() {

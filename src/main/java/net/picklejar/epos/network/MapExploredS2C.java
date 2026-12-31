@@ -8,13 +8,14 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.picklejar.epos.Epos;
 
-public record MapExploredS2C(boolean reset, int size, int[] cells, String[] charted, String[] opened, String[] discovered) implements CustomPacketPayload {
+public record MapExploredS2C(boolean reset, Identifier map, int size, int[] cells, String[] charted, String[] opened, String[] discovered) implements CustomPacketPayload {
     public static final Type<MapExploredS2C> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(Epos.MODID, "map_explored"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, MapExploredS2C> STREAM_CODEC = StreamCodec.of(
             (buf, packet) -> {
                 buf.writeBoolean(packet.reset());
+                buf.writeIdentifier(packet.map());
                 buf.writeVarInt(packet.size());
                 buf.writeVarInt(packet.cells().length);
                 for (int cell : packet.cells()) {
@@ -35,6 +36,7 @@ public record MapExploredS2C(boolean reset, int size, int[] cells, String[] char
             },
             buf -> {
                 boolean reset = buf.readBoolean();
+                Identifier map = buf.readIdentifier();
                 int size = buf.readVarInt();
                 int[] cells = new int[buf.readVarInt()];
                 for (int i = 0; i < cells.length; i++) {
@@ -52,7 +54,7 @@ public record MapExploredS2C(boolean reset, int size, int[] cells, String[] char
                 for (int i = 0; i < discovered.length; i++) {
                     discovered[i] = buf.readUtf();
                 }
-                return new MapExploredS2C(reset, size, cells, charted, opened, discovered);
+                return new MapExploredS2C(reset, map, size, cells, charted, opened, discovered);
             });
 
     public static volatile Consumer<MapExploredS2C> clientHandler;

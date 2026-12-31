@@ -4,9 +4,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import net.picklejar.epos.Epos;
+import net.picklejar.epos.common.worldgen.LandFiles;
 import net.picklejar.epos.worldgen.LandLoader;
 
 public final class MapPackInfo {
@@ -21,7 +23,9 @@ public final class MapPackInfo {
         if (packs == null) {
             Map<String, Pack> loaded = new TreeMap<>();
             try {
-                for (Map.Entry<String, JsonElement> entry : LandLoader.shipped().packs().entrySet()) {
+                LandFiles lands = LandLoader.shipped();
+                List<Map.Entry<String, JsonElement>> drawn = lands.maps().stream().flatMap(map -> lands.of(map).packs().entrySet().stream()).toList();
+                for (Map.Entry<String, JsonElement> entry : drawn) {
                     JsonObject pack = entry.getValue().getAsJsonObject();
                     JsonObject climate = pack.has("climate") ? pack.getAsJsonObject("climate") : new JsonObject();
                     String name = pack.get("name").getAsString();

@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class LandFilesTest {
@@ -29,6 +30,17 @@ class LandFilesTest {
                         "epos:flat", json("{ 'relief': { 'base_height': 70 } }"))).index()
                 .getAsJsonObject("biome_terrain_profiles").getAsJsonObject("epos:field");
         assertEquals(json("{ 'base_height': 70, 'forms': { 'epos:relief/cuesta': 20, 'addon:pits': 12 } }"), relief);
+    }
+
+    @Test
+    void everyMapHasItsOwnLands() {
+        JsonObject far = LAND.deepCopy();
+        far.addProperty("map", "addon:maps/far");
+        LandFiles files = files(Map.of("epos:land", LAND, "addon:far", far, "addon:more",
+                json("{ 'land': 'addon:far', 'biomes': [{ 'biome': 'addon:dunes', 'weight': 2 }] }")), Map.of(), Map.of());
+        assertEquals(Set.of(LandFiles.MAP, "addon:maps/far"), files.maps());
+        assertEquals(1, files.of(LandFiles.MAP).packs().getAsJsonObject("#010203").getAsJsonArray("biomes").size());
+        assertEquals(2, files.of("addon:maps/far").packs().getAsJsonObject("#010203").getAsJsonArray("biomes").size());
     }
 
     @Test

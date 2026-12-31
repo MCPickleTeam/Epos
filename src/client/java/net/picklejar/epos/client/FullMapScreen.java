@@ -21,6 +21,7 @@ import net.minecraft.server.permissions.Permissions;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.picklejar.epos.map.MapDescriptorLoader;
 import net.picklejar.epos.map.MapMarks;
+import net.picklejar.epos.worldgen.MapDrivenBiomeSource;
 import net.picklejar.epos.network.MapMarkC2S;
 import net.picklejar.epos.network.MapTeleportC2S;
 
@@ -36,8 +37,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FullMapScreen extends Screen {
-    private static final Identifier MAP_CONFIG_ID = Identifier.fromNamespaceAndPath(
-            Epos.MODID, "maps/terral_map");
     private static final Identifier MAP_TEXTURE_ID = Identifier.fromNamespaceAndPath(
             Epos.MODID, "dynamic/world_map");
     private static final Identifier TABLE_TEXTURE_ID = Identifier.fromNamespaceAndPath(
@@ -53,6 +52,7 @@ public class FullMapScreen extends Screen {
     private static MapProjection projection;
     private static MapDescriptor descriptor;
     private static int size = 1;
+    private static Identifier map = MapDrivenBiomeSource.TERRAL;
     private static int mapWidth;
     private static int mapHeight;
     private static String loadError;
@@ -188,7 +188,8 @@ public class FullMapScreen extends Screen {
 
     public static void preload(Minecraft minecraft) {
         if (loading == null && !mapLoadAttempted) {
-            loading = java.util.concurrent.CompletableFuture.supplyAsync(() -> read(minecraft), WORKER);
+            Identifier wanted = map;
+            loading = java.util.concurrent.CompletableFuture.supplyAsync(() -> read(minecraft, wanted), WORKER);
         }
     }
 
@@ -219,11 +220,32 @@ public class FullMapScreen extends Screen {
                 : new Territories.Chart(mapPixels, pixelPack, packNames, mapWidth, mapHeight);
     }
 
-    static void resize(int times) {
+    static void show(Identifier shown, int times) {
         size = times;
+        if (!map.equals(shown)) {
+            map = shown;
+            forget();
+            preload(Minecraft.getInstance());
+        }
         if (descriptor != null) {
             project();
         }
+    }
+
+    private static void forget() {
+        if (painting != null) {
+            painting.join();
+            painting = null;
+        }
+        loading = null;
+        mapLoadAttempted = false;
+        loadError = null;
+        descriptor = null;
+        projection = null;
+        mapPixels = null;
+        pixelPack = null;
+        paintedFogVersion = Integer.MIN_VALUE;
+        Territories.clear();
     }
 
     private static void project() {
@@ -231,9 +253,9 @@ public class FullMapScreen extends Screen {
         projection = new MapProjection(sized.blocksPerPixel(), sized.originX(), sized.originZ(), mapWidth, mapHeight);
     }
 
-    private static Loaded read(Minecraft minecraft) {
+    private static Loaded read(Minecraft minecraft, Identifier id) {
         try {
-            MapDescriptor config = MapDescriptorLoader.load(minecraft.getResourceManager(), MAP_CONFIG_ID);
+            MapDescriptor config = MapDescriptorLoader.load(minecraft.getResourceManager(), id);
             Identifier mapId = Identifier.tryParse(config.map());
             if (mapId == null) {
                 throw new IOException("Invalid map identifier: " + config.map());
@@ -258,7 +280,7 @@ public class FullMapScreen extends Screen {
 
             int loadedMapWidth = image.getWidth();
             int loadedMapHeight = image.getHeight();
-            readPackNames(minecraft, config, image, loadedMapWidth, loadedMapHeight);
+            readPackNames(minecraft, id, config, image, loadedMapWidth, loadedMapHeight);
             return new Loaded(image, config);
         } catch (IOException | RuntimeException exception) {
             loadError = exception.getMessage() == null ? exception.getClass().getSimpleName() : exception.getMessage();
@@ -267,10 +289,10 @@ public class FullMapScreen extends Screen {
         }
     }
 
-    private static void readPackNames(Minecraft minecraft, MapDescriptor config, NativeImage image, int width, int height) {
+    private static void readPackNames(Minecraft minecraft, Identifier id, MapDescriptor config, NativeImage image, int width, int height) {
         try {
             var resource = minecraft.getResourceManager().getResource(
-                    Identifier.fromNamespaceAndPath(Epos.MODID, "maps/terral_map.json"));
+                    id.withSuffix(".json"));
             if (resource.isEmpty()) {
                 return;
             }

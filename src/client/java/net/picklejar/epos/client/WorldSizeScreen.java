@@ -4,6 +4,7 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -30,7 +31,6 @@ import net.picklejar.epos.worldgen.MapDrivenBiomeSource;
 public final class WorldSizeScreen extends Screen {
     private static final ResourceKey<WorldPreset> PRESET =
             ResourceKey.create(Registries.WORLD_PRESET, Identifier.fromNamespaceAndPath(Epos.MODID, "terrumbra"));
-    private static final Identifier MAP = Identifier.fromNamespaceAndPath(Epos.MODID, "maps/terral_map");
     private static final int BUTTON_WIDTH = 210;
     private static final int TEXT_WIDTH = 310;
     private static final int PNG_SIZE_AT = 16;
@@ -51,13 +51,15 @@ public final class WorldSizeScreen extends Screen {
     private WorldSizeScreen(CreateWorldScreen parent, WorldCreationContext settings) {
         super(Component.translatable("createWorld.epos.title"));
         this.parent = parent;
+        Identifier map = source(settings.selectedDimensions()).map(MapDrivenBiomeSource::map).orElse(MapDrivenBiomeSource.TERRAL);
         sizes = settings.worldgenLoadContext().lookupOrThrow(Registries.WORLD_PRESET).listElements()
+                .filter(preset -> source(preset.value().createWorldDimensions()).filter(source -> source.map().equals(map)).isPresent())
                 .map(preset -> new Size(times(preset.value().createWorldDimensions()),
                         Component.translatable(preset.key().identifier().toLanguageKey("world_size")), preset.value().createWorldDimensions()))
-                .filter(size -> size.times() > 0).sorted(Comparator.comparingInt(Size::times)).toList();
+                .sorted(Comparator.comparingInt(Size::times)).toList();
         int now = times(settings.selectedDimensions());
         chosen = sizes.stream().filter(size -> size.times() == now).findFirst().orElse(sizes.getFirst());
-        measure = measure();
+        measure = measure(map);
         roads = ((NewWorld) parent).epos$choice().isRoads();
     }
 
@@ -66,14 +68,18 @@ public final class WorldSizeScreen extends Screen {
     }
 
     private static int times(WorldDimensions world) {
-        return world.get(Epos.TERRUMBRA_STEM).map(stem -> stem.generator().getBiomeSource() instanceof MapDrivenBiomeSource source
-                ? source.mapSize() : 0).orElse(0);
+        return source(world).map(MapDrivenBiomeSource::mapSize).orElse(0);
     }
 
-    private static Measure measure() {
+    private static Optional<MapDrivenBiomeSource> source(WorldDimensions world) {
+        return world.get(Epos.TERRUMBRA_STEM).map(stem -> stem.generator().getBiomeSource())
+                .filter(MapDrivenBiomeSource.class::isInstance).map(MapDrivenBiomeSource.class::cast);
+    }
+
+    private static Measure measure(Identifier id) {
         var resources = Minecraft.getInstance().getResourceManager();
         try {
-            MapDescriptor map = MapDescriptorLoader.load(resources, MAP);
+            MapDescriptor map = MapDescriptorLoader.load(resources, id);
             Identifier picture = Identifier.parse(map.map());
             var found = resources.getResource(picture);
             try (DataInputStream input = new DataInputStream(found.isPresent() ? found.get().open()

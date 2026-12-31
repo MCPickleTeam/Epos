@@ -82,7 +82,7 @@ public final class MapExploration {
         }
         player.setData(EXPLORED.get(), explored);
         learn(player, List.of(pack));
-        PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, size(player), new int[0], new String[] {pack}, new String[0], new String[0]));
+        PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, TerrumbraMapRuntime.map(player.level().getServer()), size(player), new int[0], new String[] {pack}, new String[0], new String[0]));
         return true;
     }
 
@@ -94,7 +94,7 @@ public final class MapExploration {
         Explored explored = player.getData(EXPLORED.get());
         explored.opened.addAll(regions);
         player.setData(EXPLORED.get(), explored);
-        PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, size(player), new int[0], new String[0],
+        PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, TerrumbraMapRuntime.map(player.level().getServer()), size(player), new int[0], new String[0],
                 regions.toArray(new String[0]), new String[0]));
     }
 
@@ -169,7 +169,7 @@ public final class MapExploration {
         }
         if (!added.isEmpty() || found != null) {
             player.setData(EXPLORED.get(), explored);
-            PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, map.size(), added.toIntArray(), new String[0], new String[0],
+            PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, TerrumbraMapRuntime.map(player.level().getServer()), map.size(), added.toIntArray(), new String[0], new String[0],
                     found == null ? new String[0] : new String[] {found}));
         }
     }
@@ -184,7 +184,7 @@ public final class MapExploration {
         if (entity instanceof ServerPlayer player) {
             lastCell.remove(player.getUUID());
             PacketDistributor.sendToPlayer(player,
-                    new MapExploredS2C(true, size(player), player.getData(EXPLORED.get()).cells.toIntArray(),
+                    new MapExploredS2C(true, TerrumbraMapRuntime.map(player.level().getServer()), size(player), player.getData(EXPLORED.get()).cells.toIntArray(),
                     player.getData(EXPLORED.get()).charted.toArray(new String[0]),
                     player.getData(EXPLORED.get()).opened.toArray(new String[0]),
                     player.getData(EXPLORED.get()).discovered.toArray(new String[0])));
