@@ -7,13 +7,6 @@
       { "name": "minecraft:random/anvil_land", "volume": 0.15, "pitch": 1.65 }
     ]
   },
-  "ambient.wind.breeze": { "sounds": ["epos:ambient/wind/breeze"] },
-  "ambient.wind.leaves": { "sounds": ["epos:ambient/wind/leaves"] },
-  "ambient.wind.gale": { "sounds": ["epos:ambient/wind/gale"] },
-  "ambient.birds.woods": { "sounds": ["epos:ambient/birds/blackbird1", "epos:ambient/birds/blackbird2", "epos:ambient/birds/blackbird3", "epos:ambient/birds/blackbird4", "epos:ambient/birds/blackbird5", "epos:ambient/birds/blackbird6", "epos:ambient/birds/blackbird7", "epos:ambient/birds/blackbird8", "epos:ambient/birds/robin1", "epos:ambient/birds/robin2", "epos:ambient/birds/robin3", "epos:ambient/birds/robin4", "epos:ambient/birds/robin5", "epos:ambient/birds/robin6", "epos:ambient/birds/robin7", "epos:ambient/birds/chaffinch1", "epos:ambient/birds/chaffinch2"] },
-  "ambient.birds.field": { "sounds": ["epos:ambient/birds/skylark1", "epos:ambient/birds/skylark2", "epos:ambient/birds/skylark3", "epos:ambient/birds/skylark4", "epos:ambient/birds/skylark5"] },
-  "ambient.birds.shore": { "sounds": [] },
-  "ambient.birds.night": { "sounds": ["epos:ambient/birds/owl1", "epos:ambient/birds/owl2", "epos:ambient/birds/owl3"] },
   "entity.moose.ambient": {
     "subtitle": "subtitles.epos.moose.ambient",
     "sounds": ["epos:entity/moose/call1", "epos:entity/moose/call2", "epos:entity/moose/call3", "epos:entity/moose/call4"]

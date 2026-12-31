@@ -31,8 +31,6 @@ public final class ClientSettings {
     public static boolean smoke = true;
     public static boolean lushGrass = true;
     public static boolean deepDetail;
-    public static int birdVolume = 100;
-    public static int windVolume = 100;
     public static LeavesLook leaves = LeavesLook.STANDARD;
 
     private static boolean loaded;
@@ -79,8 +77,6 @@ public final class ClientSettings {
         smoke = flag(properties, "smoke", smoke);
         lushGrass = flag(properties, "lush_grass", lushGrass);
         deepDetail = flag(properties, "deep_detail", deepDetail);
-        birdVolume = percent(properties, "bird_volume", birdVolume);
-        windVolume = percent(properties, "wind_volume", windVolume);
         leaves = LeavesLook.named(properties.getProperty("leaves"), leaves);
         Features.smoke = smoke;
     }
@@ -109,8 +105,6 @@ public final class ClientSettings {
         properties.setProperty("smoke", Boolean.toString(smoke));
         properties.setProperty("lush_grass", Boolean.toString(lushGrass));
         properties.setProperty("deep_detail", Boolean.toString(deepDetail));
-        properties.setProperty("bird_volume", Integer.toString(birdVolume));
-        properties.setProperty("wind_volume", Integer.toString(windVolume));
         properties.setProperty("leaves", leaves.id());
         Features.smoke = smoke;
         try {
@@ -126,14 +120,6 @@ public final class ClientSettings {
     private static boolean flag(Properties properties, String key, boolean fallback) {
         String value = properties.getProperty(key);
         return value == null ? fallback : Boolean.parseBoolean(value);
-    }
-
-    private static int percent(Properties properties, String key, int fallback) {
-        try {
-            return Math.clamp(Integer.parseInt(properties.getProperty(key, Integer.toString(fallback)).trim()), 0, 100);
-        } catch (NumberFormatException exception) {
-            return fallback;
-        }
     }
 
     private static Path file() {

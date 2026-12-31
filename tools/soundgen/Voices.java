@@ -131,29 +131,9 @@ public final class Voices {
         write("entity/rearer/death2", Blend.mix(Blend.bend(cut(bark, 15.32, 16.1), 0.7, 0.5), Blend.bend(cut(mew, 6.42, 7.05), 0.7, 0.4), 0.3, 0.8), 0.85);
     }
 
-    private void songs(String name, double[] whole, double[][] parts, double loudest) throws IOException {
-        for (int i = 0; i < parts.length; i++) {
-            write("ambient/birds/" + name + (i + 1), cut(whole, parts[i][0], parts[i][1]), loudest);
-        }
-    }
-
-    private void birds() throws IOException {
-        songs("blackbird", Blend.clean(above(Arrays.copyOf(recording("ambience_recordings", "725332"), 49 * RATE), 1100), 1, 2),
-                new double[][]{{0.95, 3.95}, {6.7, 9.75}, {11.9, 15.15}, {17.7, 19.95}, {22.3, 25.4}, {29.6, 33.15}, {36.4, 39.35}, {42.7, 46.3}}, 0.6);
-        songs("robin", Blend.clean(above(Arrays.copyOf(recording("ambience_recordings", "725331"), 70 * RATE), 1700), 1, 2),
-                new double[][]{{3.1, 6.1}, {9.1, 12.0}, {14.9, 17.7}, {20.9, 24.4}, {27.6, 31.5}, {33.9, 36.9}, {58.6, 64.2}}, 0.5);
-        songs("chaffinch", Blend.clean(above(recording("ambience_recordings", "515291"), 1700), 0.6, 2),
-                new double[][]{{0.2, 2.95}, {7.05, 10.0}}, 0.55);
-        songs("skylark", above(recording("ambience_recordings", "387426"), 1500),
-                new double[][]{{0.5, 7.4}, {15.8, 23.4}, {30.0, 36.5}, {41.4, 49.0}, {59.4, 65.9}}, 0.45);
-        songs("owl", Blend.clean(above(recording("ambience_recordings", "465697"), 450), 0.3, 1.8),
-                new double[][]{{0.15, 1.6}, {2.0, 4.35}, {0.15, 4.35}}, 0.6);
-    }
-
     public static void main(String[] args) throws IOException {
         Voices voices = new Voices(Path.of(args[0]), Path.of(args[1]));
         voices.moose();
         voices.rearer();
-        voices.birds();
     }
 }

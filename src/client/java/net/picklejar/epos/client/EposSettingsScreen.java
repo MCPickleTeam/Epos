@@ -52,7 +52,7 @@ public class EposSettingsScreen extends Screen {
         rebuildWidgets();
         return true;
     }
-    private static final String[] PAGES = {"settings.epos.page.map", "settings.epos.page.look", "settings.epos.page.sound", "settings.epos.page.notices", "settings.epos.page.server"};
+    private static final String[] PAGES = {"settings.epos.page.map", "settings.epos.page.look", "settings.epos.page.notices", "settings.epos.page.server"};
 
     @Override
     protected void init() {
@@ -92,8 +92,7 @@ public class EposSettingsScreen extends Screen {
         switch (page) {
             case 0 -> y = mapPage(y);
             case 1 -> y = lookPage(y);
-            case 2 -> y = soundPage(y);
-            case 3 -> y = noticePage(y);
+            case 2 -> y = noticePage(y);
             default -> y = serverPage(y);
         }
 
@@ -147,24 +146,6 @@ public class EposSettingsScreen extends Screen {
         y = add(y, "settings.epos.leaves", true, () -> ClientSettings.leaves.label(),
                 () -> ClientSettings.leaves = ClientSettings.leaves.next());
         return y;
-    }
-
-    private int soundPage(int y) {
-        headings.add(new Heading("settings.epos.section.ambience", y));
-        y += 16;
-        y = add(y, "settings.epos.birds", true, () -> percent(ClientSettings.birdVolume),
-                () -> ClientSettings.birdVolume = nextPercent(ClientSettings.birdVolume));
-        y = add(y, "settings.epos.wind", true, () -> percent(ClientSettings.windVolume),
-                () -> ClientSettings.windVolume = nextPercent(ClientSettings.windVolume));
-        return y;
-    }
-
-    private static String percent(int value) {
-        return value == 0 ? yesNo(false) : value + "%";
-    }
-
-    private static int nextPercent(int value) {
-        return value >= 100 ? 0 : (value / 25 + 1) * 25;
     }
 
     private int noticePage(int y) {

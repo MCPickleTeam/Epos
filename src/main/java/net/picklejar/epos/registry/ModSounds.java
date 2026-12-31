@@ -31,13 +31,6 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> REARER_WARN = near("entity.rearer.warn");
     public static final DeferredHolder<SoundEvent, SoundEvent> REARER_HURT = near("entity.rearer.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> REARER_DEATH = near("entity.rearer.death");
-    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_BREEZE = near("ambient.wind.breeze");
-    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_LEAVES = near("ambient.wind.leaves");
-    public static final DeferredHolder<SoundEvent, SoundEvent> WIND_GALE = near("ambient.wind.gale");
-    public static final DeferredHolder<SoundEvent, SoundEvent> BIRDS_WOODS = far("ambient.birds.woods");
-    public static final DeferredHolder<SoundEvent, SoundEvent> BIRDS_FIELD = far("ambient.birds.field");
-    public static final DeferredHolder<SoundEvent, SoundEvent> BIRDS_SHORE = far("ambient.birds.shore");
-    public static final DeferredHolder<SoundEvent, SoundEvent> BIRDS_NIGHT = far("ambient.birds.night");
     public static final DeferredHolder<SoundEvent, SoundEvent> PICKAXE_RING = near("block.pickaxe_ring");
 
     private ModSounds() {

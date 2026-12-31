@@ -150,7 +150,6 @@ public class EposClient {
         NeoForge.EVENT_BUS.addListener(HandsHotbar::onScroll);
         NeoForge.EVENT_BUS.addListener(FistGuardInput::onClientTick);
         NeoForge.EVENT_BUS.addListener(CombatModeSync::onClientTick);
-        NeoForge.EVENT_BUS.addListener(net.picklejar.epos.client.Ambience::onClientTick);
         NeoForge.EVENT_BUS.addListener(SmithingClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(SmithingClient::onTooltip);
         NeoForge.EVENT_BUS.addListener(StationView::onTick);
