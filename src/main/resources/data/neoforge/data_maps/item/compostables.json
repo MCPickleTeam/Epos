@@ -1,0 +1,19 @@
+{
+  "values": {
+    "epos:rye_grain": {
+      "chance": 0.3
+    },
+    "epos:oat_grain": {
+      "chance": 0.3
+    },
+    "epos:wild_wheat": {
+      "chance": 0.3
+    },
+    "epos:wild_rye": {
+      "chance": 0.3
+    },
+    "epos:wild_oats": {
+      "chance": 0.3
+    }
+  }
+}

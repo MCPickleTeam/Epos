@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#epos:has_ground_litter",
+  "features": [
+    "epos:wild_wheat",
+    "epos:wild_rye",
+    "epos:wild_oats"
+  ],
+  "step": "vegetal_decoration"
+}

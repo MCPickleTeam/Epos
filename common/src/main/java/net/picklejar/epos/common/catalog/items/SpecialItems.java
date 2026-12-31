@@ -30,6 +30,10 @@ public final class SpecialItems {
                 .name("en_us", "Raw Venison").name("uk_ua", "Сира оленина")),
         COOKED_VENISON(ItemEntry.builder("cooked_venison").factory("epos:food", "8 0.8").tab(CatalogTabs.MATERIALS_EPOS)
                 .name("en_us", "Venison Steak").name("uk_ua", "Смажена оленина")),
+        RYE_GRAIN(ItemEntry.builder("rye_grain").factory("epos:grain", "epos:rye").tab(CatalogTabs.MATERIALS_EPOS)
+                .name("en_us", "Rye Grain").name("uk_ua", "Зерно жита")),
+        OAT_GRAIN(ItemEntry.builder("oat_grain").factory("epos:grain", "epos:oat").tab(CatalogTabs.MATERIALS_EPOS)
+                .name("en_us", "Oat Grain").name("uk_ua", "Зерно вівса")),
         SCRAPED_HIDE(ItemEntry.builder("scraped_hide").tab(CatalogTabs.MATERIALS_EPOS)
                 .name("en_us", "Scraped Hide").name("uk_ua", "Вишкрябана шкура")),
         STRAW_SHEAF(ItemEntry.builder("straw_sheaf").tab(CatalogTabs.MATERIALS_EPOS)

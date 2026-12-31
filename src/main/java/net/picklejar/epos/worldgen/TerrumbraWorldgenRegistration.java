@@ -86,5 +86,7 @@ public final class TerrumbraWorldgenRegistration {
                 Identifier.fromNamespaceAndPath("epos", "outside_settlements"), () -> OutsideSettlementsFilter.TYPE);
         event.register(Registries.PLACEMENT_MODIFIER_TYPE,
                 Identifier.fromNamespaceAndPath("epos", "off_road"), () -> OffRoadFilter.TYPE);
+        event.register(Registries.PLACEMENT_MODIFIER_TYPE,
+                Identifier.fromNamespaceAndPath("epos", "climate"), () -> ClimateFilter.TYPE);
     }
 }

@@ -45,6 +45,11 @@ With `parent` a file takes another one and changes only what it names: `outfit` 
 `epos/behavior` lists the `acts` of a group, also with `parent`: an act of the same name replaces the inherited one, `epos:nothing` removes it.
 `epos/household` settles people in buildings, `epos/reputation_rank` holds the ranks. New kinds of acts are registered from code in the registry `epos:act`.
 
+Wild wheat, rye and oats grow by climate, so they come to your biomes by themselves if those are in `minecraft:is_overworld` or `epos:terrumbra_biomes`. To change where they grow or how many there are, replace
+`data/epos/worldgen/placed_feature/wild_wheat.json`, `wild_rye.json` or `wild_oats.json`; to keep them out, replace `data/epos/neoforge/biome_modifier/wild_grains.json`.
+The placement `epos:climate` works for your own plants too: `{ "type": "epos:climate", "climates": [ { "temperature": { "min": 0.5, "max": 1.1 }, "downfall": { "max": 0.47 } } ] }` lets the feature stand only in biomes with such a climate.
+What the fields of a settlement grow is the list `crops` in `data/<ns>/epos/settlement/<id>.json`: any block of any mod, with its `weight`; `"grain": true` marks the ones for grain fields.
+
 Ore deposits are features of the type `epos:deposit` (`worldgen/configured_feature/deposit/`). `shape` is `lode`, `seam`, `stock` or `pipe`,
 `hosts` the rocks it may lie in, `spacing` the size in chunks of the square that holds at most one, `chance` how often it does,
 `great_chance` how many of them are full size. With `lands`, a list of `biomes`, `chance` and `great_chance`, those lands have their own chance, and everywhere else `chance` gives small deposits only, in any rock.

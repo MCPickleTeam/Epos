@@ -1,1 +1,9 @@
-{ "replace": false, "values": [ "epos:withered_grass" ] }
+{
+  "replace": false,
+  "values": [
+    "epos:withered_grass",
+    "epos:wild_wheat",
+    "epos:wild_rye",
+    "epos:wild_oats"
+  ]
+}

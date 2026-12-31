@@ -25,6 +25,11 @@ public final class LitterBlocks {
         CURRANT_BUSH("currant_bush", LEAFY, true, "epos:berry_bush", true),
         BLACKTHORN("blackthorn", LEAFY, true, "epos:thicket", true),
         WITHERED_GRASS("withered_grass", "minecraft:short_dry_grass", true, "epos:dead_grass"),
+        WILD_WHEAT("wild_wheat", "minecraft:short_dry_grass", true, "epos:dead_grass"),
+        WILD_RYE("wild_rye", "minecraft:short_dry_grass", true, "epos:dead_grass"),
+        WILD_OATS("wild_oats", "minecraft:short_dry_grass", true, "epos:dead_grass"),
+        RYE("rye", "minecraft:wheat", false, "epos:grain_crop"),
+        OAT("oat", "minecraft:wheat", false, "epos:grain_crop"),
         WILD_STRAWBERRY("wild_strawberry", "minecraft:sweet_berry_bush", true, "epos:creeping_berries", true);
 
         private final String id;
@@ -65,8 +70,8 @@ public final class LitterBlocks {
                         .blockTag("minecraft:leaves").creativeTab(CatalogTabs.NATURE_EPOS).build();
             }
             if (plant != null) {
-                return BlockEntry.builder(id).factory(plant).ownModel().baseBlock(base).strength(0, 0).dropSelf()
-                        .creativeTab(CatalogTabs.NATURE_EPOS).build();
+                BlockEntry.Builder growing = BlockEntry.builder(id).factory(plant).ownModel().baseBlock(base).strength(0, 0).dropSelf();
+                return (shown ? growing.creativeTab(CatalogTabs.NATURE_EPOS) : growing).build();
             }
             if (base == null) {
                 return BlockEntry.builder(id).factory("epos:ground_litter").onStones().template("epos:pebble").itemTag("epos:pebbles").blockTag("epos:gathered")

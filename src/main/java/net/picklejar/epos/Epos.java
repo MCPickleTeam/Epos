@@ -148,6 +148,7 @@ public class Epos {
         BlockFactories.register("epos:dead_grass", (entry, properties) -> new BushBlock(loose(properties).replaceable().instabreak()
                 .sound(SoundType.GRASS).mapColor(MapColor.PLANT).offsetType(BlockBehaviour.OffsetType.XYZ).ignitedByLava()));
         BlockFactories.register("epos:marsh_plant", (entry, properties) -> new MarshPlantBlock(properties));
+        net.picklejar.epos.worldgen.GrainBlock.register();
         GroundLitterBlock.register(modEventBus);
         net.picklejar.epos.furniture.LongBanners.register(modEventBus);
         net.picklejar.epos.furniture.LyingItems.register(modEventBus);
