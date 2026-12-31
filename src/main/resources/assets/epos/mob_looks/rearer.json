@@ -1,0 +1,8 @@
+{
+  "model": "epos:rearer",
+  "texture": "epos:entity/rearer",
+  "glow": "epos:entity/rearer_glow",
+  "shadow": 0.65,
+  "walk_step": 1.9,
+  "run_step": 3.9
+}

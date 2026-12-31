@@ -1,0 +1,7 @@
+{
+  "model": "epos:deer",
+  "texture": "epos:entity/deer",
+  "shadow": 0.55,
+  "walk_step": 1.3,
+  "run_step": 3.6
+}

@@ -7,6 +7,10 @@
     "minecraft:mule",
     "minecraft:llama",
     "minecraft:trader_llama",
-    "minecraft:hoglin"
+    "minecraft:hoglin",
+    "epos:moose",
+    "epos:bison",
+    "epos:deer",
+    "epos:rearer"
   ]
 }

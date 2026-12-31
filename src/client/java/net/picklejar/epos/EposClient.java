@@ -24,7 +24,8 @@ import net.picklejar.epos.client.BreakingClient;
 import net.picklejar.epos.client.CraftingClient;
 import net.picklejar.epos.client.BlindlingRenderer;
 import net.picklejar.epos.client.CancerRenderer;
-import net.picklejar.epos.client.HoofedRenderer;
+import net.picklejar.epos.client.CreatureLook;
+import net.picklejar.epos.client.CreatureRenderer;
 import net.picklejar.epos.client.BodyBlood;
 import net.picklejar.epos.client.BowAim;
 import net.picklejar.epos.client.CameraShake;
@@ -208,8 +209,7 @@ public class EposClient {
         modEventBus.addListener(CancerRenderer::registerRenderers);
         modEventBus.addListener(BlindlingRenderer::registerLayers);
         modEventBus.addListener(BlindlingRenderer::registerRenderers);
-        modEventBus.addListener(HoofedRenderer::registerLayers);
-        modEventBus.addListener(HoofedRenderer::registerRenderers);
+        modEventBus.addListener(CreatureRenderer::registerRenderers);
         modEventBus.addListener(ThrownSpearRenderer::registerRenderers);
         modEventBus.addListener(SpearDraw::registerProperties);
         modEventBus.addListener(SmithingClient::registerProperties);
@@ -264,6 +264,8 @@ public class EposClient {
                 event.addListener(net.picklejar.epos.client.InfoChapters.ID, new net.picklejar.epos.client.InfoChapters.Loader()));
         modEventBus.addListener((net.neoforged.neoforge.client.event.AddClientReloadListenersEvent event) ->
                 event.addListener(net.picklejar.epos.client.MenuNotes.ID, new net.picklejar.epos.client.MenuNotes.Loader()));
+        modEventBus.addListener((net.neoforged.neoforge.client.event.AddClientReloadListenersEvent event) ->
+                event.addListener(CreatureLook.RELOAD, new CreatureLook.Loader()));
         container.registerExtensionPoint(IConfigScreenFactory.class,
                 (mod, parent) -> new EposSettingsScreen(parent));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event) ->

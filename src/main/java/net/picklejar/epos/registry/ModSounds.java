@@ -23,14 +23,6 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> BLINDLING_STRANGE_ATTACK = near("entity.blindling.strange_attack");
     public static final DeferredHolder<SoundEvent, SoundEvent> BLINDLING_STRANGE_HURT = near("entity.blindling.strange_hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> BLINDLING_STRANGE_DEATH = near("entity.blindling.strange_death");
-    public static final DeferredHolder<SoundEvent, SoundEvent> MOOSE_AMBIENT = near("entity.moose.ambient");
-    public static final DeferredHolder<SoundEvent, SoundEvent> MOOSE_WARN = near("entity.moose.warn");
-    public static final DeferredHolder<SoundEvent, SoundEvent> MOOSE_HURT = near("entity.moose.hurt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> MOOSE_DEATH = near("entity.moose.death");
-    public static final DeferredHolder<SoundEvent, SoundEvent> REARER_AMBIENT = near("entity.rearer.ambient");
-    public static final DeferredHolder<SoundEvent, SoundEvent> REARER_WARN = near("entity.rearer.warn");
-    public static final DeferredHolder<SoundEvent, SoundEvent> REARER_HURT = near("entity.rearer.hurt");
-    public static final DeferredHolder<SoundEvent, SoundEvent> REARER_DEATH = near("entity.rearer.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> PICKAXE_RING = near("block.pickaxe_ring");
 
     private ModSounds() {

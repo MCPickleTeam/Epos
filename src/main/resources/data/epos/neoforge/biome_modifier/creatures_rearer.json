@@ -1,0 +1,12 @@
+{
+  "type": "epos:add_creatures",
+  "biomes": "#epos:lives/rearer",
+  "creatures": [
+    {
+      "creature": "epos:rearer",
+      "weight": 5,
+      "min": 2,
+      "max": 4
+    }
+  ]
+}

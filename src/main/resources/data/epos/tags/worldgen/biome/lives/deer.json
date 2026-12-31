@@ -1,0 +1,121 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "epos:antoie_alt_groves",
+      "required": false
+    },
+    {
+      "id": "epos:antoie_alt_meadows",
+      "required": false
+    },
+    {
+      "id": "epos:baron_lanat_hills",
+      "required": false
+    },
+    {
+      "id": "epos:baron_lanat_pinewoods",
+      "required": false
+    },
+    {
+      "id": "epos:coutze_wilds",
+      "required": false
+    },
+    {
+      "id": "epos:crag_forest",
+      "required": false
+    },
+    {
+      "id": "epos:crag_hills",
+      "required": false
+    },
+    {
+      "id": "epos:garnnoir_lan",
+      "required": false
+    },
+    {
+      "id": "epos:garnnoir_lan_glade",
+      "required": false
+    },
+    {
+      "id": "epos:garnnoir_lan_larch_forest",
+      "required": false
+    },
+    {
+      "id": "epos:graveluhn",
+      "required": false
+    },
+    {
+      "id": "epos:kamerlan_forest",
+      "required": false
+    },
+    {
+      "id": "epos:kamerlan_hills",
+      "required": false
+    },
+    {
+      "id": "epos:kingdom_moremia_forest",
+      "required": false
+    },
+    {
+      "id": "epos:kingdom_moremia_uplands",
+      "required": false
+    },
+    {
+      "id": "epos:londuarc_forests",
+      "required": false
+    },
+    {
+      "id": "epos:lyrallis_forest",
+      "required": false
+    },
+    {
+      "id": "epos:north_rivudon_woods",
+      "required": false
+    },
+    {
+      "id": "epos:otar_woods",
+      "required": false
+    },
+    {
+      "id": "epos:ottorlan_pinewoods",
+      "required": false
+    },
+    {
+      "id": "epos:regillistra_parkland",
+      "required": false
+    },
+    {
+      "id": "epos:regillistra_royal_forest",
+      "required": false
+    },
+    {
+      "id": "epos:rivudonlan_hills",
+      "required": false
+    },
+    {
+      "id": "epos:rovenolth_forest",
+      "required": false
+    },
+    {
+      "id": "epos:rovenolth_larch_forest",
+      "required": false
+    },
+    {
+      "id": "epos:south_rivudon_woods",
+      "required": false
+    },
+    {
+      "id": "epos:ternus_forest_steppe",
+      "required": false
+    },
+    {
+      "id": "epos:ternus_oak_forest",
+      "required": false
+    },
+    {
+      "id": "epos:terrumbra_wilds",
+      "required": false
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package net.picklejar.epos.entity;
 
+import java.util.List;
 import dev.theroer.datacraft.neoforge.registry.ItemFactories;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,6 +21,11 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.furniture.Seat;
+import net.picklejar.epos.entity.creature.Creature;
+import net.picklejar.epos.entity.creature.CreatureActs;
+import net.picklejar.epos.entity.creature.CreatureEggs;
+import net.picklejar.epos.entity.creature.CreatureSpawns;
+import net.picklejar.epos.item.Foods;
 import net.picklejar.epos.registry.ModSounds;
 
 public final class ModEntities {
@@ -42,13 +48,12 @@ public final class ModEntities {
                     .notInPeaceful()
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Epos.MODID, "blindling"))));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<Moose>> MOOSE = ENTITIES.register("moose",
-            () -> EntityType.Builder.of(Moose::new, MobCategory.CREATURE).sized(1.4F, 2.3F).eyeHeight(2.3F).clientTrackingRange(10)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Epos.MODID, "moose"))));
-
-    public static final DeferredHolder<EntityType<?>, EntityType<Rearer>> REARER = ENTITIES.register("rearer",
-            () -> EntityType.Builder.of(Rearer::new, MobCategory.CREATURE).sized(1.1F, 2.0F).eyeHeight(2.0F).clientTrackingRange(10)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Epos.MODID, "rearer"))));
+    public static final DeferredHolder<EntityType<?>, EntityType<Creature>> CREATURE = creature("creature", 1, 1);
+    public static final DeferredHolder<EntityType<?>, EntityType<Creature>> MOOSE = creature("moose", 1.4F, 2.3F);
+    public static final DeferredHolder<EntityType<?>, EntityType<Creature>> REARER = creature("rearer", 1.1F, 2.0F);
+    public static final DeferredHolder<EntityType<?>, EntityType<Creature>> BISON = creature("bison", 1.5F, 2.1F);
+    public static final DeferredHolder<EntityType<?>, EntityType<Creature>> DEER = creature("deer", 0.9F, 1.7F);
+    public static final List<DeferredHolder<EntityType<?>, EntityType<Creature>>> CREATURES = List.of(CREATURE, MOOSE, REARER, BISON, DEER);
 
     public static final DeferredHolder<EntityType<?>, EntityType<ThrownSpear>> THROWN_SPEAR = ENTITIES.register("thrown_spear",
             () -> EntityType.Builder.<ThrownSpear>of(ThrownSpear::new, MobCategory.MISC).noLootTable().sized(0.5F, 0.5F)
@@ -67,12 +72,12 @@ public final class ModEntities {
             DeferredItem.createItem(Identifier.fromNamespaceAndPath(Epos.MODID, "bolotnyk_spawn_egg"));
     public static final DeferredItem<SpawnEggItem> BLINDLING_SPAWN_EGG =
             DeferredItem.createItem(Identifier.fromNamespaceAndPath(Epos.MODID, "blindling_spawn_egg"));
-    public static final DeferredItem<SpawnEggItem> MOOSE_SPAWN_EGG =
-            DeferredItem.createItem(Identifier.fromNamespaceAndPath(Epos.MODID, "moose_spawn_egg"));
-    public static final DeferredItem<SpawnEggItem> REARER_SPAWN_EGG =
-            DeferredItem.createItem(Identifier.fromNamespaceAndPath(Epos.MODID, "rearer_spawn_egg"));
-
     private ModEntities() {
+    }
+
+    private static DeferredHolder<EntityType<?>, EntityType<Creature>> creature(String name, float width, float height) {
+        return ENTITIES.register(name, () -> EntityType.Builder.<Creature>of(Creature::new, MobCategory.CREATURE).sized(width, height).clientTrackingRange(10)
+                .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Epos.MODID, name))));
     }
 
     public static void register(IEventBus modEventBus) {
@@ -91,8 +96,12 @@ public final class ModEntities {
         modEventBus.addListener((EntityAttributeCreationEvent event) -> event.put(CANCER.get(), Cancer.createAttributes().build()));
         modEventBus.addListener((EntityAttributeCreationEvent event) -> event.put(BOLOTNYK.get(), Bolotnyk.createAttributes().build()));
         modEventBus.addListener((EntityAttributeCreationEvent event) -> event.put(BLINDLING.get(), Blindling.createAttributes().build()));
-        modEventBus.addListener((EntityAttributeCreationEvent event) -> event.put(MOOSE.get(), Moose.createAttributes().build()));
-        modEventBus.addListener((EntityAttributeCreationEvent event) -> event.put(REARER.get(), Rearer.createAttributes().build()));
+        modEventBus.addListener((EntityAttributeCreationEvent event) ->
+                CREATURES.forEach(type -> event.put(type.get(), Creature.createAttributes().build())));
+        CreatureActs.register(modEventBus);
+        CreatureSpawns.register(modEventBus);
+        Foods.register();
+        CreatureEggs.register(modEventBus);
         modEventBus.addListener(BlindlingVariant::registries);
         Temper.register(modEventBus);
         ModSounds.register(modEventBus);

@@ -17,7 +17,7 @@ sourceSets.main.resources {
     srcDir('src/generated/worldgen')
     srcDir(layout.buildDirectory.dir('generated/epos-font-resources'))
 
-    exclude("**/*.bbmodel")
+    exclude { it.name.endsWith(".bbmodel") && !it.path.contains("/mob_models/") }
     exclude("src/generated/**/.cache")
 }
 

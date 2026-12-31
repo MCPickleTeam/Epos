@@ -1,0 +1,7 @@
+{
+  "creature": "epos:deer",
+  "texture": "epos:entity/deer",
+  "sounds": {
+    "ambient": "epos:entity.deer.roar"
+  }
+}

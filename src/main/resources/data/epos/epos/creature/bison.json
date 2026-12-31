@@ -1,0 +1,72 @@
+{
+  "parent": "epos:grazer",
+  "size": {
+    "width": 1.5,
+    "height": 2.1,
+    "eyes": 1.5
+  },
+  "attributes": {
+    "minecraft:max_health": 50,
+    "minecraft:attack_damage": 9,
+    "minecraft:attack_knockback": 1.8,
+    "minecraft:knockback_resistance": 0.8,
+    "minecraft:movement_speed": 0.19
+  },
+  "calls_every": 700,
+  "moves": {
+    "paw": {
+      "animation": "paw",
+      "ticks": 60,
+      "sound": "epos:entity.bison.warn"
+    },
+    "attack": {
+      "animation": "attack",
+      "ticks": 20,
+      "hits_at": 10,
+      "reach": 1.1,
+      "rest": 35,
+      "sound": "epos:entity.bison.warn"
+    }
+  },
+  "acts": {
+    "fight_back": {
+      "type": "epos:fight_back",
+      "for": 300,
+      "herd_within": 12
+    },
+    "warn": {
+      "type": "epos:wary",
+      "priority": 1,
+      "within": 5,
+      "sneaking_within": 2.5,
+      "move": "paw",
+      "then": "attack",
+      "for": 160,
+      "every": 200
+    },
+    "attack": {
+      "type": "epos:attack",
+      "priority": 2,
+      "moves": [
+        "attack"
+      ],
+      "speed": 1.7
+    },
+    "herd": {
+      "type": "epos:herd",
+      "priority": 4,
+      "within": 32,
+      "apart": 9
+    },
+    "look_at_players": {
+      "type": "epos:look_at_players",
+      "priority": 7,
+      "within": 10
+    }
+  },
+  "sounds": {
+    "ambient": "epos:entity.bison.ambient",
+    "hurt": "epos:entity.bison.hurt",
+    "death": "epos:entity.bison.death"
+  }
+}

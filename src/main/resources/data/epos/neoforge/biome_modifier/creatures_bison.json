@@ -1,0 +1,12 @@
+{
+  "type": "epos:add_creatures",
+  "biomes": "#epos:lives/bison",
+  "creatures": [
+    {
+      "creature": "epos:bison",
+      "weight": 4,
+      "min": 3,
+      "max": 6
+    }
+  ]
+}

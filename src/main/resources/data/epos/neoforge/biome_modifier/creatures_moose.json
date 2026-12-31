@@ -1,0 +1,12 @@
+{
+  "type": "epos:add_creatures",
+  "biomes": "#epos:lives/moose",
+  "creatures": [
+    {
+      "creature": "epos:moose",
+      "weight": 3,
+      "min": 1,
+      "max": 2
+    }
+  ]
+}

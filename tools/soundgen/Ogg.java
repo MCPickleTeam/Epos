@@ -436,8 +436,9 @@ final class Ogg {
     private static byte[] comment() {
         Bits bits = new Bits();
         bits.name(3);
-        bits.put(3, 32);
-        for (char c : "epos".toCharArray()) {
+        String maker = "epos";
+        bits.put(maker.length(), 32);
+        for (char c : maker.toCharArray()) {
             bits.put(c, 8);
         }
         bits.put(0, 32);

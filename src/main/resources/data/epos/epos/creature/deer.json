@@ -1,0 +1,55 @@
+{
+  "parent": "epos:grazer",
+  "size": {
+    "width": 0.9,
+    "height": 1.7,
+    "eyes": 1.8
+  },
+  "attributes": {
+    "minecraft:max_health": 16,
+    "minecraft:movement_speed": 0.25,
+    "minecraft:safe_fall_distance": 6
+  },
+  "calls_every": 900,
+  "acts": {
+    "flee": {
+      "type": "epos:flee",
+      "priority": 1,
+      "for": 200,
+      "speed": 1.8,
+      "herd_within": 20
+    },
+    "wary": {
+      "type": "epos:wary",
+      "priority": 2,
+      "who": [
+        "minecraft:player",
+        "epos:person",
+        "epos:blindling"
+      ],
+      "within": 14,
+      "sneaking_within": 5,
+      "then": "flee",
+      "for": 120,
+      "every": 20,
+      "herd_within": 20,
+      "sound": "epos:entity.deer.warn"
+    },
+    "herd": {
+      "type": "epos:herd",
+      "priority": 4,
+      "within": 32,
+      "apart": 7
+    },
+    "graze": {
+      "type": "epos:graze",
+      "priority": 5,
+      "chance": 0.01
+    }
+  },
+  "sounds": {
+    "ambient": "epos:entity.deer.ambient",
+    "hurt": "epos:entity.deer.hurt",
+    "death": "epos:entity.deer.death"
+  }
+}

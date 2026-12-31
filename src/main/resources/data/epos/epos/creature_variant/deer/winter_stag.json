@@ -1,0 +1,15 @@
+{
+  "creature": "epos:deer",
+  "texture": "epos:entity/deer_winter",
+  "climates": [
+    {
+      "temperature": {
+        "max": 0.3
+      }
+    }
+  ],
+  "priority": 1,
+  "sounds": {
+    "ambient": "epos:entity.deer.roar"
+  }
+}

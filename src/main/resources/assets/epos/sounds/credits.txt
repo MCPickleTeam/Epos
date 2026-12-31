@@ -18,7 +18,7 @@ Attribution NonCommercial 4.0, https://creativecommons.org/licenses/by-nc/4.0/ (
 
 The files made from the Attribution and Attribution NonCommercial recordings keep those licenses.
 
-The moose and the rearer are cut from these recordings on freesound.org. All are CC0.
+The moose, the rearer, the bison and the deer are cut from these recordings on freesound.org. All are CC0.
 Moose:
   Moose_Elk.mp3 by gleith, https://freesound.org/s/486554/ (also the rearer's warn1)
   Bellowing deer by IchBinChrist, https://freesound.org/s/407631/
@@ -27,3 +27,5 @@ Rearer:
   Deer Meewing 01.wav by msantoro11, https://freesound.org/s/351113/
   barkingroedeer.wav by raoul_slayer, https://freesound.org/s/203593/
   elk.1.wav by lwdickens, https://freesound.org/s/263489/
+Bison: the bellowing deer and the deer snort above.
+Red deer: the bellowing deer, the deer meewing and the barking roe deer above.

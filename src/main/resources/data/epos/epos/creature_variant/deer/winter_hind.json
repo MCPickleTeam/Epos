@@ -1,0 +1,21 @@
+{
+  "creature": "epos:deer",
+  "texture": "epos:entity/deer_winter",
+  "climates": [
+    {
+      "temperature": {
+        "max": 0.3
+      }
+    }
+  ],
+  "priority": 1,
+  "weight": 2,
+  "hides": [
+    "antler_l",
+    "antler_r"
+  ],
+  "attributes": {
+    "minecraft:scale": 0.88,
+    "minecraft:max_health": 12
+  }
+}

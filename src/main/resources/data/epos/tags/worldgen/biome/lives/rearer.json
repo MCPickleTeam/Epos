@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "epos:chimeras_forest",
+      "required": false
+    },
+    {
+      "id": "epos:coutze_wilds",
+      "required": false
+    },
+    {
+      "id": "epos:dareolant",
+      "required": false
+    },
+    {
+      "id": "epos:rovenolth_forest",
+      "required": false
+    },
+    {
+      "id": "epos:rovenolth_plains",
+      "required": false
+    },
+    {
+      "id": "epos:terrumbra_wilds",
+      "required": false
+    }
+  ]
+}

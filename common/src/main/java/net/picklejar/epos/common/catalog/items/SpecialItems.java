@@ -26,6 +26,10 @@ public final class SpecialItems {
                 .name("en_us", "Woollen Cloth").name("uk_ua", "Сукно")),
         RAW_HIDE(ItemEntry.builder("raw_hide").tab(CatalogTabs.MATERIALS_EPOS)
                 .name("en_us", "Raw Hide").name("uk_ua", "Сира шкура")),
+        VENISON(ItemEntry.builder("venison").factory("epos:food", "3 0.3").tab(CatalogTabs.MATERIALS_EPOS)
+                .name("en_us", "Raw Venison").name("uk_ua", "Сира оленина")),
+        COOKED_VENISON(ItemEntry.builder("cooked_venison").factory("epos:food", "8 0.8").tab(CatalogTabs.MATERIALS_EPOS)
+                .name("en_us", "Venison Steak").name("uk_ua", "Смажена оленина")),
         SCRAPED_HIDE(ItemEntry.builder("scraped_hide").tab(CatalogTabs.MATERIALS_EPOS)
                 .name("en_us", "Scraped Hide").name("uk_ua", "Вишкрябана шкура")),
         STRAW_SHEAF(ItemEntry.builder("straw_sheaf").tab(CatalogTabs.MATERIALS_EPOS)
@@ -51,6 +55,12 @@ public final class SpecialItems {
                 .name("en_us", "Moose Spawn Egg").name("uk_ua", "Яйце виклику лося")),
         REARER_SPAWN_EGG(ItemEntry.builder("rearer_spawn_egg").factory("epos:spawn_egg", "epos:rearer").tab(CatalogTabs.CREATURES_EPOS)
                 .name("en_us", "Rearer Spawn Egg").name("uk_ua", "Яйце виклику дибуна")),
+        BISON_SPAWN_EGG(ItemEntry.builder("bison_spawn_egg").factory("epos:spawn_egg", "epos:bison").tab(CatalogTabs.CREATURES_EPOS)
+                .name("en_us", "Bison Spawn Egg").name("uk_ua", "Яйце виклику зубра")),
+        DEER_SPAWN_EGG(ItemEntry.builder("deer_spawn_egg").factory("epos:spawn_egg", "epos:deer").tab(CatalogTabs.CREATURES_EPOS)
+                .name("en_us", "Red Deer Spawn Egg").name("uk_ua", "Яйце виклику оленя")),
+        CREATURE_SPAWN_EGG(ItemEntry.builder("creature_spawn_egg").factory("epos:creature_egg")
+                .name("en_us", "Creature Spawn Egg").name("uk_ua", "Яйце виклику істоти")),
         TONGS(ItemEntry.builder("tongs").factory("epos:tongs").stack(1).durability(400).ownItemModel()
                 .tab(CatalogTabs.WEAPONS_EPOS)
                 .name("en_us", "Tongs").name("uk_ua", "Ковальські кліщі")),

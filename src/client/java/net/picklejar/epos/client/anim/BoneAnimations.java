@@ -101,6 +101,11 @@ public final class BoneAnimations {
         return animations.get(name);
     }
 
+    public static Animation get(Identifier set, String name) {
+        String key = set.getPath() + "_" + name;
+        return get(set.getNamespace().equals(Epos.MODID) ? key : set.getNamespace() + ":" + key);
+    }
+
     private static Map<String, Animation> load() {
         Map<String, Animation> loaded = new HashMap<>();
          Map<Identifier, Resource> files = new HashMap<>(Minecraft.getInstance().getResourceManager()
@@ -108,13 +113,14 @@ public final class BoneAnimations {
         files.putAll(Minecraft.getInstance().getResourceManager()
                 .listResources("mob_animations", id -> id.getPath().endsWith(".json")));
         for (Map.Entry<Identifier, Resource> file : files.entrySet()) {
-            if (!file.getKey().getNamespace().equals(Epos.MODID)) {
+            boolean own = file.getKey().getNamespace().equals(Epos.MODID);
+            if (!own && file.getKey().getPath().startsWith("player_animations")) {
                 continue;
             }
             try (Reader reader = file.getValue().openAsReader()) {
                 JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
                 for (Map.Entry<String, JsonElement> entry : root.getAsJsonObject("animations").entrySet()) {
-                    loaded.put(entry.getKey(), read(entry.getValue().getAsJsonObject()));
+                    loaded.put(own ? entry.getKey() : file.getKey().getNamespace() + ":" + entry.getKey(), read(entry.getValue().getAsJsonObject()));
                 }
             } catch (Exception exception) {
                 LOGGER.warn("Could not read animations {}: {}", file.getKey(), exception.toString());

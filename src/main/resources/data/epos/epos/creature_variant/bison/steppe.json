@@ -1,0 +1,15 @@
+{
+  "creature": "epos:bison",
+  "texture": "epos:entity/bison_steppe",
+  "climates": [
+    {
+      "temperature": {
+        "min": 0.45
+      },
+      "downfall": {
+        "max": 0.42
+      }
+    }
+  ],
+  "priority": 1
+}

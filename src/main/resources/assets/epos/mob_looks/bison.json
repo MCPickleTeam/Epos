@@ -1,0 +1,7 @@
+{
+  "model": "epos:bison",
+  "texture": "epos:entity/bison",
+  "shadow": 0.95,
+  "walk_step": 1.5,
+  "run_step": 2.9
+}

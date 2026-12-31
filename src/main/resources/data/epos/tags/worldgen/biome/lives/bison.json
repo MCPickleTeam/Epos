@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "epos:antoie_alt_meadows",
+      "required": false
+    },
+    {
+      "id": "epos:antoie_alt_steppe",
+      "required": false
+    },
+    {
+      "id": "epos:antoiedu_lan_hills",
+      "required": false
+    },
+    {
+      "id": "epos:antoiedu_lan_steppe",
+      "required": false
+    },
+    {
+      "id": "epos:antois_wild_lands_steppe",
+      "required": false
+    },
+    {
+      "id": "epos:kamerlan_forest",
+      "required": false
+    },
+    {
+      "id": "epos:north_rivudon_steppe",
+      "required": false
+    },
+    {
+      "id": "epos:pughan_khaz_steppes",
+      "required": false
+    },
+    {
+      "id": "epos:south_rivudon_steppe",
+      "required": false
+    },
+    {
+      "id": "epos:ternus_forest_steppe",
+      "required": false
+    },
+    {
+      "id": "epos:ternus_oak_forest",
+      "required": false
+    },
+    {
+      "id": "epos:ternus_ravines",
+      "required": false
+    },
+    {
+      "id": "epos:ternus_steppe",
+      "required": false
+    }
+  ]
+}

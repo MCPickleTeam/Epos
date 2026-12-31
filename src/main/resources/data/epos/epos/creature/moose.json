@@ -1,0 +1,49 @@
+{
+  "parent": "epos:grazer",
+  "size": {
+    "width": 1.4,
+    "height": 2.3,
+    "eyes": 2.3
+  },
+  "attributes": {
+    "minecraft:max_health": 40,
+    "minecraft:attack_damage": 8,
+    "minecraft:attack_knockback": 1.3,
+    "minecraft:knockback_resistance": 0.6,
+    "minecraft:movement_speed": 0.2
+  },
+  "sounds": {
+    "ambient": "epos:entity.moose.ambient",
+    "hurt": "epos:entity.moose.hurt",
+    "death": "epos:entity.moose.death"
+  },
+  "calls_every": 600,
+  "moves": {
+    "attack": {
+      "animation": "attack",
+      "ticks": 20,
+      "hits_at": 10,
+      "reach": 1.1,
+      "sound": "epos:entity.moose.warn"
+    }
+  },
+  "acts": {
+    "fight_back": {
+      "type": "epos:fight_back",
+      "for": 240
+    },
+    "attack": {
+      "type": "epos:attack",
+      "priority": 2,
+      "moves": [
+        "attack"
+      ],
+      "speed": 1.6
+    },
+    "look_at_players": {
+      "type": "epos:look_at_players",
+      "priority": 7,
+      "within": 10
+    }
+  }
+}

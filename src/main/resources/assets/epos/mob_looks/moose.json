@@ -1,0 +1,7 @@
+{
+  "model": "epos:moose",
+  "texture": "epos:entity/moose",
+  "shadow": 0.9,
+  "walk_step": 1.8,
+  "run_step": 3.4
+}

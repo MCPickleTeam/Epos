@@ -23,6 +23,42 @@
     "subtitle": "subtitles.epos.moose.death",
     "sounds": ["epos:entity/moose/death1", "epos:entity/moose/death2"]
   },
+  "entity.bison.ambient": {
+    "subtitle": "subtitles.epos.bison.ambient",
+    "sounds": ["epos:entity/bison/grunt1", "epos:entity/bison/grunt2", "epos:entity/bison/grunt3", "epos:entity/bison/grunt4"]
+  },
+  "entity.bison.warn": {
+    "subtitle": "subtitles.epos.bison.warn",
+    "sounds": ["epos:entity/bison/snort1", "epos:entity/bison/snort2", "epos:entity/bison/snort3"]
+  },
+  "entity.bison.hurt": {
+    "subtitle": "subtitles.epos.bison.hurt",
+    "sounds": ["epos:entity/bison/hurt1", "epos:entity/bison/hurt2"]
+  },
+  "entity.bison.death": {
+    "subtitle": "subtitles.epos.bison.death",
+    "sounds": ["epos:entity/bison/death1"]
+  },
+  "entity.deer.ambient": {
+    "subtitle": "subtitles.epos.deer.ambient",
+    "sounds": ["epos:entity/deer/mew1", "epos:entity/deer/mew2", "epos:entity/deer/mew3", "epos:entity/deer/mew4"]
+  },
+  "entity.deer.roar": {
+    "subtitle": "subtitles.epos.deer.roar",
+    "sounds": ["epos:entity/deer/roar1", "epos:entity/deer/roar2", "epos:entity/deer/roar3"]
+  },
+  "entity.deer.warn": {
+    "subtitle": "subtitles.epos.deer.warn",
+    "sounds": ["epos:entity/deer/bark1", "epos:entity/deer/bark2", "epos:entity/deer/bark3"]
+  },
+  "entity.deer.hurt": {
+    "subtitle": "subtitles.epos.deer.hurt",
+    "sounds": ["epos:entity/deer/hurt1", "epos:entity/deer/hurt2"]
+  },
+  "entity.deer.death": {
+    "subtitle": "subtitles.epos.deer.death",
+    "sounds": ["epos:entity/deer/death1"]
+  },
   "entity.rearer.ambient": {
     "subtitle": "subtitles.epos.rearer.ambient",
     "sounds": ["epos:entity/rearer/bleat1", "epos:entity/rearer/bleat2", "epos:entity/rearer/bleat3", "epos:entity/rearer/bleat4", "epos:entity/rearer/bleat5"]

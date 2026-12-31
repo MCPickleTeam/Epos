@@ -1,0 +1,13 @@
+{
+  "creature": "epos:deer",
+  "texture": "epos:entity/deer",
+  "weight": 2,
+  "hides": [
+    "antler_l",
+    "antler_r"
+  ],
+  "attributes": {
+    "minecraft:scale": 0.88,
+    "minecraft:max_health": 12
+  }
+}

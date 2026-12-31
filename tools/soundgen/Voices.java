@@ -131,9 +131,47 @@ public final class Voices {
         write("entity/rearer/death2", Blend.mix(Blend.bend(cut(bark, 15.32, 16.1), 0.7, 0.5), Blend.bend(cut(mew, 6.42, 7.05), 0.7, 0.4), 0.3, 0.8), 0.85);
     }
 
+    private void bison() throws IOException {
+        double[] roar = recording("hoofed_recordings", "407631");
+        double[] woods = Blend.low(Blend.clean(above(recording("hoofed_recordings", "816601"), 400), 1, 2), 4000);
+        double[][] grunts = {{1.4, 2.0}, {10.65, 11.2}, {11.42, 12.0}, {13.15, 13.7}};
+        for (int i = 0; i < grunts.length; i++) {
+            write("entity/bison/grunt" + (i + 1), Blend.low(Blend.bend(cut(roar, grunts[i][0], grunts[i][1]), 0.46, 0.5, 0.42), 1800), 0.65);
+        }
+        write("entity/bison/snort1", Blend.bend(cut(woods, 40.68, 41.35), 0.46, 0.4), 0.9);
+        write("entity/bison/snort2", Blend.bend(cut(woods, 44.14, 44.8), 0.44, 0.4), 0.9);
+        write("entity/bison/snort3", Blend.bend(cut(woods, 52.68, 53.2), 0.42, 0.37), 0.9);
+        write("entity/bison/hurt1", Blend.low(Blend.bend(cut(roar, 12.2, 12.75), 0.55, 0.62, 0.5), 2600), 0.9);
+        write("entity/bison/hurt2", Blend.low(Blend.bend(cut(roar, 13.15, 13.65), 0.56, 0.6, 0.5), 2600), 0.9);
+        write("entity/bison/death1", Blend.low(Blend.bend(cut(roar, 1.4, 2.35), 0.52, 0.46, 0.34), 2200), 0.9);
+    }
+
+    private void deer() throws IOException {
+        double[] mew = Blend.high(recording("hoofed_recordings", "351113"), 220);
+        double[] bark = Blend.clean(Blend.low(Arrays.copyOfRange(above(recording("hoofed_recordings", "203593"), 650), 2 * RATE, 25 * RATE), 7000), 1, 2);
+        double[] roar = recording("hoofed_recordings", "407631");
+        double[][] mews = {{4.42, 5.0}, {6.42, 7.05}, {7.5, 8.15}, {11.75, 12.35}};
+        for (int i = 0; i < mews.length; i++) {
+            write("entity/deer/mew" + (i + 1), cut(mew, mews[i][0], mews[i][1]), 0.5);
+        }
+        double[][] barks = {{1.1, 1.7}, {6.0, 6.6}, {9.52, 10.1}};
+        for (int i = 0; i < barks.length; i++) {
+            write("entity/deer/bark" + (i + 1), Blend.bend(cut(bark, barks[i][0], barks[i][1]), 0.9, 0.86), 0.85);
+        }
+        double[][] roars = {{1.4, 2.35}, {10.65, 12.12}, {12.2, 13.8}};
+        for (int i = 0; i < roars.length; i++) {
+            write("entity/deer/roar" + (i + 1), cut(roar, roars[i][0], roars[i][1]), 0.75);
+        }
+        write("entity/deer/hurt1", Blend.bend(cut(bark, 15.32, 15.95), 1.05, 1.15, 0.95), 0.85);
+        write("entity/deer/hurt2", Blend.bend(cut(bark, 17.6, 18.2), 1.05, 1.12, 0.92), 0.85);
+        write("entity/deer/death1", Blend.stretch(Blend.bend(cut(mew, 14.52, 15.35), 1, 0.9, 0.6), 1.3), 0.8);
+    }
+
     public static void main(String[] args) throws IOException {
         Voices voices = new Voices(Path.of(args[0]), Path.of(args[1]));
         voices.moose();
         voices.rearer();
+        voices.bison();
+        voices.deer();
     }
 }

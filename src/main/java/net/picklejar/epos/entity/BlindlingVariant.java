@@ -32,12 +32,12 @@ public record BlindlingVariant(Identifier texture, List<Climate> climates, Optio
     ).apply(instance, BlindlingVariant::new));
 
     public record Climate(MinMaxBounds.Doubles temperature, MinMaxBounds.Doubles downfall) {
-        private static final Codec<Climate> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<Climate> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 MinMaxBounds.Doubles.CODEC.optionalFieldOf("temperature", MinMaxBounds.Doubles.ANY).forGetter(Climate::temperature),
                 MinMaxBounds.Doubles.CODEC.optionalFieldOf("downfall", MinMaxBounds.Doubles.ANY).forGetter(Climate::downfall)
         ).apply(instance, Climate::new));
 
-        private boolean suits(Biome biome) {
+        public boolean suits(Biome biome) {
             Biome.ClimateSettings climate = biome.getModifiedClimateSettings();
             return temperature.matches(climate.temperature()) && downfall.matches(climate.downfall());
         }

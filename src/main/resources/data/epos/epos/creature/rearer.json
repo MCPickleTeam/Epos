@@ -1,0 +1,70 @@
+{
+  "parent": "epos:grazer",
+  "size": {
+    "width": 1.1,
+    "height": 2,
+    "eyes": 2
+  },
+  "attributes": {
+    "minecraft:max_health": 24,
+    "minecraft:attack_damage": 6,
+    "minecraft:attack_knockback": 1.6,
+    "minecraft:movement_speed": 0.24,
+    "minecraft:safe_fall_distance": 6
+  },
+  "sounds": {
+    "ambient": "epos:entity.rearer.ambient",
+    "hurt": "epos:entity.rearer.hurt",
+    "death": "epos:entity.rearer.death"
+  },
+  "calls_every": 500,
+  "moves": {
+    "rear": {
+      "animation": "rear",
+      "ticks": 64,
+      "sound": "epos:entity.rearer.warn"
+    },
+    "kick": {
+      "animation": "kick",
+      "ticks": 38,
+      "hits_at": 19,
+      "reach": 2.1
+    }
+  },
+  "acts": {
+    "flee": {
+      "type": "epos:flee",
+      "priority": 1,
+      "for": 160,
+      "speed": 1.7,
+      "herd_within": 16,
+      "kick": "kick",
+      "kick_within": 1.8
+    },
+    "warn": {
+      "type": "epos:wary",
+      "priority": 2,
+      "who": [
+        "minecraft:player",
+        "epos:person",
+        "epos:blindling"
+      ],
+      "within": 6,
+      "move": "rear",
+      "then": "flee",
+      "for": 160,
+      "every": 300
+    },
+    "herd": {
+      "type": "epos:herd",
+      "priority": 4,
+      "within": 24,
+      "apart": 8
+    },
+    "graze": {
+      "type": "epos:graze",
+      "priority": 5,
+      "chance": 0.008
+    }
+  }
+}

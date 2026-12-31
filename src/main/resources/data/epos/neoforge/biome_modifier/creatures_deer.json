@@ -1,0 +1,12 @@
+{
+  "type": "epos:add_creatures",
+  "biomes": "#epos:lives/deer",
+  "creatures": [
+    {
+      "creature": "epos:deer",
+      "weight": 6,
+      "min": 3,
+      "max": 6
+    }
+  ]
+}

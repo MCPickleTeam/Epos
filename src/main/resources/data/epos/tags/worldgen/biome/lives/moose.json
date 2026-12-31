@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "epos:baron_lanat_bog",
+      "required": false
+    },
+    {
+      "id": "epos:baron_lanat_pinewoods",
+      "required": false
+    },
+    {
+      "id": "epos:baron_lanat_ponds",
+      "required": false
+    },
+    {
+      "id": "epos:crag_forest",
+      "required": false
+    },
+    {
+      "id": "epos:garnnoir_lan_larch_forest",
+      "required": false
+    },
+    {
+      "id": "epos:garnnoir_lan_shores",
+      "required": false
+    },
+    {
+      "id": "epos:hautar_cold_swamps",
+      "required": false
+    },
+    {
+      "id": "epos:hautar_cold_swamps_upland",
+      "required": false
+    },
+    {
+      "id": "epos:kingdom_moremia_ponds",
+      "required": false
+    },
+    {
+      "id": "epos:lantar_swamp",
+      "required": false
+    },
+    {
+      "id": "epos:lantar_swamp_upland",
+      "required": false
+    },
+    {
+      "id": "epos:ottorlan_pinewoods",
+      "required": false
+    },
+    {
+      "id": "epos:rovenolth_larch_forest",
+      "required": false
+    },
+    {
+      "id": "epos:rovenolth_shores",
+      "required": false
+    },
+    {
+      "id": "epos:vilh_wilds",
+      "required": false
+    },
+    {
+      "id": "epos:vilh_wilds_larch_forest",
+      "required": false
+    }
+  ]
+}

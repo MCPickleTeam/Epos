@@ -1,0 +1,12 @@
+{
+  "creature": "epos:bison",
+  "texture": "epos:entity/bison_dark",
+  "climates": [
+    {
+      "temperature": {
+        "max": 0.3
+      }
+    }
+  ],
+  "priority": 1
+}
