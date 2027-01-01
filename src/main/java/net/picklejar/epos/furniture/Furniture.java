@@ -38,6 +38,9 @@ public final class Furniture {
         BlockFactories.register("epos:stool", (entry, properties) -> new SeatBlock(properties, false));
         BlockFactories.register("epos:bench", (entry, properties) -> new BenchBlock(properties));
         Seat.register();
+        for (FettersBlock.Kind kind : FettersBlock.Kind.values()) {
+            BlockFactories.register("epos:" + kind.id(), (entry, properties) -> new FettersBlock(kind, properties));
+        }
         BlockFactories.register("epos:straw_bed", (entry, properties) -> new StrawBedBlock(properties));
         BlockFactories.register("epos:dirt_slab", (entry, properties) -> new DirtSlabBlock(properties));
         BlockFactories.register("epos:dirt_path_slab", (entry, properties) -> new PathSlabBlock(properties));
@@ -47,6 +50,7 @@ public final class Furniture {
         BlockFactories.register("epos:brick_chimney", (entry, properties) -> new ChimneyBlock(properties, 16.0));
         BlockFactories.register("epos:daub", (entry, properties) -> new DaubBlock(properties));
         SignItem.register(modEventBus);
+        GearLoot.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         modEventBus.addListener(EventPriority.LOWEST, (ModifyDefaultComponentsEvent event) -> {
             int size = Math.clamp(ModConfigs.getInstall().getBlockStackSize(), 1, 99);

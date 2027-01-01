@@ -1,0 +1,15 @@
+{
+  "parent": "epos:resident",
+  "acts": {
+    "work": {
+      "type": "epos:work",
+      "priority": 5,
+      "blocks": [
+        "epos:fiber_rack",
+        "epos:vat"
+      ],
+      "stroke": 30,
+      "sound": "minecraft:item.brush.brushing.generic"
+    }
+  }
+}

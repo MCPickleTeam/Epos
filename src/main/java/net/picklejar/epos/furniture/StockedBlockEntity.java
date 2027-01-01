@@ -3,6 +3,7 @@ package net.picklejar.epos.furniture;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -14,14 +15,15 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import net.picklejar.epos.entity.Theft;
 import org.jspecify.annotations.Nullable;
 
 public abstract class StockedBlockEntity extends BlockEntity {
     private @Nullable ResourceKey<LootTable> stock;
     private long seed;
+    private @Nullable Identifier land;
 
     protected StockedBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -29,9 +31,12 @@ public abstract class StockedBlockEntity extends BlockEntity {
 
     protected abstract void fill(List<ItemStack> items, RandomSource random);
 
-    public void stock(ResourceKey<LootTable> table, long seed) {
+    public abstract List<ItemStack> holds();
+
+    public void stock(ResourceKey<LootTable> table, long seed, Identifier land) {
         this.stock = table;
         this.seed = seed;
+        this.land = land;
     }
 
     @Override
@@ -40,8 +45,10 @@ public abstract class StockedBlockEntity extends BlockEntity {
         if (stock != null && level instanceof ServerLevel server) {
             LootTable table = server.getServer().reloadableRegistries().getLootTable(stock);
             stock = null;
-            fill(table.getRandomItems(new LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
-                    .create(LootContextParamSets.CHEST), seed), RandomSource.create(seed));
+            List<ItemStack> items = table.getRandomItems(new LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
+                    .withOptionalParameter(GearLoot.LAND, land).create(GearLoot.HOUSE), seed);
+            items.forEach(Theft::own);
+            fill(items, RandomSource.create(seed));
         }
     }
 
@@ -50,6 +57,7 @@ public abstract class StockedBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         stock = input.read("Stock", ResourceKey.codec(Registries.LOOT_TABLE)).orElse(null);
         seed = input.getLongOr("StockSeed", 0L);
+        land = input.read("StockLand", Identifier.CODEC).orElse(null);
     }
 
     @Override
@@ -58,6 +66,7 @@ public abstract class StockedBlockEntity extends BlockEntity {
         if (stock != null) {
             output.store("Stock", ResourceKey.codec(Registries.LOOT_TABLE), stock);
             output.putLong("StockSeed", seed);
+            output.storeNullable("StockLand", Identifier.CODEC, land);
         }
     }
 }

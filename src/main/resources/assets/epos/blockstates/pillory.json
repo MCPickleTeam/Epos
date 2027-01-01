@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "epos:block/pillory"
+  },
+  "facing=east": {
+   "model": "epos:block/pillory",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "epos:block/pillory",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "epos:block/pillory",
+   "y": 270
+  }
+ }
+}

@@ -29,6 +29,7 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
+import net.picklejar.epos.entity.Theft;
 
 public class ShelfBlockEntity extends StockedBlockEntity {
     public static final int LAYER = 16;
@@ -55,6 +56,11 @@ public class ShelfBlockEntity extends StockedBlockEntity {
         for (int i = 0; i < placedAt.length; i++) {
             cells.add(new ArrayList<>());
         }
+    }
+
+    @Override
+    public List<ItemStack> holds() {
+        return cells.stream().flatMap(List::stream).toList();
     }
 
     public List<ItemStack> cell(int cell) {
@@ -138,6 +144,11 @@ public class ShelfBlockEntity extends StockedBlockEntity {
         return place.facing(getBlockState());
     }
 
+    public ItemStack aimed(BlockHitResult hit) {
+        int at = cellAt(hit);
+        return at < 0 || at >= cells.size() || cells.get(at).isEmpty() ? ItemStack.EMPTY : cells.get(at).getLast();
+    }
+
     private int cellAt(BlockHitResult hit) {
         return layout().cellAt(facing(), hit.getLocation().x - worldPosition.getX(), hit.getLocation().y - worldPosition.getY(),
                 hit.getLocation().z - worldPosition.getZ());
@@ -158,7 +169,7 @@ public class ShelfBlockEntity extends StockedBlockEntity {
 
     static InteractionResult take(Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ShelfBlockEntity shelf) {
-            ItemStack taken = shelf.take(shelf.cellAt(hit));
+            ItemStack taken = Theft.taken(player, shelf.take(shelf.cellAt(hit)));
             if (!taken.isEmpty()) {
                 player.getInventory().placeItemBackInInventory(taken);
                 level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.5F, 1.4F);
@@ -276,7 +287,7 @@ public class ShelfBlockEntity extends StockedBlockEntity {
         if (level != null) {
             for (List<ItemStack> pile : cells) {
                 for (ItemStack stack : pile) {
-                    Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
+                    Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), Theft.free(stack));
                 }
             }
         }

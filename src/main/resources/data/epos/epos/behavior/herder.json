@@ -1,0 +1,15 @@
+{
+  "parent": "epos:resident",
+  "acts": {
+    "work": {
+      "type": "epos:work",
+      "priority": 5,
+      "blocks": [
+        "minecraft:hay_block"
+      ],
+      "within": 24,
+      "stroke": 35,
+      "sound": "minecraft:block.grass.hit"
+    }
+  }
+}

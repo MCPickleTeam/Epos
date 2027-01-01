@@ -1,5 +1,7 @@
 package net.picklejar.epos.client;
 
+import net.picklejar.epos.entity.Captivity;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -28,7 +30,7 @@ public final class CombatRose {
     private static boolean ready;
 
     public static boolean inFight() {
-        return LockOn.active() || ready;
+        return (LockOn.active() || ready) && !(Minecraft.getInstance().player instanceof LocalPlayer player && Captivity.bound(player));
     }
 
     public static boolean ready() {

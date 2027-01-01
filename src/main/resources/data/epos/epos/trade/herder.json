@@ -1,0 +1,53 @@
+{
+  "purse_min": 8,
+  "purse_max": 28,
+  "sells": [
+    {
+      "item": "minecraft:white_wool",
+      "price": 7,
+      "stock": 5
+    },
+    {
+      "item": "minecraft:brown_wool",
+      "price": 7,
+      "stock": 2,
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:milk_bucket",
+      "price": 50,
+      "stock": 1,
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:mutton",
+      "price": 6,
+      "stock": 2,
+      "chance": 0.5
+    },
+    {
+      "item": "epos:raw_hide",
+      "price": 9,
+      "stock": 1,
+      "chance": 0.4
+    }
+  ],
+  "buys": [
+    {
+      "items": "minecraft:hay_block",
+      "price": 5,
+      "limit": 3
+    },
+    {
+      "items": "epos:salt_shard",
+      "price": 3,
+      "count": 2,
+      "limit": 3
+    },
+    {
+      "items": "minecraft:shears",
+      "price": 12,
+      "limit": 1
+    }
+  ]
+}

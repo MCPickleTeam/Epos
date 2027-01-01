@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "epos:block/shackles"
+  },
+  "facing=east": {
+   "model": "epos:block/shackles",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "epos:block/shackles",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "epos:block/shackles",
+   "y": 270
+  }
+ }
+}

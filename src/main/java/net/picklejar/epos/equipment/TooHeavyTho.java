@@ -43,12 +43,16 @@ public final class TooHeavyTho {
 
     public static volatile Preset preset = Preset.STANDARD;
 
+    public static boolean limited() {
+        return Features.on(Features.Feature.CARRYING);
+    }
+
     public static int hands() {
-        return Features.on(Features.Feature.CARRYING) ? preset.hands : Inventory.SELECTION_SIZE;
+        return limited() ? preset.hands : Inventory.SELECTION_SIZE;
     }
 
     public static int mainPlaces(Player player) {
-        if (!Features.on(Features.Feature.CARRYING)) {
+        if (!limited()) {
             return BAG_END - BAG_START;
         }
         return Math.min(BAG_END - BAG_START, preset.base + bagPlaces(player));

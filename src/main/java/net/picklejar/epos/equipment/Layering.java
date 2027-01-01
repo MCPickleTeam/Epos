@@ -1,6 +1,7 @@
 package net.picklejar.epos.equipment;
 
 import java.util.List;
+import java.util.function.Function;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,16 +51,17 @@ public final class Layering {
     }
 
     public static EquipmentSlotKind wornOver(Player player, EquipmentSlotKind kind) {
-        if (player == null) {
-            return null;
-        }
+        return player == null ? null : wornOver(one -> Wounds.worn(player, one), kind);
+    }
+
+    public static EquipmentSlotKind wornOver(Function<EquipmentSlotKind, ItemStack> worn, EquipmentSlotKind kind) {
         for (EquipmentSlotKind over : EquipmentSlotKind.values()) {
-            ItemStack stack = Wounds.worn(player, over);
+            ItemStack stack = worn.apply(over);
             List<EquipmentSlotKind> bases = basesFor(over, stack);
             if (stack.isEmpty() || !bases.contains(kind)) {
                 continue;
             }
-            boolean otherBase = bases.stream().anyMatch(base -> base != kind && !Wounds.worn(player, base).isEmpty());
+            boolean otherBase = bases.stream().anyMatch(base -> base != kind && !worn.apply(base).isEmpty());
             if (!otherBase) {
                 return over;
             }

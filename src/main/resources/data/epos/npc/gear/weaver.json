@@ -1,0 +1,54 @@
+{
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:linen_shirt",
+          "weight": 1,
+          "palette": "linen"
+        },
+        {
+          "item": "epos:wool_cotte",
+          "weight": 3,
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "hat",
+      "chance": 0.5,
+      "options": [
+        {
+          "item": "epos:padded_coif",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "gloves",
+      "chance": 0,
+      "options": [
+        {
+          "item": "epos:leather_gloves",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.2,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "item": "minecraft:shears"
+    }
+  ]
+}

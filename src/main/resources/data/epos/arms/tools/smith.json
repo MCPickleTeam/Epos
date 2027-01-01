@@ -1,0 +1,37 @@
+{
+  "kinds": {
+    "hammer": 1
+  },
+  "metals": {
+    "iron": 4,
+    "bronze": 1
+  },
+  "parts": {
+    "handle": {
+      "items": {
+        "epos:short_handle": 1,
+        "minecraft:stick": 2
+      }
+    },
+    "binding": {
+      "items": {
+        "epos:wedge": 2,
+        "epos:iron_nails": 2
+      }
+    },
+    "wrap": {
+      "chance": 0.4,
+      "items": {
+        "minecraft:leather": 1
+      }
+    }
+  },
+  "quality": [
+    30,
+    60
+  ],
+  "worn": [
+    0.1,
+    0.4
+  ]
+}

@@ -39,6 +39,33 @@
     "keep_near_home": {
       "type": "epos:keep_near_home",
       "priority": 5
+    },
+    "report": {
+      "type": "epos:report",
+      "priority": 2
+    },
+    "brawl": {
+      "type": "epos:brawl",
+      "priority": 2
+    },
+    "gawk": {
+      "type": "epos:gawk",
+      "priority": 3
+    },
+    "sleep": {
+      "type": "epos:sleep",
+      "priority": 3
+    },
+    "eat": {
+      "type": "epos:eat",
+      "priority": 4,
+      "foods": [
+        "minecraft:apple",
+        "minecraft:carrot",
+        "minecraft:baked_potato",
+        "minecraft:cooked_mutton",
+        "minecraft:cooked_chicken"
+      ]
     }
   }
 }

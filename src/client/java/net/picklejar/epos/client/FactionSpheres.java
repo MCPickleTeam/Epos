@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -15,6 +16,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.faction.Faction;
+import net.picklejar.epos.faction.FactionLore;
 import net.picklejar.epos.faction.Factions;
 import net.picklejar.epos.map.MapPackInfo;
 
@@ -31,6 +33,7 @@ final class FactionSpheres {
     private static Factions factions = new Factions(Map.of());
     private static CompletableFuture<int[]> painting;
     private static Factions chosen = factions;
+    private static Set<Identifier> seen = Set.of();
     private static Factions inWork;
     private static Factions painted;
 
@@ -56,7 +59,20 @@ final class FactionSpheres {
 
     static Factions chosen() {
         factions();
+        if (!visible().equals(seen)) {
+            choose();
+        }
         return chosen;
+    }
+
+    static Set<Identifier> visible() {
+        var player = Minecraft.getInstance().player;
+        if (player == null) {
+            return Set.of();
+        }
+        boolean all = FullMapScreen.canSurvey() && (player.isCreative() || player.isSpectator());
+        return factions.all().entrySet().stream().filter(entry -> all || FactionLore.knowsBorders(player, entry.getValue().lands()))
+                .map(Map.Entry::getKey).collect(java.util.stream.Collectors.toUnmodifiableSet());
     }
 
     static boolean shows(Identifier id) {
@@ -80,7 +96,8 @@ final class FactionSpheres {
 
     private static void choose() {
         Map<Identifier, Faction> left = new TreeMap<>(factions.all());
-        left.keySet().removeIf(id -> !shows(id));
+        seen = visible();
+        left.keySet().removeIf(id -> !shows(id) || !seen.contains(id));
         chosen = new Factions(left);
     }
 

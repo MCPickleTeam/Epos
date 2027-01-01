@@ -48,7 +48,7 @@
     { "name": "epos:ternus_village", "kind": "large",
       "sign": "epos:village", "abandoned_sign": "epos:abandoned_village", "abandoned": 0.6,
       "empty_house": 0.25, "names": "epos:ternus_village", "radius": 176, "yards": { "type": "minecraft:uniform", "min_inclusive": 12, "max_inclusive": 26 }, "lanes": 3, "most_lanes": 7,
-      "required": [[{ "building": "epos:market" }], [{ "weight": 4 }, { "building": "epos:church" }], [{ "building": "epos:tavern" }], [{ "building": "epos:barracks" }], [{ "building": "epos:village_pond" }], [{ "weight": 2 }, { "building": "epos:pond", "weight": 3 }, { "building": "epos:overgrown_pond", "weight": 2 }]],
+      "required": [[{ "building": "epos:market" }], [ { "weight": 2 }, { "building": "epos:punishment_stage" } ], [{ "weight": 4 }, { "building": "epos:church" }], [{ "building": "epos:tavern" }], [{ "building": "epos:barracks" }], [{ "building": "epos:village_pond" }], [{ "weight": 2 }, { "building": "epos:pond", "weight": 3 }, { "building": "epos:overgrown_pond", "weight": 2 }]],
       "buildings": ["epos:dwelling", "epos:smithy", "epos:weaver", "epos:butcher", "epos:tannery", "epos:merchant", "epos:farmer", "epos:herder",
         "epos:stable", "epos:cowshed", "epos:pigsty", "epos:henhouse"],
       "outlying": [[{ "building": "epos:windmill" }]] },

@@ -1,7 +1,11 @@
 {
   "parent": "epos:peasant",
-  "chases": 40,
+  "chases": 96,
   "acts": {
+    "escort": {
+      "type": "epos:escort",
+      "priority": 0
+    },
     "panic": {
       "type": "epos:nothing",
       "priority": 1

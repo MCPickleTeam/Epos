@@ -99,6 +99,120 @@
           "chance": 0.3
         }
       ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "epos:ternus_heller",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:ternus_groschen",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:moremian_parvus",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:moremian_denar",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:kamerlan_denier",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:kamerlan_gros",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:ottorlan_pfennig",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:ottorlan_thaler",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:graveluhn_rappen",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:graveluhn_batzen",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "epos:imperial_ducat",
+          "weight": 1
+        }
+      ]
     }
   ]
 }

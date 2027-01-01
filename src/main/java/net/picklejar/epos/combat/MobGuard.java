@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.picklejar.epos.entity.Person;
 import net.picklejar.epos.handler.ServerState;
 import net.picklejar.epos.network.SwingS2C;
 
@@ -114,13 +115,16 @@ public final class MobGuard {
                 continue;
             }
             LivingEntity foe = mob.getTarget();
-            if (MobSwing.attackingOther(foe, mob) && mob.distanceTo(foe) < 4.5) {
+            boolean steps = !(mob instanceof Person);
+            if (steps && MobSwing.attackingOther(foe, mob) && mob.distanceTo(foe) < 4.5) {
                 mob.getMoveControl().strafe(-0.2F, (mob.getId() % 2 == 0 ? 0.6F : -0.6F));
-            } else if (Swing.style(mob.getMainHandItem()) == WeaponStats.POLEARM && mob.distanceTo(foe) < 1.8) {
+            } else if (steps && Swing.style(mob.getMainHandItem()) == WeaponStats.POLEARM && mob.distanceTo(foe) < 1.8) {
                 mob.getMoveControl().strafe(-0.6F, 0.0F);
             }
             if (Stamina.catchingBreath(mob)) {
-                mob.getMoveControl().strafe(-0.7F, (mob.getId() % 2 == 0 ? 0.3F : -0.3F));
+                if (steps) {
+                    mob.getMoveControl().strafe(-0.7F, (mob.getId() % 2 == 0 ? 0.3F : -0.3F));
+                }
             } else {
                 MobSwing.reachFor(mob, foe);
             }

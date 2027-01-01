@@ -12,7 +12,8 @@ public record Perk(String id, Skill skill, Kind kind, int rank, int minLevel, St
         LIGHT_FEET, QUICK_REFLEXES, ACROBAT, STEADY_HAND,
         RIPOSTE, IRON_GUARD, EVASION, COMPOSURE, BATTLE_READY,
         DRILL, ECONOMY, POWER, ARMOUR_BREAKER, FLESH_HUNTER, WARD,
-        ARCHERS_EYE, DRAW, BOW_ENDURANCE, LONG_SHOT;
+        ARCHERS_EYE, DRAW, BOW_ENDURANCE, LONG_SHOT,
+        FINAL_OFFER;
 
         public String key() {
             return name().toLowerCase(Locale.ROOT);
@@ -71,6 +72,8 @@ public record Perk(String id, Skill skill, Kind kind, int rank, int minLevel, St
         add(Skill.BOW, Kind.ARCHERS_EYE, 2, 6, "bow.archers_eye_1");
         add(Skill.BOW, Kind.LONG_SHOT, 1, 6, null);
         add(Skill.BOW, Kind.DRAW, 2, 8, "bow.draw_1");
+
+        add(Skill.SPEECH, Kind.FINAL_OFFER, 1, 4, null);
     }
 
     private static void add(Skill skill, Kind kind, int rank, int minLevel, String requires) {

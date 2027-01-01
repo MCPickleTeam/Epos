@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["N N","C C"],"key":{"N":"minecraft:iron_nugget","C":"minecraft:iron_chain"},"result":{"id":"epos:shackles","count":1}}

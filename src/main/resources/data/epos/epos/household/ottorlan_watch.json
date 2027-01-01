@@ -1,5 +1,0 @@
-{
-  "settlements": [ "epos:ottorlan" ],
-  "buildings": [ "epos:barracks", "epos:manor", "epos:ottorlan_barracks" ],
-  "people": [ { "npc": "epos:ottorlan_watchman", "count": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 3 } } ]
-}

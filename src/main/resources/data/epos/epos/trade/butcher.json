@@ -1,0 +1,74 @@
+{
+  "purse_min": 25,
+  "purse_max": 60,
+  "sells": [
+    {
+      "item": "minecraft:beef",
+      "price": 6,
+      "stock": 4
+    },
+    {
+      "item": "minecraft:porkchop",
+      "price": 6,
+      "stock": 4,
+      "chance": 0.8
+    },
+    {
+      "item": "minecraft:mutton",
+      "price": 5,
+      "stock": 4,
+      "chance": 0.8
+    },
+    {
+      "item": "minecraft:chicken",
+      "price": 4,
+      "stock": 4,
+      "chance": 0.8
+    },
+    {
+      "item": "epos:raw_hide",
+      "price": 9,
+      "stock": 2,
+      "chance": 0.6
+    },
+    {
+      "item": "minecraft:bone",
+      "price": 2,
+      "stock": 6,
+      "chance": 0.7
+    },
+    {
+      "item": "epos:venison",
+      "price": 7,
+      "stock": 3,
+      "chance": 0.5,
+      "rank": 1
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "price": 10,
+      "stock": 3,
+      "chance": 0.7,
+      "rank": 1
+    },
+    {
+      "item": "epos:cooked_venison",
+      "price": 13,
+      "stock": 4,
+      "rank": 2
+    }
+  ],
+  "buys": [
+    {
+      "items": "#c:foods/raw_meat",
+      "price": 2,
+      "limit": 10
+    },
+    {
+      "items": "epos:salt_shard",
+      "price": 3,
+      "count": 2,
+      "limit": 4
+    }
+  ]
+}

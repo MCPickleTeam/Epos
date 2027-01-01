@@ -17,7 +17,11 @@ public final class RegionLore {
     }
 
     public static String id(String region) {
-        return PREFIX + region.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_");
+        return PREFIX + slug(region);
+    }
+
+    public static String slug(String region) {
+        return region.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_");
     }
 
     public static boolean isRegion(String id) {

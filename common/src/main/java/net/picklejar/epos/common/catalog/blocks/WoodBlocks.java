@@ -137,7 +137,7 @@ public final class WoodBlocks {
                     .strength(2.0F, 2.0F).mineableWith(MineableTool.AXE).dropSelf().build()));
             String beam = wood.id() + "_beam";
             blocks.add(block(beam, BlockEntry.builder(beam).pillarTextures(beam, beam + "_top").baseBlock("minecraft:oak_log")
-                    .strength(2.0F, 2.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 5).build()));
+                    .strength(2.0F, 2.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 5).blockTag("epos:beams").build()));
             String firewood = wood.id() + "_firewood";
             BlockEntry.Builder split = BlockEntry.builder(firewood).factory("epos:firewood").ownModel().baseBlock("minecraft:oak_log")
                     .strength(0.6F, 1.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20).blockTag("epos:gathered");

@@ -170,7 +170,8 @@ public final class CombatAnimator {
     public static boolean swinging(int entityId) {
         Action action = action(entityId);
         return action != null && (action.kind() == SwingS2C.ATTACK || action.kind() == SwingS2C.COMBO
-                || action.kind() == SwingS2C.EXECUTION || action.kind() == SwingS2C.EXECUTED);
+                || action.kind() == SwingS2C.EXECUTION || action.kind() == SwingS2C.EXECUTED
+                || action.kind() == SwingS2C.FINISH || action.kind() == SwingS2C.FINISHED);
     }
 
     static boolean armed(Player player) {
@@ -274,6 +275,9 @@ public final class CombatAnimator {
         react(model, entityId);
         lean(model, entityId);
         }
+        if (entity instanceof LivingEntity one) {
+            CaptivePose.apply(model, one);
+        }
     }
 
     public static void applyTo(HumanoidModel<?> model, Player player) {
@@ -319,6 +323,8 @@ public final class CombatAnimator {
                         Math.clamp(action.style(), 0, Combos.ALL.size() - 1)).animation();
                 case SwingS2C.EXECUTION -> "execution_base";
                 case SwingS2C.EXECUTED -> "execution_base_hit";
+                case SwingS2C.FINISH -> "finish_downed";
+                case SwingS2C.FINISHED -> "finish_downed_hit";
                 default -> "stunded";
             };
             BoneAnimations.Animation animation = find(name, name.replace("_longsword", ""));

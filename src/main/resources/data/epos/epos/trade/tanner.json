@@ -1,0 +1,87 @@
+{
+  "purse_min": 30,
+  "purse_max": 70,
+  "sells": [
+    {
+      "item": "minecraft:leather",
+      "price": 12,
+      "stock": 6
+    },
+    {
+      "item": "epos:leather_gloves",
+      "price": 20,
+      "stock": 2,
+      "chance": 0.7
+    },
+    {
+      "item": "epos:leather_shoes",
+      "price": 24,
+      "stock": 2,
+      "chance": 0.8
+    },
+    {
+      "item": "epos:stiff_leather",
+      "price": 14,
+      "stock": 3,
+      "chance": 0.6,
+      "rank": 1
+    },
+    {
+      "item": "epos:belt_pouch",
+      "price": 30,
+      "stock": 1,
+      "chance": 0.7,
+      "rank": 1
+    },
+    {
+      "item": "epos:satchel",
+      "price": 60,
+      "stock": 1,
+      "chance": 0.5,
+      "rank": 1
+    },
+    {
+      "item": "epos:riding_boots",
+      "price": 45,
+      "stock": 1,
+      "chance": 0.5,
+      "rank": 1
+    },
+    {
+      "item": "epos:leather_jerkin",
+      "price": 80,
+      "stock": 1,
+      "rank": 2
+    },
+    {
+      "item": "epos:buff_coat",
+      "price": 150,
+      "stock": 1,
+      "chance": 0.7,
+      "rank": 2,
+      "reputation": 20
+    }
+  ],
+  "buys": [
+    {
+      "items": "epos:raw_hide",
+      "price": 6,
+      "limit": 8
+    },
+    {
+      "items": "epos:scraped_hide",
+      "price": 7,
+      "limit": 6
+    },
+    {
+      "items": "minecraft:rabbit_hide",
+      "price": 2,
+      "limit": 6
+    },
+    {
+      "items": "epos:potash",
+      "price": 3,
+      "limit": 4
+    }
+  ]
+}

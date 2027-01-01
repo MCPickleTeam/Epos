@@ -1,0 +1,21 @@
+{
+  "buildings": [
+    "epos:barracks",
+    "epos:manor",
+    "epos:graveluhn_barracks",
+    "epos:kamerlan_barracks",
+    "epos:moremia_barracks",
+    "epos:ottorlan_barracks",
+    "epos:rivudonlan_barracks"
+  ],
+  "people": [
+    {
+      "profession": "epos:watchman",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+      }
+    }
+  ]
+}

@@ -2,13 +2,21 @@
   "type": "minecraft:chest",
   "pools": [
     {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.08 }],
+      "entries": [
+        { "type": "epos:gear", "arms": "epos:militia" }
+      ]
+    },
+    {
       "rolls": { "type": "minecraft:uniform", "min": 0, "max": 2 },
       "entries": [
-        { "type": "minecraft:item", "name": "epos:linen_shirt", "weight": 3 },
-        { "type": "minecraft:item", "name": "epos:linen_trousers", "weight": 2 },
-        { "type": "minecraft:item", "name": "epos:felt_hat", "weight": 3 },
-        { "type": "minecraft:item", "name": "epos:straw_sandals", "weight": 3 },
-        { "type": "minecraft:item", "name": "epos:foot_wraps", "weight": 2 },
+        { "type": "epos:gear", "by": "peasant", "pieces": ["shirt"], "weight": 6 },
+        { "type": "epos:gear", "by": "peasant", "pieces": ["trousers"], "weight": 4 },
+        { "type": "epos:gear", "by": "peasant", "pieces": ["helmet"], "weight": 3 },
+        { "type": "epos:gear", "by": "peasant", "pieces": ["shoes"], "weight": 2 },
+        { "type": "epos:gear", "by": "peasant", "pieces": ["socks"], "weight": 2 },
+        { "type": "minecraft:item", "name": "epos:straw_sandals", "weight": 3, "functions": [{ "function": "minecraft:set_damage", "damage": { "type": "minecraft:uniform", "min": 0.3, "max": 0.75 } }] },
         { "type": "minecraft:item", "name": "epos:straw_pouch", "weight": 1 }
       ]
     }

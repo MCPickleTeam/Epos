@@ -1,0 +1,28 @@
+{
+  "parent": "epos:peasant",
+  "gear": "epos:watchman",
+  "levels": {
+    "strength": [
+      8,
+      13
+    ],
+    "vitality": [
+      8,
+      13
+    ],
+    "agility": [
+      6,
+      11
+    ],
+    "fighting": [
+      7,
+      12
+    ]
+  },
+  "behavior": "epos:watchman",
+  "dialogue": "epos:soldier",
+  "trade": null,
+  "skill": "trained",
+  "worth": 20,
+  "fears": null
+}

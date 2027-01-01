@@ -1,0 +1,30 @@
+{
+  "buildings": [
+    "epos:kamerlan_town_row",
+    "epos:moremia_town_row",
+    "epos:rivudonlan_town_row"
+  ],
+  "people": [
+    {
+      "profession": "epos:peasant",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+      }
+    },
+    {
+      "profession": [
+        "epos:smith",
+        "epos:tanner",
+        "epos:weaver",
+        "epos:butcher"
+      ],
+      "chance": 0.5
+    },
+    {
+      "profession": "epos:trader",
+      "chance": 0.3
+    }
+  ]
+}

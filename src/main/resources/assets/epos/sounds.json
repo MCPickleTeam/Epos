@@ -1,4 +1,19 @@
 {
+  "entity.person.blip.plain": {
+    "sounds": ["epos:entity/person/blip_plain"]
+  },
+  "entity.person.blip.deep": {
+    "sounds": ["epos:entity/person/blip_deep"]
+  },
+  "entity.person.blip.reedy": {
+    "sounds": ["epos:entity/person/blip_reedy"]
+  },
+  "entity.person.blip.soft": {
+    "sounds": ["epos:entity/person/blip_soft"]
+  },
+  "entity.person.blip.wooden": {
+    "sounds": ["epos:entity/person/blip_wooden"]
+  },
   "block.pickaxe_ring": {
     "subtitle": "subtitles.epos.pickaxe_ring",
     "sounds": [

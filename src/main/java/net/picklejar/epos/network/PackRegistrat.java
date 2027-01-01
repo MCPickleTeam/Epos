@@ -3,9 +3,20 @@ package net.picklejar.epos.network;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadHandler;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.picklejar.epos.Epos;
+import net.picklejar.epos.entity.Captivity;
 
 public class PackRegistrat {
+    private static <T extends CustomPacketPayload> IPayloadHandler<T> unbound(IPayloadHandler<T> handler) {
+        return (payload, context) -> context.enqueueWork(() -> {
+            if (!Captivity.bound(context.player())) {
+                handler.handle(payload, context);
+            }
+        });
+    }
+
     @SubscribeEvent
     public void registerPayloads(RegisterPayloadHandlersEvent event) {
         var builder = event.registrar(ModList.get().getModContainerById(Epos.MODID).orElseThrow()
@@ -14,7 +25,7 @@ public class PackRegistrat {
         builder.playToServer(
                 HammerStrikeC2S.TYPE,
                 HammerStrikeC2S.STREAM_CODEC,
-                DoNotSpamition.limit(HammerStrikeC2S::handle));
+                DoNotSpamition.limit(unbound(HammerStrikeC2S::handle)));
         builder.playToServer(
                 HintsShownC2S.TYPE,
                 HintsShownC2S.STREAM_CODEC,
@@ -22,7 +33,7 @@ public class PackRegistrat {
         builder.playToServer(
                 StationActionC2S.TYPE,
                 StationActionC2S.STREAM_CODEC,
-                DoNotSpamition.limit(StationActionC2S::handle));
+                DoNotSpamition.limit(unbound(StationActionC2S::handle)));
         builder.playToServer(
                 StationC2S.TYPE,
                 StationC2S.STREAM_CODEC,
@@ -70,11 +81,11 @@ public class PackRegistrat {
         builder.playToServer(
                 AttackStartC2S.TYPE,
                 AttackStartC2S.STREAM_CODEC,
-                DoNotSpamition.limit(AttackStartC2S::handle));
+                DoNotSpamition.limit(unbound(AttackStartC2S::handle)));
         builder.playToServer(
                 DodgeC2S.TYPE,
                 DodgeC2S.STREAM_CODEC,
-                DoNotSpamition.limit(DodgeC2S::handle));
+                DoNotSpamition.limit(unbound(DodgeC2S::handle)));
         builder.playToServer(
                 FistGuardC2S.TYPE,
                 FistGuardC2S.STREAM_CODEC,
@@ -149,9 +160,9 @@ public class PackRegistrat {
         builder.playToClient(SmithingDataS2C.TYPE, SmithingDataS2C.STREAM_CODEC, SmithingDataS2C::handle);
         builder.playToClient(FoeStaminaS2C.TYPE, FoeStaminaS2C.STREAM_CODEC, FoeStaminaS2C::handle);
         builder.playToClient(GuideS2C.TYPE, GuideS2C.STREAM_CODEC, GuideS2C::handle);
-        builder.playToServer(CraftC2S.TYPE, CraftC2S.STREAM_CODEC, DoNotSpamition.limit(CraftC2S::handle));
+        builder.playToServer(CraftC2S.TYPE, CraftC2S.STREAM_CODEC, DoNotSpamition.limit(unbound(CraftC2S::handle)));
         builder.playToClient(CraftS2C.TYPE, CraftS2C.STREAM_CODEC, CraftS2C::handle);
-        builder.playToServer(BreakC2S.TYPE, BreakC2S.STREAM_CODEC, BreakC2S::handle);
+        builder.playToServer(BreakC2S.TYPE, BreakC2S.STREAM_CODEC, unbound(BreakC2S::handle));
         builder.playToClient(BreakS2C.TYPE, BreakS2C.STREAM_CODEC, BreakS2C::handle);
         builder.playToClient(TimerModulesS2C.TYPE, TimerModulesS2C.STREAM_CODEC, TimerModulesS2C::handle);
         builder.playToServer(RecipeAskC2S.TYPE, RecipeAskC2S.STREAM_CODEC, DoNotSpamition.limit(RecipeAskC2S::handle));
@@ -161,7 +172,14 @@ public class PackRegistrat {
 
         builder.playToClient(InventoryPresetS2C.TYPE, InventoryPresetS2C.STREAM_CODEC, InventoryPresetS2C::handle);
         builder.playToServer(SettingC2S.TYPE, SettingC2S.STREAM_CODEC, DoNotSpamition.limit(SettingC2S::handle));
-        builder.playToServer(SitC2S.TYPE, SitC2S.STREAM_CODEC, DoNotSpamition.limit(SitC2S::handle));
+        builder.playToServer(TalkC2S.TYPE, TalkC2S.STREAM_CODEC, DoNotSpamition.limit(TalkC2S::handle));
+        builder.playToServer(TradeC2S.TYPE, TradeC2S.STREAM_CODEC, DoNotSpamition.limit(TradeC2S::handle));
+        builder.playToClient(TradeS2C.TYPE, TradeS2C.STREAM_CODEC, TradeS2C::handle);
+        builder.playToClient(SpeechS2C.TYPE, SpeechS2C.STREAM_CODEC, SpeechS2C::handle);
+        builder.playToClient(TalkS2C.TYPE, TalkS2C.STREAM_CODEC, TalkS2C::handle);
+        builder.playToServer(SurrenderC2S.TYPE, SurrenderC2S.STREAM_CODEC, DoNotSpamition.limit(SurrenderC2S::handle));
+        builder.playToServer(PickUpC2S.TYPE, PickUpC2S.STREAM_CODEC, DoNotSpamition.limit(unbound(PickUpC2S::handle)));
+        builder.playToServer(SitC2S.TYPE, SitC2S.STREAM_CODEC, DoNotSpamition.limit(unbound(SitC2S::handle)));
         builder.playToClient(
                 ConfigSyncS2C.TYPE,
                 ConfigSyncS2C.STREAM_CODEC,

@@ -20,24 +20,29 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import net.picklejar.epos.craft.FrameWork;
 
 import java.util.List;
 import java.util.Optional;
 
 public record VatRecipe(SizedFluidIngredient fluid, List<SizedIngredient> items, Optional<FluidStackTemplate> liquid,
-                        List<ItemStackTemplate> results, int seconds) implements Recipe<VatInput> {
+                        List<ItemStackTemplate> results, int seconds, float early, String when) implements Recipe<VatInput> {
     public static final MapCodec<VatRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             SizedFluidIngredient.CODEC.fieldOf("fluid").forGetter(VatRecipe::fluid),
             SizedIngredient.NESTED_CODEC.listOf(0, VatBlockEntity.SLOTS).optionalFieldOf("items", List.of()).forGetter(VatRecipe::items),
             FluidStackTemplate.CODEC.optionalFieldOf("result_fluid").forGetter(VatRecipe::liquid),
             ItemStackTemplate.CODEC.listOf(0, VatBlockEntity.SLOTS).optionalFieldOf("results", List.of()).forGetter(VatRecipe::results),
-            Codec.intRange(0, Integer.MAX_VALUE / 20).optionalFieldOf("seconds", 0).forGetter(VatRecipe::seconds)).apply(instance, VatRecipe::new));
+            Codec.intRange(0, Integer.MAX_VALUE / 20).optionalFieldOf("seconds", 0).forGetter(VatRecipe::seconds),
+            Codec.floatRange(0, 1).optionalFieldOf("early", 1F).forGetter(VatRecipe::early),
+            FrameWork.WHEN.optionalFieldOf("when", "").forGetter(VatRecipe::when)).apply(instance, VatRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, VatRecipe> STREAM_CODEC = StreamCodec.composite(
             SizedFluidIngredient.STREAM_CODEC, VatRecipe::fluid,
             SizedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list()), VatRecipe::items,
             ByteBufCodecs.optional(FluidStackTemplate.STREAM_CODEC), VatRecipe::liquid,
             ItemStackTemplate.STREAM_CODEC.apply(ByteBufCodecs.list()), VatRecipe::results,
             ByteBufCodecs.VAR_INT, VatRecipe::seconds,
+            ByteBufCodecs.FLOAT, VatRecipe::early,
+            ByteBufCodecs.STRING_UTF8, VatRecipe::when,
             VatRecipe::new);
 
     public boolean stirred() {

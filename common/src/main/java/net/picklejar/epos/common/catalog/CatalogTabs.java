@@ -47,6 +47,7 @@ public final class CatalogTabs {
         group("functional_blocks", "epos:stool");
         group("functional_blocks", "epos:bench");
         group("functional_blocks", "epos:shelf");
+        group("functional_blocks", "epos:pillory", "epos:shackles", "epos:headsman_block");
         group("functional_blocks", "epos:straw_bed", "epos:straw_litter");
 
         group("tools_and_utilities", "#c:tools/hammer", "epos:tongs", "epos:drawplate");
@@ -71,6 +72,7 @@ public final class CatalogTabs {
         group("ingredients", "bloom");
         group("ingredients", "#c:ingots");
         group("ingredients", "#c:nuggets");
+        group("ingredients", "coin");
         group("ingredients", "plate");
         group("ingredients", "rod");
         group("ingredients", "wire");

@@ -1,0 +1,10 @@
+{
+  "weight": 14,
+  "forgives": 3,
+  "pleased": 0.8,
+  "offended": 0.9,
+  "yields": -0.02,
+  "brawls": 0.5,
+  "mercy": 0.5,
+  "speech": { "tempo": 1.05, "loud": 0.75, "lively": 1.4 }
+}

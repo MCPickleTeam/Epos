@@ -1,0 +1,25 @@
+{
+  "buildings": [
+    "epos:kamerlan_town_square",
+    "epos:moremia_town_square",
+    "epos:rivudonlan_town_square"
+  ],
+  "people": [
+    {
+      "profession": "epos:watchman",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+      }
+    },
+    {
+      "profession": "epos:trader",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.EnumSet;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -28,6 +29,10 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
+import net.picklejar.epos.entity.Downed;
+import net.picklejar.epos.faction.Villages;
+import net.picklejar.epos.talk.Talks;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -35,9 +40,14 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.picklejar.epos.Epos;
+import net.picklejar.epos.entity.Captivity;
 import net.picklejar.epos.entity.Dread;
 import net.picklejar.epos.entity.Gang;
+import net.picklejar.epos.entity.Justice;
+import net.picklejar.epos.entity.Losses;
 import net.picklejar.epos.entity.Person;
+import net.picklejar.epos.entity.Reports;
+import net.picklejar.epos.entity.Surrender;
 import net.picklejar.epos.faction.Faction;
 import net.picklejar.epos.faction.Reputation;
 
@@ -46,7 +56,7 @@ public final class Acts {
     private static final Registry<MapCodec<? extends Act>> REGISTRY = ACTS.makeRegistry(builder -> { });
     static final MapCodec<Act> CODEC = REGISTRY.byNameCodec().dispatchMap("type", Act::codec, codec -> codec);
 
-    private static final Codec<Double> SPEED = Codec.doubleRange(0.1, 4.0);
+    static final Codec<Double> SPEED = Codec.doubleRange(0.1, 4.0);
     private static final Codec<Double> BLOCKS = Codec.doubleRange(1.0, 128.0);
 
     private Acts() {
@@ -61,9 +71,18 @@ public final class Acts {
         ACTS.register("fight_back", () -> Simple.FIGHT_BACK.codec);
         ACTS.register("arm_when_needed", () -> Simple.ARM_WHEN_NEEDED.codec);
         ACTS.register("panic", () -> Panic.CODEC);
+        ACTS.register("brawl", () -> Brawl.CODEC);
+        ACTS.register("keep_peace", () -> KeepPeace.CODEC);
+        ACTS.register("report", () -> Report.CODEC);
+        ACTS.register("gawk", () -> Gawk.CODEC);
+        ACTS.register("escort", () -> Simple.ESCORT.codec);
+        ACTS.register("patrol", () -> Patrol.CODEC);
         ACTS.register("fight", () -> Fight.CODEC);
         ACTS.register("keep_near_home", () -> KeepNearHome.CODEC);
         ACTS.register("go_home", () -> GoHome.CODEC);
+        ACTS.register("sleep", () -> Sleep.CODEC);
+        ACTS.register("work", () -> Work.CODEC);
+        ACTS.register("eat", () -> Eat.CODEC);
         ACTS.register("stroll", () -> Stroll.CODEC);
         ACTS.register("visit_blocks", () -> VisitBlocks.CODEC);
         ACTS.register("look_at_players", () -> LookAtPlayers.CODEC);
@@ -92,7 +111,7 @@ public final class Acts {
     }
 
     private enum Simple implements Act {
-        NOTHING(false), SWIM(false), OPEN_DOORS(false), FLEE_FEARED(false), LOOK_AROUND(false), FIGHT_BACK(true), ARM_WHEN_NEEDED(false);
+        NOTHING(false), SWIM(false), OPEN_DOORS(false), FLEE_FEARED(false), LOOK_AROUND(false), FIGHT_BACK(true), ARM_WHEN_NEEDED(false), ESCORT(false);
 
         private final boolean targeting;
         private final MapCodec<Act> codec = MapCodec.unit(this);
@@ -122,9 +141,29 @@ public final class Acts {
                 }
                 case FLEE_FEARED -> new Dread(person);
                 case LOOK_AROUND -> new RandomLookAroundGoal(person);
-                case FIGHT_BACK -> new HurtByTargetGoal(person);
+                case FIGHT_BACK -> new HurtByTargetGoal(person) {
+                    @Override
+                    public boolean canUse() {
+                        return person.getLastHurtByMob() != null && person.strikesBack(person.getLastHurtByMob()) && super.canUse();
+                    }
+                };
                 case ARM_WHEN_NEEDED -> new Arming(person);
+                case ESCORT -> new Escorting(person);
             };
+        }
+    }
+
+    private static final class Escorting extends Goal {
+        private final Person person;
+
+        private Escorting(Person person) {
+            this.person = person;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return Justice.escort(person) != null;
         }
     }
 
@@ -154,7 +193,18 @@ public final class Acts {
         @Override
         public void start() {
             calm = 0;
-            person.draw();
+            arm();
+        }
+
+        @Override
+        public void tick() {
+            arm();
+        }
+
+        private void arm() {
+            if (person.getTarget() != null && !person.brawling()) {
+                person.draw();
+            }
         }
 
         @Override
@@ -173,7 +223,396 @@ public final class Acts {
 
         @Override
         public Goal goal(Person person) {
-            return new PanicGoal(person, speed);
+            return new PanicGoal(person, speed) {
+                @Override
+                protected boolean shouldPanic() {
+                    return person.afraid() || super.shouldPanic() && !(person.getLastHurtByMob() instanceof Player);
+                }
+            };
+        }
+    }
+
+    public record Brawl(double speed, float hates) implements Act {
+        static final MapCodec<Brawl> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                SPEED.optionalFieldOf("speed", 1.1).forGetter(Brawl::speed),
+                Codec.floatRange(-100, 0).optionalFieldOf("hates_below", -40.0F).forGetter(Brawl::hates)
+        ).apply(instance, Brawl::new));
+
+        @Override
+        public MapCodec<? extends Act> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public Goal goal(Person person) {
+            return new MeleeAttackGoal(person, speed, false) {
+                private static final int THINKS_EVERY = 40;
+                private static final double NEAR = 7;
+                private boolean hides;
+
+                @Override
+                public void start() {
+                    super.start();
+                    hides = !person.getMainHandItem().isEmpty();
+                    if (hides) {
+                        person.putAway();
+                    }
+                }
+
+                @Override
+                public void stop() {
+                    super.stop();
+                    if (hides) {
+                        person.draw();
+                    }
+                }
+
+                @Override
+                public boolean canUse() {
+                    if (person.getTarget() == null && person.getRandom().nextInt(reducedTickDelay(THINKS_EVERY)) == 0) {
+                        seek();
+                    }
+                    return person.brawling() && super.canUse();
+                }
+
+                @Override
+                public boolean canContinueToUse() {
+                    return person.brawling() && super.canContinueToUse();
+                }
+
+                private void seek() {
+                    Player player = person.level().getNearestPlayer(person, NEAR);
+                    if (player instanceof ServerPlayer foe && !foe.getAbilities().invulnerable && !foe.isSpectator() && person.canAttack(foe) && !person.asleep()
+                            && person.attitude(foe) <= hates && person.character().brawls() > 0 && person.hasLineOfSight(foe) && person.once(foe, "quarrel")
+                            && person.getRandom().nextFloat() < person.character().brawls()) {
+                        person.pickQuarrel(foe);
+                    }
+                }
+            };
+        }
+    }
+
+    public record KeepPeace(double within, double speed) implements Act {
+        static final MapCodec<KeepPeace> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                BLOCKS.optionalFieldOf("within", 28.0).forGetter(KeepPeace::within),
+                SPEED.optionalFieldOf("speed", 1.25).forGetter(KeepPeace::speed)
+        ).apply(instance, KeepPeace::new));
+
+        @Override
+        public MapCodec<? extends Act> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public Goal goal(Person person) {
+            return new Peacekeeping(person, this);
+        }
+    }
+
+    private static final class Peacekeeping extends Goal {
+        private static final int LOOKS_EVERY = 10;
+        private static final int WAITS = 100;
+        private static final int PATIENCE = 3;
+        private static final double REACH = 3;
+
+        private final Person person;
+        private final KeepPeace duty;
+        private ServerPlayer culprit;
+        private int restsUntil;
+        private int ignored;
+
+        private Peacekeeping(Person person, KeepPeace duty) {
+            this.person = person;
+            this.duty = duty;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private List<Person> brawlers(ServerPlayer player) {
+            return person.level().getEntitiesOfClass(Person.class, person.getBoundingBox().inflate(duty.within()), other -> other != person
+                    && person.faction() != null && person.faction().equals(other.faction()) && (other.brawls(player) || other.afraid()));
+        }
+
+        private boolean owes(ServerPlayer player) {
+            return !player.getAbilities().invulnerable && !player.isSpectator() && player.isAlive() && !Downed.is(player) && !Captivity.bound(player) && person.distanceTo(player) <= duty.within()
+                    && (!brawlers(player).isEmpty() || (Villages.of(player.level()).fine(person.village(), player) > 0 || Losses.of(player.level()).wants(person, player)) && person.canAttack(player));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (person.getTarget() != null || person.faction() == null || person.tickCount < restsUntil || person.getRandom().nextInt(reducedTickDelay(LOOKS_EVERY)) != 0) {
+                return false;
+            }
+            culprit = getServerLevel(person).players().stream().filter(player -> owes(player) && person.hasLineOfSight(player)).findFirst().orElse(null);
+            return culprit != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return culprit != null && person.getTarget() == null && person.tickCount >= restsUntil && owes(culprit);
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            person.getLookControl().setLookAt(culprit, 30.0F, 30.0F);
+            if (person.distanceTo(culprit) > REACH || !person.hasLineOfSight(culprit)) {
+                if (person.tickCount % 5 == 0) {
+                    person.getNavigation().moveTo(culprit, duty.speed());
+                }
+                return;
+            }
+            person.getNavigation().stop();
+            List<Person> brawlers = brawlers(culprit);
+            if (!brawlers.isEmpty()) {
+                brawlers.forEach(Person::calmDown);
+                person.voice().bark("part");
+            }
+            int fine = Villages.of(culprit.level()).fine(person.village(), culprit);
+            if (fine <= 0 && !Losses.of(culprit.level()).wants(person, culprit)) {
+                restsUntil = person.tickCount + WAITS;
+            } else if (fine > 0 ? Talks.accost(culprit, person) : Talks.inspect(culprit, person)) {
+                restsUntil = person.tickCount + WAITS;
+                ignored++;
+            } else if (Talks.with(person) == null && ignored >= PATIENCE) {
+                ignored = 0;
+                person.voice().bark("resist");
+                Surrender.defied(person, culprit);
+            }
+        }
+
+        @Override
+        public void stop() {
+            if (culprit != null && Villages.of(culprit.level()).fine(person.village(), culprit) <= 0 && !Losses.of(culprit.level()).wants(person, culprit)) {
+                ignored = 0;
+            }
+            person.getNavigation().stop();
+            culprit = null;
+        }
+    }
+
+    public record Gawk(double speed, double within, float disappoints) implements Act {
+        static final MapCodec<Gawk> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                SPEED.optionalFieldOf("speed", 0.9).forGetter(Gawk::speed),
+                BLOCKS.optionalFieldOf("within", 40.0).forGetter(Gawk::within),
+                Codec.floatRange(0, 100).optionalFieldOf("disappoints", 0.1F).forGetter(Gawk::disappoints)
+        ).apply(instance, Gawk::new));
+
+        @Override
+        public MapCodec<? extends Act> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public Goal goal(Person person) {
+            return new Gawking(person, this);
+        }
+    }
+
+    private static final class Gawking extends Goal {
+        private static final double NEAR = 5;
+        private static final int STARES = 120;
+        private static final int GIVES_UP = 600;
+        private static final int THINKS = 40;
+
+        private final Person person;
+        private final Gawk way;
+        private ServerPlayer shamed;
+        private long seen = -1;
+        private int until;
+        private int stares;
+
+        private Gawking(Person person, Gawk way) {
+            this.person = person;
+            this.way = way;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (person.getTarget() != null || person.asleep() || person.getRandom().nextInt(reducedTickDelay(THINKS)) != 0) {
+                return false;
+            }
+            shamed = Captivity.shown(person, way.within());
+            return shamed != null && Captivity.of(shamed).since() != seen;
+        }
+
+        @Override
+        public void start() {
+            until = person.tickCount + GIVES_UP;
+            stares = 0;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return person.getTarget() == null && person.tickCount < until && stares < STARES && Captivity.is(shamed) && !shamed.isRemoved();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            Captivity.Bonds bonds = Captivity.of(shamed);
+            if (bonds == null) {
+                return;
+            }
+            person.getLookControl().setLookAt(shamed, 30.0F, 30.0F);
+            if (person.distanceTo(shamed) > NEAR || !person.hasLineOfSight(shamed)) {
+                if (person.tickCount % 10 == 0) {
+                    person.getNavigation().moveTo(shamed, way.speed());
+                }
+                return;
+            }
+            person.getNavigation().stop();
+            long since = bonds.since();
+            if (++stares >= THINKS && seen != since) {
+                seen = since;
+                person.think(shamed, -way.disappoints());
+            }
+        }
+
+        @Override
+        public void stop() {
+            person.getNavigation().stop();
+            shamed = null;
+        }
+    }
+
+    public record Report(double speed) implements Act {
+        static final MapCodec<Report> CODEC = SPEED.optionalFieldOf("speed", 1.2).xmap(Report::new, Report::speed);
+
+        @Override
+        public MapCodec<? extends Act> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public Goal goal(Person person) {
+            return new Telling(person, speed);
+        }
+    }
+
+    private static final class Telling extends Goal {
+        private static final double REACH = 3.5;
+
+        private final Person person;
+        private final double speed;
+        private Person guard;
+
+        private Telling(Person person, double speed) {
+            this.person = person;
+            this.speed = speed;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (person.getTarget() != null || !Reports.tells(person)) {
+                return false;
+            }
+            guard = Reports.guard(person);
+            return guard != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return person.getTarget() == null && guard.isAlive() && !Downed.is(guard) && Reports.tells(person);
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            person.getLookControl().setLookAt(guard, 30.0F, 30.0F);
+            if (person.distanceTo(guard) <= REACH) {
+                Reports.told(person, guard);
+            } else if (person.tickCount % 10 == 0) {
+                person.getNavigation().moveTo(guard, speed);
+            }
+        }
+
+        @Override
+        public void stop() {
+            person.getNavigation().stop();
+        }
+    }
+
+    public record Patrol(double speed, int rests, When when) implements Act {
+        static final MapCodec<Patrol> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                SPEED.optionalFieldOf("speed", 0.85).forGetter(Patrol::speed),
+                Codec.intRange(1, 24000).optionalFieldOf("rests", 200).forGetter(Patrol::rests),
+                When.CODEC.optionalFieldOf("when", When.ALWAYS).forGetter(Patrol::when)
+        ).apply(instance, Patrol::new));
+
+        @Override
+        public MapCodec<? extends Act> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public Goal goal(Person person) {
+            return new Rounds(person, this);
+        }
+    }
+
+    private static final class Rounds extends Goal {
+        private static final double THERE = 4;
+        private static final int GIVES_UP = 1200;
+        private static final int STEPS_EVERY = 20;
+
+        private final Person person;
+        private final Patrol way;
+        private BlockPos door;
+        private int until;
+        private int stuck;
+
+        private Rounds(Person person, Patrol way) {
+            this.person = person;
+            this.way = way;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (person.getTarget() != null || !way.when().now(person) || person.getRandom().nextInt(reducedTickDelay(way.rests())) != 0) {
+                return false;
+            }
+            List<BlockPos> doors = Villages.of(getServerLevel(person)).homes(person.village()).stream().filter(one -> !one.closerToCenterThan(person.position(), THERE * 2)).toList();
+            door = doors.isEmpty() ? null : doors.get(person.getRandom().nextInt(doors.size()));
+            return door != null;
+        }
+
+        @Override
+        public void start() {
+            until = person.tickCount + GIVES_UP;
+            stuck = 0;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return person.getTarget() == null && person.tickCount < until && stuck < 3 && !door.closerToCenterThan(person.position(), THERE);
+        }
+
+        @Override
+        public void tick() {
+            if (person.getNavigation().isDone() && person.tickCount % reducedTickDelay(STEPS_EVERY) == 0
+                    && !person.getNavigation().moveTo(door.getX() + 0.5, door.getY(), door.getZ() + 0.5, way.speed())) {
+                stuck++;
+            }
+        }
+
+        @Override
+        public void stop() {
+            person.getNavigation().stop();
         }
     }
 
@@ -187,7 +626,7 @@ public final class Acts {
 
         @Override
         public Goal goal(Person person) {
-            return new MeleeAttackGoal(person, speed, false);
+            return new Fighting(person, speed);
         }
     }
 
@@ -511,7 +950,7 @@ public final class Acts {
             }
             foe = person.level().getEntitiesOfClass(Person.class, person.getBoundingBox().inflate(within), one -> one != person
                             && person.relation(one) == Faction.Relation.ALLY && person.distanceTo(one) <= within).stream()
-                    .filter(one -> one.getLastHurtByMob() != null && one.tickCount - one.getLastHurtByMobTimestamp() <= REMEMBERS)
+                    .filter(one -> one.getLastHurtByMob() != null && (!(one.getLastHurtByMob() instanceof Player) || one.attackedWithWeapon()) && one.tickCount - one.getLastHurtByMobTimestamp() <= REMEMBERS)
                     .map(LivingEntity::getLastHurtByMob)
                     .filter(one -> one.isAlive() && person.relation(one) != Faction.Relation.ALLY && person.canAttack(one)).findFirst().orElse(null);
             return foe != null;

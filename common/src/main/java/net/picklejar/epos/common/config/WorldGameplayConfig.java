@@ -44,7 +44,11 @@ public class WorldGameplayConfig {
               stamina, wounds, soiling, carrying, skills, knowledge, smithing_aim, smithing_heat, combat,
               directional_combat, mobs_directional, body_aim, layer_rules, map_fog, weapon_blood, guide, start_kit,
               simple_crafts (leather, cloth, clay and small metal parts straight in the crafting grid; off unless set),
-              simple_smithing (half the blows on the anvil and the assembly bench, a miss spoils no part, a head and a handle make a whole weapon; off unless set)
+              simple_smithing (half the blows on the anvil and the assembly bench, a miss spoils no part, a head and a handle make a whole weapon; off unless set),
+              hide_detail (a hide is soaked in water and lye, scraped on both sides in small patches, tanned, dried on the frame and kneaded; its quality depends on the work; off unless set),
+              lying_items (dropped things lie on the ground instead of turning above it; they still vanish after a while),
+              pick_by_hand (dropped things are taken with the use key and not by walking over them),
+              no_damage_rules (rock and walls give way only to a pickaxe, planks and doors only to an axe; the rules are data: data/<ns>/epos_timers/no_damage)
             knowledge off = everything can be made without learning it; what players learnt is kept
             """)
     @Setter
@@ -192,10 +196,6 @@ public class WorldGameplayConfig {
     @ConfigValue("reputation_kill_share")
     @Comment("How much reputation with their faction a killed person costs. 1 is the whole worth of that person (worth in their npc file), 0 turns it off.")
     private double reputationKillShare = 1.0;
-
-    @ConfigValue("reputation_wound_share")
-    @Comment("The same for every blow that did not kill.")
-    private double reputationWoundShare = 0.1;
 
     @ConfigValue("reputation_ally_share")
     @Comment("How much of the worth of a killed person their allies take away as well.")

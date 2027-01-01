@@ -113,6 +113,10 @@ public final class Knowledge {
         if (region.isPresent()) {
             return net.minecraft.network.chat.Component.literal(region.get());
         }
+        var ruled = net.picklejar.epos.faction.FactionLore.region(id);
+        if (ruled.isPresent()) {
+            return net.minecraft.network.chat.Component.translatable("knowledge.epos.faction", ruled.get());
+        }
         return net.minecraft.network.chat.Component.translatable("knowledge." + id.replace(':', '.').replace('/', '.'));
     }
 

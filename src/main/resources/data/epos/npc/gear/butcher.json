@@ -1,0 +1,62 @@
+{
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:linen_shirt",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "chainmail",
+      "chance": 0.4,
+      "options": [
+        {
+          "item": "epos:leather_jerkin",
+          "palette": "leather",
+          "worn": [
+            0.2,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "hat",
+      "chance": 0.6,
+      "options": [
+        {
+          "item": "epos:padded_coif",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "gloves",
+      "chance": 0,
+      "options": [
+        {
+          "item": "epos:leather_gloves",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "arms": "epos:tools/butcher"
+    }
+  ]
+}

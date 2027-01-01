@@ -1,0 +1,19 @@
+{
+  "faction": "epos:graveluhn",
+  "palettes": {
+    "drab": [
+      "#6E8FB0",
+      "#8A3A2A",
+      "#4A3220",
+      "#2E2A26",
+      "#7A6A4A"
+    ],
+    "livery": [
+      "#6E8FB0",
+      "#6E8FB0",
+      "#617E9B",
+      "#546D86",
+      "#799DC2"
+    ]
+  }
+}

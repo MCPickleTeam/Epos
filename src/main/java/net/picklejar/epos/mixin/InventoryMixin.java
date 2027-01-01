@@ -26,6 +26,9 @@ public abstract class InventoryMixin {
 
     @Inject(method = "getFreeSlot", at = @At("HEAD"), cancellable = true)
     private void epos$freeOpenSlot(CallbackInfoReturnable<Integer> cir) {
+        if (!TooHeavyTho.limited()) {
+            return;
+        }
         for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
             if (TooHeavyTho.open(player, i) && getItem(i).isEmpty()) {
                 cir.setReturnValue(i);
@@ -55,7 +58,7 @@ public abstract class InventoryMixin {
     @ModifyExpressionValue(method = "add(ILnet/minecraft/world/item/ItemStack;)Z",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;hasInfiniteMaterials()Z"))
     private boolean epos$keepWhatDoesNotFit(boolean infinite) {
-        return false;
+        return infinite && !TooHeavyTho.limited();
     }
 
     @Inject(method = "getSuitableHotbarSlot", at = @At("RETURN"), cancellable = true)

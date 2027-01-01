@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.picklejar.epos.entity.Theft;
 import net.picklejar.epos.furniture.StockedBlockEntity;
 
 public class FiberRackBlockEntity extends StockedBlockEntity {
@@ -35,6 +36,15 @@ public class FiberRackBlockEntity extends StockedBlockEntity {
 
     public static int dryTicks() {
         return (int) Math.max(20, Math.round(DRY_TICKS * ModConfigs.getTiming().getFiberDryTime()));
+    }
+
+    @Override
+    public List<ItemStack> holds() {
+        return hung;
+    }
+
+    public ItemStack last() {
+        return hung.reversed().stream().filter(one -> !one.isEmpty()).findFirst().orElse(ItemStack.EMPTY);
     }
 
     public NonNullList<ItemStack> hung() {
@@ -102,7 +112,7 @@ public class FiberRackBlockEntity extends StockedBlockEntity {
             }
             rack.drying[i] += step;
             if (rack.drying[i] >= dryTicks()) {
-                rack.hung.set(i, item("dried_fiber"));
+                rack.hung.set(i, Theft.owned(rack.hung.get(i)) ? Theft.own(item("dried_fiber")) : item("dried_fiber"));
                 rack.drying[i] = 0;
                 rack.changed();
             } else {
@@ -152,6 +162,7 @@ public class FiberRackBlockEntity extends StockedBlockEntity {
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level != null) {
+            hung.forEach(Theft::free);
             Containers.dropContents(level, pos, hung);
         }
     }

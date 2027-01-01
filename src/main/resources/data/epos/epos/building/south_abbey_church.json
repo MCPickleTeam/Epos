@@ -69,7 +69,7 @@
           "B": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "north", "part": "head" } } } },
           "A": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:stone_bricks" } } },
           "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } } },
-          "_": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_table" } } },
+          "_": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_table" } }, "loot": "epos:furniture/church_clothes" },
           "v": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } } }
         },
         "layers": [

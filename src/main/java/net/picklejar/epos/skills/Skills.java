@@ -14,11 +14,15 @@ import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.neoforged.bus.api.IEventBus;
@@ -38,6 +42,7 @@ import net.picklejar.epos.api.EposEvents;
 import net.picklejar.epos.combat.CombatData;
 import net.picklejar.epos.combat.Stamina;
 import net.picklejar.epos.combat.Wounds;
+import net.picklejar.epos.entity.Person;
 import net.picklejar.epos.entity.ThrownSpear;
 import net.picklejar.epos.network.SkillsS2C;
 import net.picklejar.epos.settings.Features;
@@ -46,6 +51,7 @@ public final class Skills {
     public static final int MAX_LEVEL = 20;
     public static final int SAFE_LEVEL = 6;
     private static final Skill[] ALL = Skill.values();
+    private static final Identifier BODY = Identifier.fromNamespaceAndPath(Epos.MODID, "body");
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Epos.MODID);
@@ -142,7 +148,11 @@ public final class Skills {
     }
 
     public static int level(LivingEntity entity, Skill skill) {
-        return entity instanceof Player player ? level(player, skill) : 8;
+        return entity instanceof Player player ? level(player, skill) : entity instanceof Person person ? person.build().level(skill) : 8;
+    }
+
+    private static boolean leveled(LivingEntity entity) {
+        return entity instanceof Player || entity instanceof Person;
     }
 
     private static double progress(LivingEntity entity, Skill skill) {
@@ -206,6 +216,19 @@ public final class Skills {
         clientXp = next;
     }
 
+    private static void grow(ServerPlayer player) {
+        AttributeInstance scale = player.getAttribute(Attributes.SCALE);
+        if (scale == null) {
+            return;
+        }
+        if (Features.on(Features.Feature.SKILLS)) {
+            scale.addOrUpdateTransientModifier(new AttributeModifier(BODY, Build.size(level(player, Skill.STRENGTH), level(player, Skill.VITALITY)) - 1,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        } else {
+            scale.removeModifier(BODY);
+        }
+    }
+
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
@@ -219,6 +242,7 @@ public final class Skills {
         }
         if (state.dirty && player.tickCount % 10 == 0) {
             state.dirty = false;
+            grow(player);
             float[] xp = new float[ALL.length];
             for (int i = 0; i < xp.length; i++) {
                 xp[i] = (float) state.xp[i];
@@ -269,7 +293,7 @@ public final class Skills {
     }
 
     public static double meleeDamage(LivingEntity attacker, int style) {
-        if (!(attacker instanceof Player)) {
+        if (!leveled(attacker)) {
             return 1.0;
         }
         Skill skill = Skill.forStyle(style);
@@ -286,7 +310,7 @@ public final class Skills {
     }
 
     public static double swingCost(LivingEntity attacker, int style) {
-        if (!(attacker instanceof Player)) {
+        if (!leveled(attacker)) {
             return 1.0;
         }
         Skill skill = Skill.forStyle(style);
@@ -294,7 +318,7 @@ public final class Skills {
     }
 
     public static int perfectWindow(LivingEntity defender) {
-        if (!(defender instanceof Player)) {
+        if (!leveled(defender)) {
             return 6;
         }
         return (int) Math.round(3 + 3.5 * progress(defender, Skill.WARFARE) + 1.5 * progress(defender, Skill.AGILITY))
@@ -306,7 +330,7 @@ public final class Skills {
     }
 
     public static double blockCost(LivingEntity defender, int style) {
-        if (!(defender instanceof Player)) {
+        if (!leveled(defender)) {
             return 1.0;
         }
         double cost = 1.25 - 0.25 * progress(defender, Skill.WARFARE) - 0.12 * progress(defender, Skill.STRENGTH);
@@ -318,26 +342,30 @@ public final class Skills {
     }
 
     public static double dodgeCost(LivingEntity entity) {
-        return entity instanceof Player
+        return leveled(entity)
                 ? (1.2 - 0.35 * progress(entity, Skill.AGILITY)) * (1 - 0.15 * perks(entity, Perk.Kind.LIGHT_FEET)) * (1 - 0.2 * perks(entity, Perk.Kind.EVASION)) : 1.0;
     }
 
     public static double staminaPool(LivingEntity entity) {
-        return entity instanceof Player ? 85 + 4 * (level(entity, Skill.VITALITY) - 1) : 100;
+        return leveled(entity) ? 85 + 4 * (level(entity, Skill.VITALITY) - 1) : 100;
     }
 
     public static double woundTaken(LivingEntity entity) {
-        return entity instanceof Player
+        return leveled(entity)
                 ? (1.08 - 0.33 * progress(entity, Skill.VITALITY)) * (1 - 0.05 * perks(entity, Perk.Kind.THICK_SKIN)) : 1.0;
     }
 
+    public static double knockPoint(LivingEntity entity) {
+        return 0.2 - 0.15 * progress(entity, Skill.VITALITY);
+    }
+
     public static double carryFactor(LivingEntity entity) {
-        return entity instanceof Player
+        return leveled(entity)
                 ? (0.9 + 0.7 * progress(entity, Skill.STRENGTH)) * (1 + 0.15 * perks(entity, Perk.Kind.MULE)) : 1.0;
     }
 
     public static double bowDamage(LivingEntity shooter) {
-        if (!(shooter instanceof Player)) {
+        if (!leveled(shooter)) {
             return 1.0;
         }
         return (0.65 + 0.5 * progress(shooter, Skill.BOW)) * (0.95 + 0.15 * progress(shooter, Skill.STRENGTH))
@@ -504,8 +532,8 @@ public final class Skills {
     }
 
     private static void onHurt(LivingDamageEvent.Pre event) {
-        if (event.getEntity() instanceof Player player && !player.level().isClientSide()) {
-            event.setNewDamage((float) (event.getNewDamage() * woundTaken(player)));
+        if (leveled(event.getEntity()) && !event.getEntity().level().isClientSide()) {
+            event.setNewDamage((float) (event.getNewDamage() * woundTaken(event.getEntity())));
         }
     }
 

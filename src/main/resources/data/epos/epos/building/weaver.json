@@ -1,9 +1,9 @@
 {
   "icon": "minecraft:loom",
   "contents": [
-    { "count": 1, "loot": "epos:furniture/home", "parts": [{ "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "part": "foot" } } } }, { "side": 1, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "part": "head" } } } }] },
+    { "count": 1, "loot": "epos:furniture/weaver_goods", "parts": [{ "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "part": "foot" } } } }, { "side": 1, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "part": "head" } } } }] },
     { "count": 1, "blocks": [{ "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_planks_slab", "Properties": { "type": "top" } } }, { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } }] },
-    { "count": 1, "loot": "epos:furniture/clothes", "parts": [{ "side": 0, "up": 1, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:fiber_rack" } } }] },
+    { "count": 1, "loot": "epos:furniture/weaver_clothes", "parts": [{ "side": 0, "up": 1, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:fiber_rack" } } }] },
     { "count": 1, "blocks": [{ "type": "minecraft:simple_state_provider", "state": { "Name": "epos:vat", "Properties": { "axis": "y", "closed": "true", "sealed": "false" } } }] },
     { "count": 1, "parts": [{ "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "foot" } } } }, { "side": 1, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "head" } } } }] },
     { "count": 1, "parts": [{ "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_stool" } } }] },

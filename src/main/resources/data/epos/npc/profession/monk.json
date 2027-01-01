@@ -1,0 +1,26 @@
+{
+  "parent": "epos:peasant",
+  "gear": "epos:monk",
+  "levels": {
+    "strength": [
+      2,
+      6
+    ],
+    "vitality": [
+      3,
+      8
+    ]
+  },
+  "trade": null,
+  "behavior": "epos:resident",
+  "dialogue": "epos:monk",
+  "faction": "epos:moremia",
+  "worth": 20,
+  "palettes": {
+    "habit": [
+      "#2E2A26",
+      "#3A322A",
+      "#4A3E32"
+    ]
+  }
+}

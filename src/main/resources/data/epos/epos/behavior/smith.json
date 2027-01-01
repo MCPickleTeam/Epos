@@ -1,0 +1,17 @@
+{
+  "parent": "epos:resident",
+  "acts": {
+    "work": {
+      "type": "epos:work",
+      "priority": 5,
+      "blocks": [
+        "epos:smithing_anvil"
+      ],
+      "stroke": 22,
+      "sound": "minecraft:block.anvil.place",
+      "particle": {
+        "type": "minecraft:crit"
+      }
+    }
+  }
+}

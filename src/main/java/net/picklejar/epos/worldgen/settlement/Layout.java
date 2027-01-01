@@ -6,7 +6,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.Weighted;
@@ -17,7 +20,9 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.picklejar.epos.common.worldgen.GradientNoise;
+import net.picklejar.epos.furniture.StockedBlockEntity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -50,13 +55,13 @@ public record Layout(Map<String, Mark> key, List<List<String>> layers, Map<Strin
             Codec.intRange(0, 255).optionalFieldOf("door").forGetter(Layout::door)
     ).apply(instance, Layout::new)).validate(Layout::check);
 
-    record Mark(BlockStateProvider block, Optional<CompoundTag> data, float chance, boolean flipped) {
-        private Mark(BlockStateProvider block, Optional<CompoundTag> data, float chance) {
-            this(block, data, chance, false);
+    record Mark(BlockStateProvider block, Optional<CompoundTag> data, Optional<ResourceKey<LootTable>> loot, float chance, boolean flipped) {
+        private Mark(BlockStateProvider block, Optional<CompoundTag> data, Optional<ResourceKey<LootTable>> loot, float chance) {
+            this(block, data, loot, chance, false);
         }
 
         private Mark mirrored() {
-            return new Mark(block, data, chance, true);
+            return new Mark(block, data, loot, chance, true);
         }
 
         private BlockState state(WorldGenLevel level, RandomSource random, BlockPos pos) {
@@ -67,6 +72,7 @@ public record Layout(Map<String, Mark> key, List<List<String>> layers, Map<Strin
         static final Codec<Mark> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 BlockStateProvider.CODEC.fieldOf("block").forGetter(Mark::block),
                 CompoundTag.CODEC.optionalFieldOf("data").forGetter(Mark::data),
+                ResourceKey.codec(Registries.LOOT_TABLE).optionalFieldOf("loot").forGetter(Mark::loot),
                 Codec.floatRange(0.0F, 1.0F).optionalFieldOf("chance", 1.0F).forGetter(Mark::chance)
         ).apply(instance, Mark::new));
     }
@@ -183,7 +189,7 @@ public record Layout(Map<String, Mark> key, List<List<String>> layers, Map<Strin
         return deep >= rows.size() || side >= rows.get(deep).length() ? " " : rows.get(deep).substring(side, side + 1);
     }
 
-    void column(WorldGenLevel level, BlockPos ground, int side, int deep, Direction inward) {
+    void column(WorldGenLevel level, BlockPos ground, int side, int deep, Direction inward, Optional<Identifier> land) {
         RandomSource random = RandomSource.create(level.getSeed() ^ Mth.getSeed(ground.getX(), 61, ground.getZ()));
         this.ground.filter(patch -> 0.5 + GradientNoise.sample(level.getSeed(), ground.getX() / PATCH, ground.getZ() / PATCH) < patch.chance())
                 .ifPresent(patch -> level.setBlock(ground, patch.blocks().getState(level, random, ground), 2));
@@ -202,6 +208,9 @@ public record Layout(Map<String, Mark> key, List<List<String>> layers, Map<Strin
                 level.getChunk(pos).markPosForPostprocessing(pos);
             }
             Room.fill(level, pos, mark.get().data());
+            if (land.isPresent() && mark.get().loot().isPresent() && level.getBlockEntity(pos) instanceof StockedBlockEntity stocked) {
+                stocked.stock(mark.get().loot().get(), level.getSeed() ^ Mth.getSeed(pos), land.get());
+            }
         }
     }
 

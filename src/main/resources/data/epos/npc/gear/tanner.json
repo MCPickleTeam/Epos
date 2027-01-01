@@ -1,0 +1,37 @@
+{
+  "outfit": [
+    {
+      "slot": "chainmail",
+      "chance": 0.5,
+      "options": [
+        {
+          "item": "epos:leather_jerkin",
+          "palette": "leather",
+          "worn": [
+            0.2,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "gloves",
+      "options": [
+        {
+          "item": "epos:leather_gloves",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.3,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    }
+  ]
+}

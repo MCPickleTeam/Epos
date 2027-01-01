@@ -1,0 +1,21 @@
+{
+  "type": "epos:vat",
+  "fluid": {
+    "ingredient": "epos:tannin",
+    "amount": 250
+  },
+  "items": [
+    {
+      "ingredient": "minecraft:rabbit_hide",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "epos:wet_leather"
+    }
+  ],
+  "seconds": 2400,
+  "early": 0.5,
+  "when": "hide_detail"
+}

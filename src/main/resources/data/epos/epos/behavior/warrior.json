@@ -1,8 +1,12 @@
 {
   "parent": "epos:watchman",
-  "roams": 32,
-  "chases": 96,
+  "roams": 64,
+  "chases": 192,
   "acts": {
+    "escort": {
+      "type": "epos:escort",
+      "priority": 0
+    },
     "help_own": {
       "type": "epos:help_own",
       "priority": 2,

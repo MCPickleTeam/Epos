@@ -1,0 +1,16 @@
+{
+  "buildings": [
+    "epos:rivudonlan_college",
+    "epos:rivudonlan_university_hall"
+  ],
+  "people": [
+    {
+      "profession": "epos:scholar",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 4
+      }
+    }
+  ]
+}

@@ -1,9 +1,0 @@
-{
-  "settlements": [ "epos:moremia" ],
-  "buildings": [ "epos:moremia_town_row" ],
-  "people": [
-    { "npc": "epos:moremia_peasant", "count": { "type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 3 } },
-    { "npc": "epos:moremia_craftsman", "count": 1, "chance": 0.5 },
-    { "npc": "epos:moremia_trader", "count": 1, "chance": 0.3 }
-  ]
-}

@@ -26,6 +26,7 @@
     },
     {
       "recipe": "epos:hide_frame"
-    }
+    },
+    {}
   ]
 }

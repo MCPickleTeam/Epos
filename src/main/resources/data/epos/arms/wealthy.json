@@ -1,0 +1,12 @@
+{
+  "kinds": { "short_sword": 3, "hunting_sword": 2, "dagger": 3 },
+  "metals": { "iron": 5, "steel": 1 },
+  "parts": {
+    "handle": { "items": { "epos:short_handle": 1 } },
+    "guard": { "items": { "epos:iron_guard": 1 } },
+    "binding": { "items": { "epos:wedge": 2, "epos:iron_nails": 3 } },
+    "wrap": { "chance": 0.8, "items": { "minecraft:leather": 1 } }
+  },
+  "quality": [ 25, 50 ],
+  "worn": [ 0.15, 0.5 ]
+}

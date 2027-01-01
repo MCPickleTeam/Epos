@@ -70,7 +70,7 @@
       "lanes": 1,
       "most_lanes": 3,
       "required": [
-        [ { "building": "epos:graveluhn_market" } ],
+        [ { "building": "epos:graveluhn_market" } ], [ { "weight": 2 }, { "building": "epos:punishment_stage" } ],
         [ { "weight": 1 }, { "building": "epos:graveluhn_church", "weight": 1 } ],
         [ { "building": "epos:tavern" } ],
         [ { "weight": 1 } ],

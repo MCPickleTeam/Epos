@@ -36,6 +36,7 @@ import net.picklejar.epos.client.CombatTooltips;
 import net.picklejar.epos.client.QuestScreen;
 import net.picklejar.epos.client.DodgeInput;
 import net.picklejar.epos.client.SitInput;
+import net.picklejar.epos.client.SurrenderInput;
 import net.picklejar.epos.client.FistGuardInput;
 import net.picklejar.epos.client.FullMapScreen;
 import net.picklejar.epos.client.GuideHud;
@@ -64,6 +65,9 @@ import net.picklejar.epos.client.HintNote;
 import net.picklejar.epos.client.InfoChapters;
 import net.picklejar.epos.client.InfoScreen;
 import net.picklejar.epos.client.Notices;
+import net.picklejar.epos.client.ReputationNumbers;
+import net.picklejar.epos.client.SpeechBubbles;
+import net.picklejar.epos.client.TalkView;
 import net.picklejar.epos.client.TerritoryToast;
 import net.picklejar.epos.client.SeeYa;
 import net.picklejar.epos.client.ThrownSpearRenderer;
@@ -161,9 +165,27 @@ public class EposClient {
         NeoForge.EVENT_BUS.addListener(StationView::onFov);
         NeoForge.EVENT_BUS.addListener(StationView::onScreenOpening);
         NeoForge.EVENT_BUS.addListener(StationView::onMouseButton);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, net.picklejar.epos.client.CaptiveHud::onInteraction);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, StationView::onInteraction);
         NeoForge.EVENT_BUS.addListener(StationView::onRenderLayer);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, StationView::onScroll);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, TalkView::onTick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> ReputationNumbers.tick());
+        NeoForge.EVENT_BUS.addListener(TalkView::onMovement);
+        NeoForge.EVENT_BUS.addListener(net.picklejar.epos.client.Voices::onFrame);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, TalkView::onScroll);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, TalkView::onMouseButton);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, TalkView::onInteraction);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, TalkView::onScreenOpening);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, TalkView::onRenderLayer);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, TalkView::onRenderHand);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, TalkView::onCameraAngles);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, TalkView::onFov);
+        net.picklejar.epos.network.TalkS2C.clientHandler = TalkView::receive;
+        net.picklejar.epos.network.TradeS2C.clientHandler = net.picklejar.epos.client.TradeScreen::receive;
+        net.picklejar.epos.network.SpeechS2C.clientHandler = SpeechBubbles::receive;
+        modEventBus.addListener(SpeechBubbles::registerModifiers);
+        NeoForge.EVENT_BUS.addListener(SpeechBubbles::onRender);
         Smithing.openStation = StationView::enter;
         StationS2C.clientHandler = StationView::receive;
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true,
@@ -176,12 +198,20 @@ public class EposClient {
         NeoForge.EVENT_BUS.addListener(StaminaHud::onClientTick);
         NeoForge.EVENT_BUS.addListener(StaminaHud::onRenderLayer);
         NeoForge.EVENT_BUS.addListener(CombatRose::onClientTick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, net.picklejar.epos.client.GroundItems::onInteraction);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, BreakingClient::onInteraction);
         NeoForge.EVENT_BUS.addListener(BreakingClient::onClientTick);
         BreakingClient.install();
-        net.picklejar.epos.network.KnowledgeS2C.clientHandler = packet -> packet.fresh().stream()
-                .filter(id -> !net.picklejar.epos.map.RegionLore.isRegion(id)).forEach(id -> TerritoryToast.show(Notices.KNOWLEDGE,
-                net.picklejar.epos.knowledge.Knowledge.name(id).getString()));
+        net.picklejar.epos.network.KnowledgeS2C.clientHandler = packet -> {
+            CloudyClouds.learned();
+            if (packet.fresh().stream().anyMatch(id -> net.picklejar.epos.faction.FactionLore.region(id).isPresent())) {
+                ClientSettings.load();
+                ClientSettings.showSpheres = true;
+                ClientSettings.save();
+            }
+            packet.fresh().stream().filter(id -> !net.picklejar.epos.map.RegionLore.isRegion(id)).forEach(id -> TerritoryToast.show(
+                    Notices.KNOWLEDGE, net.picklejar.epos.knowledge.Knowledge.name(id).getString()));
+        };
         net.picklejar.epos.network.NoticeS2C.clientHandler = packet -> {
             var icon = packet.item().isEmpty() ? net.minecraft.world.item.ItemStack.EMPTY
                     : new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(packet.item())));
@@ -199,6 +229,7 @@ public class EposClient {
         NeoForge.EVENT_BUS.addListener(LockOn::onClientTick);
         NeoForge.EVENT_BUS.addListener(DodgeInput::onClientTick);
         NeoForge.EVENT_BUS.addListener(SitInput::onClientTick);
+        NeoForge.EVENT_BUS.addListener(SurrenderInput::onClientTick);
         HitFlowHud.install();
         StatusHud.install();
         WornLayer.install();
@@ -220,11 +251,14 @@ public class EposClient {
             event.registerBlockEntityRenderer(net.picklejar.epos.vat.Vats.VAT_ENTITY.get(), net.picklejar.epos.client.LiquidRenderer::vat);
             event.registerBlockEntityRenderer(net.picklejar.epos.vat.Vats.KETTLE_ENTITY.get(), net.picklejar.epos.client.LiquidRenderer::kettle);
             event.registerBlockEntityRenderer(net.picklejar.epos.smithing.Smithing.MILLSTONE_ENTITY.get(), net.picklejar.epos.client.MillstoneRenderer::new);
+            event.registerBlockEntityRenderer(net.picklejar.epos.craft.FrameWork.ENTITY.get(), net.picklejar.epos.client.HideRenderer::new);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesReceivedEvent event) -> net.picklejar.epos.vat.Vats.receive(event.getRecipeMap()));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> net.picklejar.epos.vat.Vats.receive(net.minecraft.world.item.crafting.RecipeMap.EMPTY));
         modEventBus.addListener(StillItems::registerPipelines);
         NeoForge.EVENT_BUS.addListener(StillItems::onLeave);
+        modEventBus.addListener(net.picklejar.epos.client.StolenMark::register);
+        NeoForge.EVENT_BUS.addListener(net.picklejar.epos.client.StolenMark::tooltip);
         NeoForge.EVENT_BUS.addListener(StillItems::beforeFeatures);
         NeoForge.EVENT_BUS.addListener(StillItems::afterFeatures);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) -> {
@@ -248,6 +282,8 @@ public class EposClient {
                                 net.picklejar.epos.fire.EmberBlockEntity.BURNING, falling.getData(net.picklejar.epos.fire.Hearths.FALLING_WOOD.get()));
                     }
                 }));
+        modEventBus.addListener(net.picklejar.epos.client.anim.CaptivePose::registerModifiers);
+        modEventBus.addListener(net.picklejar.epos.client.GroundItems::registerModifiers);
         LockOn.install();
         net.picklejar.epos.network.GatherS2C.clientHandler = net.picklejar.epos.client.anim.GatherPose::receive;
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(net.picklejar.epos.wood.Woodwork.CHOPPING_ENTITY.get(), net.picklejar.epos.client.ChoppingBlockRenderer::new));
@@ -266,12 +302,19 @@ public class EposClient {
                 event.addListener(net.picklejar.epos.client.MenuNotes.ID, new net.picklejar.epos.client.MenuNotes.Loader()));
         modEventBus.addListener((net.neoforged.neoforge.client.event.AddClientReloadListenersEvent event) ->
                 event.addListener(CreatureLook.RELOAD, new CreatureLook.Loader()));
+        modEventBus.addListener((net.neoforged.neoforge.client.event.AddClientReloadListenersEvent event) ->
+                event.addListener(net.picklejar.epos.client.Actions.ID, new net.picklejar.epos.client.Actions.Loader()));
+        modEventBus.addListener((net.neoforged.neoforge.client.event.AddClientReloadListenersEvent event) ->
+                event.addListener(net.picklejar.epos.client.Voices.ID, new net.picklejar.epos.client.Voices.Loader()));
         container.registerExtensionPoint(IConfigScreenFactory.class,
                 (mod, parent) -> new EposSettingsScreen(parent));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event) ->
                 net.picklejar.epos.client.FullMapScreen.preload(Minecraft.getInstance()));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
             StationView.clear();
+            TalkView.clear();
+            SpeechBubbles.clear();
+            net.picklejar.epos.client.Voices.clear();
             CloudyClouds.clear();
             MapPlaces.clear();
             StatusHud.clear();
@@ -305,6 +348,7 @@ public class EposClient {
         event.register(LockOn.LOCK_KEY);
         event.register(DodgeInput.DODGE_KEY);
         event.register(SitInput.SIT_KEY);
+        event.register(SurrenderInput.SURRENDER_KEY);
         event.register(StationView.MODE_KEY);
     }
 
@@ -349,6 +393,10 @@ public class EposClient {
     public void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
         Identifier layerId = Identifier.fromNamespaceAndPath(Epos.MODID, "interaction_progress");
         event.registerAboveAll(layerId, (gui, deltaTracker) -> InteractionProgressBarRenderer.renderProgressBar(gui, deltaTracker));
+        event.registerAboveAll(Identifier.fromNamespaceAndPath(Epos.MODID, "captive"),
+                (gui, deltaTracker) -> net.picklejar.epos.client.CaptiveHud.render(gui));
+        event.registerAboveAll(Identifier.fromNamespaceAndPath(Epos.MODID, "aim_actions"),
+                (gui, deltaTracker) -> net.picklejar.epos.client.AimActions.render(gui));
         event.registerAboveAll(Identifier.fromNamespaceAndPath(Epos.MODID, "territory_toast"),
                 (gui, deltaTracker) -> TerritoryToast.render(gui));
         event.registerAboveAll(Identifier.fromNamespaceAndPath(Epos.MODID, "breaking"), BreakingClient::render);
@@ -375,6 +423,8 @@ public class EposClient {
                     StationBook.render(gui);
                     StationTray.render(gui);
                 });
+        event.registerAboveAll(Identifier.fromNamespaceAndPath(Epos.MODID, "reputation"), (gui, deltaTracker) -> ReputationNumbers.render(gui));
+        event.registerAboveAll(TalkView.LAYER, (gui, deltaTracker) -> TalkView.render(gui));
         event.registerAboveAll(Identifier.fromNamespaceAndPath(Epos.MODID, "guide"),
                 (gui, deltaTracker) -> GuideHud.render(gui));
     }

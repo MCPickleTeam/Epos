@@ -1,0 +1,15 @@
+{
+  "buildings": [
+    "epos:windmill",
+    "epos:watermill"
+  ],
+  "people": [
+    {
+      "profession": "epos:miller"
+    },
+    {
+      "profession": "epos:peasant",
+      "chance": 0.4
+    }
+  ]
+}

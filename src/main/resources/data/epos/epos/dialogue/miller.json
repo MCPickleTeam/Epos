@@ -1,0 +1,18 @@
+{
+  "parent": "epos:common",
+  "nodes": {
+    "work": {
+      "lines": [
+        {
+          "say": "dialogue.epos.work.miller.1"
+        },
+        {
+          "say": "dialogue.epos.work.miller.2"
+        },
+        {
+          "say": "dialogue.epos.work.miller.3"
+        }
+      ]
+    }
+  }
+}

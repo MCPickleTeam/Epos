@@ -21,6 +21,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.picklejar.epos.Epos;
+import net.picklejar.epos.faction.FactionLore;
+import net.picklejar.epos.knowledge.Knowledge;
 import net.picklejar.epos.map.MapCells;
 import net.picklejar.epos.map.MapPackInfo;
 import net.picklejar.epos.network.MapExploredS2C;
@@ -159,8 +161,21 @@ public final class CloudyClouds {
         }
     }
 
+    private static Set<String> cleared() {
+        Set<String> cleared = new HashSet<>(opened);
+        var player = net.minecraft.client.Minecraft.getInstance().player;
+        if (player != null) {
+            Knowledge.known(player).forEach(id -> FactionLore.region(id).ifPresent(cleared::add));
+        }
+        return Set.copyOf(cleared);
+    }
+
+    public static void learned() {
+        version++;
+    }
+
     public static Painter painter() {
-        return new Painter(theme(), explored.toIntArray(), Set.copyOf(charted), Set.copyOf(opened));
+        return new Painter(theme(), explored.toIntArray(), Set.copyOf(charted), cleared());
     }
 
     private static void paint(Painter painter, int[] source, int[] target, short[] pixelPack, String[] packNames, int width, int height) {

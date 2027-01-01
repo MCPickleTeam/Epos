@@ -384,6 +384,10 @@ public final class CombatData {
                     }
                     for (Map.Entry<String, JsonElement> entry : items.entrySet()) {
                         if (entry.getValue().isJsonObject()) {
+                            String problem = WeaponStats.styleProblem(entry.getValue().getAsJsonObject(), file.getKey() + " (" + entry.getKey() + ")");
+                            if (problem != null) {
+                                Epos.LOGGER.warn(problem);
+                            }
                             merged.remove(entry.getKey());
                             merged.put(entry.getKey(), entry.getValue().getAsJsonObject());
                         }

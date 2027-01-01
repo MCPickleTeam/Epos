@@ -3,6 +3,7 @@ package net.picklejar.epos.worldgen.settlement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
@@ -441,10 +442,10 @@ record Plots(SettlementType type, List<Street> streets, List<YardPlan> yards, Li
         return NONE;
     }
 
-    void build(WorldGenLevel level, ChunkGenerator generator, Terrain terrain, Lanes lanes, int[] owners,
+    void build(WorldGenLevel level, ChunkGenerator generator, Terrain terrain, Identifier land, Lanes lanes, int[] owners,
                Acres acres, List<Camp> gates, BoundingBox area) {
         for (YardPlan yard : yards) {
-            yard.build(level, generator, terrain, type, area);
+            yard.build(level, generator, terrain, type, land, area);
         }
         for (int x = area.minX(); x <= area.maxX(); x++) {
             for (int z = area.minZ(); z <= area.maxZ(); z++) {

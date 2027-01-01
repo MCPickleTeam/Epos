@@ -1,0 +1,15 @@
+{
+  "parent": "epos:common",
+  "nodes": {
+    "work": {
+      "lines": [
+        {
+          "say": "dialogue.epos.work.craftsman.1"
+        },
+        {
+          "say": "dialogue.epos.work.craftsman.2"
+        }
+      ]
+    }
+  }
+}

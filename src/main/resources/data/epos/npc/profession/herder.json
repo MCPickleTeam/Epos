@@ -1,0 +1,17 @@
+{
+  "parent": "epos:peasant",
+  "gear": "epos:herder",
+  "behavior": "epos:herder",
+  "levels": {
+    "vitality": [
+      5,
+      10
+    ],
+    "agility": [
+      5,
+      10
+    ]
+  },
+  "dialogue": "epos:herder",
+  "trade": "epos:herder"
+}

@@ -173,7 +173,7 @@ record Camp(Layout layout, BlockPos front, Direction inward) {
                 if (cell.getX() < area.minX() || cell.getX() > area.maxX() || cell.getZ() < area.minZ() || cell.getZ() > area.maxZ()) {
                     continue;
                 }
-                layout.column(level, cell.atY(terrain.found(level, cell.getX(), cell.getZ())), side, deep, inward);
+                layout.column(level, cell.atY(terrain.found(level, cell.getX(), cell.getZ())), side, deep, inward, Optional.empty());
             }
         }
     }

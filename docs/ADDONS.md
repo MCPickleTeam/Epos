@@ -27,6 +27,38 @@ A part looks on the tool like its own item, put where ours are: draw a head 16×
 and `key` of a part Epos has borrows its look.
 `handle` in a kind is the length JEI shows it with: `short`, `normal`, `long` or the `length` of your own handle. Without it blades get `short`, the rest `normal`.
 
+A metal is the one thing here that lies outside `data`, because its items are made when the game starts: a mod can add one, a datapack cannot.
+Put `epos_metals/index.json` in the root of the jar (`src/main/resources/epos_metals/`), a list of ids: `["adamant"]`, and `epos_metals/<id>.json` beside it for each:
+
+```json
+{
+  "kind": "hard",
+  "color": "#5E7F8C",
+  "names": { "en_us": "Adamant" },
+  "tool": { "tier": "diamond", "speed": 7.5, "durability": 700, "damage": 3.0 },
+  "blows": 16,
+  "mail": 1.3,
+  "heat": { "melts": 1600, "work": [900, 1350], "burns": 1450, "hardness": 1.3 },
+  "alloy": { "minecraft:iron_ingot": [0.85, 0.95], "epos:tin_ingot": [0.05, 0.15] }
+}
+```
+
+| Field | What it is |
+|---|---|
+| `kind` | `hard`: everything, tools and armour too; `soft`: plates, nails, rods and wire; `brittle`: only the ingot |
+| `names` | `en_us` is required. `uk_ua` is optional: a list of four forms (masculine, feminine, neuter, plural) or of one that goes after the noun. Without it the English name is shown |
+| `tool` | `tier` as in `minecraft:incorrect_for_<tier>_tool` or a block tag of your own, `speed`, `durability`, `damage`. Required for every kind |
+| `blows` | hammer blows for a plate; the other pieces are counted from it |
+| `mail` | how well armour of it protects and how long it lasts, iron is 1 |
+| `color` | optional, `#RRGGBB`, the colour of all its items. Without it Epos makes no ingot and does not read `heat` and `alloy` |
+| `heat` | needed with `color`: `melts`, `work` (from and to), `burns` in degrees, `hardness` under the hammer, iron is 1 |
+| `ingot` | optional, the ingot it is forged from, `epos:<id>_ingot` by default |
+| `alloy` | optional, what to melt together: the least and the greatest share of each ingot |
+| `rusted_from` | optional, the id of the metal this one is the rust of. It is not forged from ingots |
+
+For now all items of a metal are in the namespace `epos`, such as `epos:adamant_plate`, whichever mod adds it. Choose an id nobody else has: a second metal with the same id is skipped.
+Items, recipes, textures and names are made by themselves.
+
 Lands work like that too: a landform is a density function in the tag `epos:relief_forms`, `epos/biome` gives a biome its ground and mixes
 landforms, `epos/biome_template` holds ready ones to build on, `epos/land` puts biomes on the map.
 
@@ -40,10 +72,38 @@ An addon takes it out of the list in `data/minecraft/tags/worldgen/world_preset/
 In a world without a mapped land everything else works, and the map and settlements are off.
 A land says which map it is on with `"map": "<addon>:maps/<name>"`; the lands of Terrumbra stay off yours, so colors may repeat.
 
-People are data too. `npc/<id>.json` is a person: clothes, colours, weapons, height, health, `attributes`, `faction`, `outlaw`, `behavior`.
-With `parent` a file takes another one and changes only what it names: `outfit` slot by slot, `palettes` and `attributes` key by key, `null` removes.
-`epos/behavior` lists the `acts` of a group, also with `parent`: an act of the same name replaces the inherited one, `epos:nothing` removes it.
-`epos/household` settles people in buildings, `epos/reputation_rank` holds the ranks. New kinds of acts are registered from code in the registry `epos:act`.
+People are data too, put together from three parts:
+- `npc/land/<id>.json`: `faction` and `palettes`, and under `professions` what differs there, for example `{ "epos:warrior": { "worth": 40 } }`.
+- `npc/profession/<id>.json`: `behavior`, `dialogue`, `trade`, `levels`, `worth`, and the `gear` they wear.
+- `npc/gear/<id>.json`: `outfit`, `weapons`, `offhand`, `drops`.
+Every profession lives in every land by itself: the land `<id>:hill` and the profession `epos:smith` give the person `<id>:hill_smith`. A profession of yours gets its namespace in the name when the land is not yours: `epos:ternus_<id>.cook`. A land has the same id as its settlement, and that one file is all a new land needs. Names of professions are the translations `profession.<ns>.<path>`.
+`grades` of a profession are its levels of mastery: `{ "master": { "weight": 1, "rank": 2, "purse": 2 } }` and whatever else differs. `weight` beside `grades` is that of the ordinary one, `rank` goes from 0 to 2 (1 by default), `purse` multiplies the money. Goods in `epos/trade` with a `rank` are only sold from that rank on.
+Someone without a land is written whole in `npc/<id>.json`: clothes, colours, weapons, height, health, `attributes`, `faction`, `outlaw`, `behavior`, or a `gear`. Such a file also replaces the composed person of the same name.
+With `parent` any of these files takes another one of its kind and changes only what it names: `outfit` slot by slot, `palettes`, `attributes` and `levels` key by key, `null` removes.
+`epos/behavior` lists the `acts` of a group, also with `parent`: an act of the same name replaces the inherited one, `epos:nothing` removes it. `epos:brawl` is a fist fight where nobody dies, `epos:keep_peace` parts brawlers and talks about the offence (node `offence` of their dialogue), `epos:patrol` walks from home to home. The day of a person: `epos:sleep` (`from`, `to`, hours of the day in ticks), `epos:work` (`blocks`, and if you like `lasts`, `rests`, `stroke`, `sound`, `particle`; a finished job puts one more thing into their shop, ripe crops are cut and sown anew) and `epos:eat` (`foods`, `hours`). All three look for their blocks `within` so many blocks of the home; any bed will do, and any block that is a `Sittable`. A choice can have `fine` (a range) and `settles`: `pays`, `forgiven` or `resists`.
+`epos/dialogue` is what a person says, chosen by `dialogue` in their file. `nodes` are the talk: `lines` with `facts`, `reputation` and `unrest`, and `choices` leading `to` other nodes, beginning at `start`. `barks` are the words above the head: `hurt`, `fight`, `chat`, `reply`, `busy`. With `parent` the same names are replaced.
+A choice shows its short `say` text; what the player says aloud is the translation `<say>.said.1`, `.said.2` and so on.
+A temper may hold `speech` with `tempo`, `pitch`, `loud` and `lively`, all 1 by default: how its people sound. Lines appear letter by letter with a short sound under them, so lines of addons sound by themselves. `assets/<id>/epos_voices/*.json` adds such a sound: `{ "weight": 2, "sound": "<id>:entity.person.blip", "low": 0.85, "high": 1.15 }`; each person keeps one and a pitch between `low` and `high`.
+
+`assets/<id>/epos_actions/*.json` says what the use key does with a block, shown beside the crosshair: a list of `{ "blocks": ["#minecraft:beds"], "when": { "open": "false" }, "say": "action.epos.sleep" }`, where `when` is optional. A block with a menu shows Open by itself.
+
+A thing with the item component `epos:owned` belongs to the people of the place: the prompt beside the crosshair says Steal in red. Everything a settlement puts on shelves, tables and racks gets it by itself. A block of yours that hands things out passes them through `Theft.taken(player, stack)`. What was stolen carries `epos:stolen`.
+
+Guards punish with `epos:pillory`, `epos:shackles` (hang them one block above the floor) and `epos:headsman_block`: put them into the buildings of a settlement, and the choices appear in the talk by themselves. Behaviours have two acts for it: `epos:report` for those who run to a guard with what they saw, `epos:escort` for the guards who lead the culprit. `epos:gawk` makes people come and look at a player in the pillory or at the block and think worse of them by `disappoints` (0.1). The ready building is `epos:punishment_stage`; keep it out of some villages by giving the empty choice a weight in `required`.
+
+A person or a profession can have `"levels": { "strength": [3, 9], "vitality": [3, 9], "agility": [3, 8], "fighting": [1, 4] }` on the scale of a player, 1 to 20. Strength and vitality make the body bigger.
+
+The data map `epos:looks` says how a worn item looks, from -20 to 20: `{ "values": { "epos:steel_helmet": 4 } }`. A dialogue with a node `bag` lets its people ask to see the bag; a choice there `settles` with `searched` or `trusted`.
+
+`epos/folk_names` holds names of people by `factions`, `epos/nature` their tempers, where `yields` is how easily they lower a price and `brawls` how readily they answer with fists and `mercy` how readily they spare the one who surrenders. The picture of a temper is `textures/gui/talk/nature/<id>.png`, 12 by 12. A line can ask for `natures`, `opinion` and `met`; a choice can have a `check` (`opinion`, `natures` or `skill` with `level`) that leads to `fails`.
+`epos/trade` is what a person sells and buys, chosen by `trade` in their file. A choice with `"opens": "trade"` opens the trade. Coins are items with a value and a `mint` in the data map `epos:coin`.
+What people have in their pockets when searched is the loot table `epos:people/pockets`, besides the coins of their land.
+`epos/deed` is what changes reputation: `amount`, `daily`, `up_to`, and shares for `allies` and `enemies`.
+`epos/household` settles people in `buildings`, or in all the other houses when there are none: `{ "buildings": ["epos:smithy"], "people": [{ "profession": "epos:smith" }, { "profession": "epos:peasant", "chance": 0.4 }] }`. A list of professions means any one of them, `npc` names a certain person. Without `settlements` it holds for every land, `"instead": true` puts it in place of the others for the same building.
+`epos/reputation_rank` holds the ranks. New kinds of acts are registered from code in the registry `epos:act`.
+Furniture in a building is filled by `"loot"`: a loot table on an entry of `contents`, or on a mark in the `key` of a drawn layout. The tables of the mod are in `loot_table/furniture/`.
+Their entry `epos:gear` takes things from people: `{ "type": "epos:gear", "by": "watchman", "pieces": ["tabard", "helmet"] }` gives one of the pieces that a watchman of that land wears, in the same colours and as worn.
+So a land of your own needs no tables. A full id in `by` is the same person in every land, and `"arms": "epos:watchman"` instead of `by` makes a weapon.
 
 Wild wheat, rye and oats grow by climate, so they come to your biomes by themselves if those are in `minecraft:is_overworld` or `epos:terrumbra_biomes`. To change where they grow or how many there are, replace
 `data/epos/worldgen/placed_feature/wild_wheat.json`, `wild_rye.json` or `wild_oats.json`; to keep them out, replace `data/epos/neoforge/biome_modifier/wild_grains.json`.
@@ -181,6 +241,42 @@ Where creatures live is a biome modifier, `data/<ns>/neoforge/biome_modifier/<an
 or replace `data/epos/neoforge/biome_modifier/creatures_<id>.json` to change how many there are. They stand on grass and soil, in daylight. Loot is an ordinary loot table.
 `minecraft:leather` in it becomes a raw hide for the entity types in the tag `epos:has_hide`.
 
+## Hides and the vat
+
+What can be done on a frame is the data map `epos:frame_work`. For the `hide_frame`, `way` is `scrape`, `dry` (with `seconds`) or `knead`. In it and in recipes of the type `epos:vat`, `"when": "hide_detail"` keeps an entry for worlds with that feature on, `"!hide_detail"` for those with it off.
+`"early": 0.5` in a vat recipe lets things be lifted out after half the time, of a worse quality. The vat hands quality on; materials in the item tag `epos:lends_quality` also hand it to what is crafted of them.
+
+## Breaking blocks
+
+How long a block takes is its hardness, unless it is of a hard kind: `rock`, `ores`, `masonry`, `planks` or `doors`. Add your blocks to the block tag `epos:breaks_as/<kind>` and they follow the world's settings (`breakingHealth` in `timing.yml`).
+`data/<ns>/epos_timers/break/<any>.json` sets one block or tag apart:
+
+```json
+{ "blocks": ["myaddon:iron_grate"], "health": 200 }
+```
+
+`health` is a fixed number (an iron tool takes 6 a blow), `"kind"` takes the number from the settings, `"timed": false` leaves the block to vanilla mining.
+
+`data/<ns>/epos_timers/no_damage/<any>.json` says when blows do nothing at all: a dull thud, no cracks, no stamina spent.
+
+```json
+{
+  "blocks": ["#myaddon:grates"],
+  "except": ["myaddon:rusty_grate"],
+  "when": { "without": ["pickaxe", "#myaddon:saws"] }
+}
+```
+
+| In `when` | Blows do nothing if |
+|---|---|
+| `without` | nothing of this is in hand: `pickaxe`, `axe`, `shovel`, `hoe`, an item or an item `#tag` |
+| `bare_hand` | `true`: the hand is empty or holds no tool |
+| `weak_tool` | `true`: the tool is too weak for the block to drop |
+| `strength_below` | the strength of the player is lower |
+
+All conditions of a file have to be met; of several files for a block one is enough. To switch off a rule of the mod, put a file with `{ "enabled": false }` in its place:
+`data/epos/epos_timers/no_damage/stone_without_pickaxe.json` or `planks_without_axe.json`. The feature `no_damage_rules` switches them all.
+
 ## Java API
 
 From code, use `net.picklejar.epos.api`:
@@ -188,7 +284,10 @@ From code, use `net.picklejar.epos.api`:
 - `EposSmithing`: quality, grade, metal, alloys
 - `EposKnowledge`: what a player knows, granting it, new ways to learn
 - `EposGuide`: quest actions
-- `EposEvents`: hits, guards, wounds, skill gains, knowledge, forged pieces
+- `EposSpeech`: lets any creature say something above its head
+- `EposEvents`: hits, guards, wounds, skill gains, knowledge, forged pieces, speech
+
+Chat bubble mods: listen to `EposEvents.SpeechShown` on the client (`speaker`, `words`, `ticks`), draw your own bubble and cancel the event, then Epos draws nothing. `EposEvents.Speech` fires on the server, where the words can be changed or dropped. Every line also comes to the chat of players within 50 blocks, as `<Name> words`, like a player's message; it has no player behind it, so its sender is the empty UUID.
 
 Timed interactions are in `net.picklejar.epos.timing.api.TimerBindings`. Everything else may change without notice.
 

@@ -11,6 +11,7 @@ import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.combat.CombatData;
+import net.picklejar.epos.combat.WeaponStats;
 
 public final class HeadKinds {
     public record Kind(String id, float speed, float blow, double swing, String mines, String action, String holds, boolean blade,
@@ -73,7 +74,14 @@ public final class HeadKinds {
                 String path = file.getKey().getPath();
                 String id = path.substring(folder.length() + 1, path.length() - 5);
                 try (Reader reader = file.getValue().openAsReader()) {
-                    found.put(id, parse(id, JsonParser.parseReader(reader).getAsJsonObject()));
+                    Kind kind = parse(id, JsonParser.parseReader(reader).getAsJsonObject());
+                    found.put(id, kind);
+                    for (JsonObject set : new JsonObject[] {kind.combatSet(), kind.combatShort()}) {
+                        String problem = WeaponStats.styleProblem(set, file.getKey().toString());
+                        if (problem != null) {
+                            Epos.LOGGER.warn(problem);
+                        }
+                    }
                 } catch (Exception exception) {
                     Epos.LOGGER.warn("Bad head kind " + file.getKey() + ": " + exception.getMessage());
                 }

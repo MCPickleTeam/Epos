@@ -32,6 +32,7 @@ public enum TimerClass {
     BEAT("epos:beat", 30, ExecutorType.CUSTOM),
     GATHER("epos:gather", 16, ExecutorType.VANILLA_USE, 0.5),
     WEAVE("epos:weave", 20, ExecutorType.CUSTOM),
+    SCRAPE("epos:scrape", 10, ExecutorType.CUSTOM),
     SMITHING("epos:smithing", 10, ExecutorType.CUSTOM);
 
     private static final int BLOW_LANDS = 3;
@@ -80,7 +81,7 @@ public enum TimerClass {
 
     public boolean strikes() {
         return switch (this) {
-            case HEW, CHOP, KINDLE, BEAT, STIR, WEAVE, TILL, PATH, SHEAR -> true;
+            case HEW, CHOP, KINDLE, BEAT, STIR, WEAVE, SCRAPE, TILL, PATH, SHEAR -> true;
             default -> false;
         };
     }

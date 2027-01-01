@@ -52,6 +52,7 @@ public final class RunPackGenerator {
                 net.picklejar.epos.common.catalog.blocks.WoolBlocks.generate(Path.of(args[i + 1]));
                 net.picklejar.epos.common.catalog.blocks.ColumnBlocks.generate(Path.of(args[i + 1]));
                 net.picklejar.epos.common.catalog.blocks.MasonryBlocks.generate(Path.of(args[i + 1]));
+                net.picklejar.epos.common.catalog.blocks.BreakTags.generate(Path.of(args[i + 1]));
                 net.picklejar.epos.common.catalog.blocks.WoodBlocks.generate(Path.of(args[i + 1]));
                 net.picklejar.epos.common.catalog.blocks.FireBlocks.generate(Path.of(args[i + 1]));
                 net.picklejar.epos.common.catalog.blocks.VatBlocks.generate(Path.of(args[i + 1]));

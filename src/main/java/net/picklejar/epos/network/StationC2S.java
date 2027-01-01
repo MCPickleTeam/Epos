@@ -24,6 +24,9 @@ public record StationC2S(BlockPos station, boolean at) implements CustomPacketPa
     public static void handle(StationC2S packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
+                if (packet.at() && net.picklejar.epos.entity.Captivity.bound(player)) {
+                    return;
+                }
                 if (packet.at()) {
                     Stations.enter(player, packet.station());
                 } else {

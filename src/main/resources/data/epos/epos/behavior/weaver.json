@@ -1,0 +1,14 @@
+{
+  "parent": "epos:resident",
+  "acts": {
+    "work": {
+      "type": "epos:work",
+      "priority": 5,
+      "blocks": [
+        "minecraft:loom"
+      ],
+      "stroke": 30,
+      "sound": "minecraft:ui.loom.take_result"
+    }
+  }
+}

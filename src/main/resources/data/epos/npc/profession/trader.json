@@ -1,0 +1,18 @@
+{
+  "parent": "epos:peasant",
+  "gear": "epos:trader",
+  "levels": {
+    "strength": [
+      2,
+      7
+    ],
+    "vitality": [
+      3,
+      8
+    ]
+  },
+  "behavior": "epos:trader",
+  "dialogue": "epos:trader",
+  "trade": "epos:trader",
+  "worth": 15
+}

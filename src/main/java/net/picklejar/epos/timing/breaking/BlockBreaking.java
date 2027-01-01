@@ -1,7 +1,6 @@
 package net.picklejar.epos.timing.breaking;
 
 import net.picklejar.epos.wood.Woodwork;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -13,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -54,7 +52,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.block.Block;
 
 public final class BlockBreaking {
-    private record Rule(String what, double health, boolean timed) {
+    private record Rule(String what, double health, String kind, boolean timed) {
     }
 
     private record Blow(ResourceKey<Level> level, BlockPos pos, BlockState state, long start, int ticks) {
@@ -83,6 +81,8 @@ public final class BlockBreaking {
     public static void register() {
         NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) ->
                 event.addListener(Identifier.fromNamespaceAndPath(Epos.MODID, "break_rules"), new Loader()));
+        NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) ->
+                event.addListener(Identifier.fromNamespaceAndPath(Epos.MODID, "no_damage_rules"), new NoDamage.Loader()));
         NeoForge.EVENT_BUS.addListener(BlockBreaking::onTick);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> BLOWS.remove(event.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((LivingDeathEvent event) -> {
@@ -107,9 +107,7 @@ public final class BlockBreaking {
 
     private static Rule rule(BlockState state) {
         for (Rule rule : rules) {
-            if (rule.what().startsWith("#")
-                    ? state.is(TagKey.create(Registries.BLOCK, Identifier.parse(rule.what().substring(1))))
-                    : BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals(rule.what())) {
+            if (NoDamage.is(state, rule.what())) {
                 return rule;
             }
         }
@@ -130,7 +128,9 @@ public final class BlockBreaking {
         if (rule != null && rule.health() > 0) {
             return rule.health();
         }
-        return state.getDestroySpeed(level, pos) * ModConfigs.getTiming().getBreakHealthPerHardness();
+        double own = state.getDestroySpeed(level, pos) * ModConfigs.getTiming().getBreakHealthPerHardness();
+        return rule == null || rule.kind() == null ? own
+                : Math.max(own, ModConfigs.getTiming().getBreakingHealth().getOrDefault(rule.kind(), 0.0));
     }
 
     public static boolean tired(ServerPlayer player) {
@@ -177,7 +177,11 @@ public final class BlockBreaking {
         }
         int ticks = ticks(player);
         BLOWS.put(player.getUUID(), new Blow(player.level().dimension(), pos.immutable(), state, player.level().getGameTime(), ticks));
-        PacketDistributor.sendToPlayer(player, new BreakS2C(pos, ticks, false, false));
+        PacketDistributor.sendToPlayer(player, new BreakS2C(pos, ticks, false, false, NoDamage.stops(player, state)));
+    }
+
+    public static void forget(ServerPlayer player) {
+        BLOWS.remove(player.getUUID());
     }
 
     public static void stop(ServerPlayer player) {
@@ -195,6 +199,25 @@ public final class BlockBreaking {
         return Integer.MIN_VALUE + (int) (pos.asLong() & 0x3FFFFFFF);
     }
 
+    private static void thud(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState state, double part) {
+        var sound = state.getSoundType(level, pos, player);
+        level.playSound(null, pos, sound.getHitSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) * (float) (0.3 + 0.3 * part), sound.getPitch() * 0.5F);
+        hurtFist(player, level, state, part);
+    }
+
+    private static void hurtFist(ServerPlayer player, ServerLevel level, BlockState state, double part) {
+        if (ModConfigs.getTiming().isBreakingBareHandHurts() && bareHanded(player.getMainHandItem()) && state.is(HURTS_BARE_HAND)) {
+            float hurt = (float) (ModConfigs.getTiming().getBreakBareHandDamage() * part);
+            if (hurt > 0) {
+                player.hurtServer(level, level.damageSources().source(BARE_HAND), hurt);
+            }
+            if (player.getRandom().nextDouble() < ModConfigs.getTiming().getBreakBareHandBruiseChance() * part) {
+                Wounds.bruise(player, Wounds.ARMS);
+            }
+            Guide.did(player, "bare_hand");
+        }
+    }
+
     private static boolean strike(ServerPlayer player, Blow blow, double part) {
         ServerLevel level = (ServerLevel) player.level();
         BlockState state = level.getBlockState(blow.pos());
@@ -202,6 +225,10 @@ public final class BlockBreaking {
             return true;
         }
         state = EmberBlock.beneath(level, blow.pos(), state);
+        if (NoDamage.stops(player, state)) {
+            thud(player, level, blow.pos(), state, part);
+            return false;
+        }
         Stamina.spend(player, ModConfigs.getTiming().getBreakStaminaPerBlow() * part);
         var sound = state.getSoundType(level, blow.pos(), player);
         level.playSound(null, blow.pos(), sound.getHitSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) * (float) (0.4 + 0.6 * part), sound.getPitch() * 0.8F);
@@ -214,16 +241,7 @@ public final class BlockBreaking {
         }
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), blow.pos().getX() + 0.5, blow.pos().getY() + 0.5,
                 blow.pos().getZ() + 0.5, (int) (3 + 5 * part), 0.3, 0.3, 0.3, 0.05);
-        if (ModConfigs.getTiming().isBreakingBareHandHurts() && bareHanded(player.getMainHandItem()) && state.is(HURTS_BARE_HAND)) {
-            float hurt = (float) (ModConfigs.getTiming().getBreakBareHandDamage() * part);
-            if (hurt > 0) {
-                player.hurtServer(level, level.damageSources().source(BARE_HAND), hurt);
-            }
-            if (player.getRandom().nextDouble() < ModConfigs.getTiming().getBreakBareHandBruiseChance() * part) {
-                Wounds.bruise(player, Wounds.ARMS);
-            }
-            Guide.did(player, "bare_hand");
-        }
+        hurtFist(player, level, state, part);
         Damage damage = DAMAGE.computeIfAbsent(level.dimension(), key -> new Long2ObjectOpenHashMap<>())
                 .computeIfAbsent(blow.pos().asLong(), key -> new Damage());
         damage.done += (float) (power(player, state) * part);
@@ -266,7 +284,7 @@ public final class BlockBreaking {
                         PacketDistributor.sendToPlayer(player, new BreakS2C(blow.pos(), -1, true, false));
                     } else {
                         again.add(Map.entry(entry.getKey(), new Blow(blow.level(), blow.pos(), blow.state(), player.level().getGameTime(), ticks(player))));
-                        PacketDistributor.sendToPlayer(player, new BreakS2C(blow.pos(), ticks(player), true, false));
+                        PacketDistributor.sendToPlayer(player, new BreakS2C(blow.pos(), ticks(player), true, false, NoDamage.stops(player, blow.state())));
                     }
                 }
             }
@@ -302,13 +320,9 @@ public final class BlockBreaking {
                 try (Reader reader = resource.openAsReader()) {
                     JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
                     double health = json.has("health") ? json.get("health").getAsDouble() : 0;
+                    String kind = json.has("kind") ? json.get("kind").getAsString() : null;
                     boolean timed = !json.has("timed") || json.get("timed").getAsBoolean();
-                    JsonElement blocks = json.get("blocks");
-                    if (blocks.isJsonArray()) {
-                        blocks.getAsJsonArray().forEach(one -> found.add(new Rule(one.getAsString(), health, timed)));
-                    } else {
-                        found.add(new Rule(blocks.getAsString(), health, timed));
-                    }
+                    NoDamage.names(json.get("blocks")).forEach(one -> found.add(new Rule(one, health, kind, timed)));
                 } catch (Exception exception) {
                     Epos.LOGGER.warn("Bad break rule " + file + ": " + exception.getMessage());
                 }

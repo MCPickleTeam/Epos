@@ -1,0 +1,22 @@
+{
+  "parent": "epos:warrior",
+  "gear": "epos:mercenary",
+  "levels": {
+    "strength": [
+      12,
+      17
+    ],
+    "vitality": [
+      11,
+      17
+    ],
+    "agility": [
+      9,
+      14
+    ],
+    "fighting": [
+      12,
+      17
+    ]
+  }
+}

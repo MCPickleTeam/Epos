@@ -1,0 +1,17 @@
+{
+  "parent": "epos:craftsman",
+  "gear": "epos:weaver",
+  "behavior": "epos:weaver",
+  "levels": {
+    "strength": [
+      2,
+      7
+    ],
+    "agility": [
+      6,
+      11
+    ]
+  },
+  "dialogue": "epos:weaver",
+  "trade": "epos:weaver"
+}

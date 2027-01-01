@@ -1,0 +1,17 @@
+{
+  "buildings": [
+    "epos:moremia_castle",
+    "epos:ottorlan_castle",
+    "epos:rivudonlan_castle"
+  ],
+  "people": [
+    {
+      "profession": "epos:warrior",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 3,
+        "max_inclusive": 5
+      }
+    }
+  ]
+}

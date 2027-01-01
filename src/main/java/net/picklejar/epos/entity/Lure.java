@@ -17,6 +17,7 @@ import net.picklejar.epos.combat.Stamina;
 import net.picklejar.epos.combat.Wounds;
 import net.picklejar.epos.common.config.ModConfigs;
 import net.picklejar.epos.handler.ServerState;
+import net.picklejar.epos.faction.Faction;
 import org.jspecify.annotations.Nullable;
 
 final class Lure {
@@ -67,22 +68,27 @@ final class Lure {
         return odds(mob, prey) < ModConfigs.getGameplay().getBlindlingCourage() / 2;
     }
 
-    private static double odds(PathfinderMob mob, LivingEntity prey) {
+    static double odds(PathfinderMob mob, LivingEntity prey) {
         double health = 0;
         double blows = 0;
         for (Mob mate : mob.level().getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(PACK),
-                mate -> mate.getType() == mob.getType() && mate.isAlive())) {
+                mate -> mate.isAlive() && together(mob, mate))) {
             health += mate.getHealth();
             blows += mate.getAttributeValue(Attributes.ATTACK_DAMAGE);
         }
         double theirHealth = health(prey);
         double theirBlows = blows(prey);
         for (LivingEntity friend : prey.level().getEntitiesOfClass(LivingEntity.class, prey.getBoundingBox().inflate(COMPANY),
-                friend -> friend != prey && friend.isAlive() && (friend instanceof Person || friend instanceof Player player && !player.isCreative() && !player.isSpectator()))) {
+                friend -> friend != prey && friend.isAlive() && !together(mob, friend) && (friend instanceof Person || friend instanceof Player player && !player.isCreative() && !player.isSpectator()))) {
             theirHealth += health(friend);
             theirBlows += blows(friend);
         }
         return health * blows / Math.max(1, theirHealth * theirBlows);
+    }
+
+    private static boolean together(PathfinderMob mob, LivingEntity other) {
+        return mob.getType() == other.getType() && (!(mob instanceof Person one) || !(other instanceof Person two)
+                || one == two || one.outlaw() && two.outlaw() || one.relation(two) == Faction.Relation.ALLY);
     }
 
     private static double strength(LivingEntity who) {

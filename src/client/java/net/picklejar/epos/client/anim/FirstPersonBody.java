@@ -37,7 +37,7 @@ public final class FirstPersonBody {
         }
         Minecraft minecraft = Minecraft.getInstance();
         AbstractClientPlayer player = minecraft.player;
-        if (player == null || !CombatAnimator.armed(player) || player.isScoping()) {
+        if (player == null || !CombatAnimator.armed(player) && !GatherPose.yields(player) || player.isScoping()) {
             return;
         }
         if (event.getHand() == InteractionHand.OFF_HAND) {
@@ -88,7 +88,7 @@ public final class FirstPersonBody {
                     ItemDisplayContext.THIRD_PERSON_LEFT_HAND, poseStack, collector, light);
             poseStack.popPose();
         }
-        ItemStack weapon = player.getMainHandItem();
+        ItemStack weapon = GatherPose.yields(player) ? ItemStack.EMPTY : player.getMainHandItem();
         model.rightArm.translateAndRotate(poseStack);
         poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));

@@ -85,7 +85,7 @@ class FactionsTest {
 
     @Test
     void theHighestReachedRankCounts() {
-        List<ReputationRank> ranks = Stream.of(0, -100, 20).map(from -> new ReputationRank(Component.literal("" + from), from, from < 0, List.of())).toList();
+        List<ReputationRank> ranks = Stream.of(0, -100, 20).map(from -> new ReputationRank(Component.literal("" + from), from, from < 0, 1, List.of())).toList();
         assertEquals(0, ReputationRank.of(ranks, 19.9F).orElseThrow().from());
         assertEquals(20, ReputationRank.of(ranks, 20).orElseThrow().from());
         assertEquals(-100, ReputationRank.of(ranks, -1).orElseThrow().from());

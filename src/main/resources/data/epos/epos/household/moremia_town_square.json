@@ -1,8 +1,0 @@
-{
-  "settlements": [ "epos:moremia" ],
-  "buildings": [ "epos:moremia_town_square" ],
-  "people": [
-    { "npc": "epos:moremia_watchman", "count": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 3 } },
-    { "npc": "epos:moremia_trader", "count": { "type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 2 } }
-  ]
-}

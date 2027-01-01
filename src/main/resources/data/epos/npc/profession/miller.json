@@ -1,0 +1,17 @@
+{
+  "parent": "epos:craftsman",
+  "gear": "epos:miller",
+  "behavior": "epos:miller",
+  "levels": {
+    "strength": [
+      8,
+      13
+    ],
+    "vitality": [
+      6,
+      11
+    ]
+  },
+  "dialogue": "epos:miller",
+  "trade": "epos:miller"
+}

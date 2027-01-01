@@ -12,6 +12,7 @@
   },
   "icon": "minecraft:shield",
   "contents": [
+    {"count":2,"parts":[{"side":0,"up":1,"out":0,"block":{"type":"minecraft:simple_state_provider","state":{"Name":"epos:shackles"}}}]},
     {
       "count": 4,
       "chance": 1,
@@ -85,12 +86,12 @@
     { "count": 3, "parts": [ { "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_stool" } } } ] },
     {
       "count": 2,
-      "loot": "epos:furniture/clothes",
+      "loot": "epos:furniture/barracks_clothes",
       "parts": [ { "side": 0, "up": 1, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:fiber_rack" } } } ]
     },
     {
       "count": 1,
-      "loot": "epos:furniture/home",
+      "loot": "epos:furniture/barracks_goods",
       "parts": [
         { "side": 0, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "part": "foot" } } } },
         { "side": 1, "up": 0, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "part": "head" } } } }

@@ -1,0 +1,19 @@
+{
+  "type": "epos:vat",
+  "fluid": {
+    "ingredient": "epos:lye",
+    "amount": 250
+  },
+  "items": [
+    {
+      "ingredient": "epos:soaked_hide",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "epos:loosened_hide"
+    }
+  ],
+  "seconds": 360
+}

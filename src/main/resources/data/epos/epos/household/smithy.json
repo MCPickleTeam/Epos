@@ -1,0 +1,14 @@
+{
+  "buildings": [
+    "epos:smithy"
+  ],
+  "people": [
+    {
+      "profession": "epos:smith"
+    },
+    {
+      "profession": "epos:peasant",
+      "chance": 0.4
+    }
+  ]
+}

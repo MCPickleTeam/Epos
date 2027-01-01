@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
@@ -268,11 +269,11 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
         }
     }
 
-    private void stock(WorldGenLevel level, YardPlan yard, BoundingBox area, RandomSource random) {
+    private void stock(WorldGenLevel level, YardPlan yard, Identifier land, BoundingBox area, RandomSource random) {
         int wide = size.width() / 2 - 1;
         int deep = size.depth() / 2 - 2;
         Room vault = new Room(frame, main, side, forward - 1, size, floor, contents, look, roof, cellar, bedding, sunken, counter, animals);
-        vault.scatter(level, yard, area, random, contents, wide, deep, VAULT, false, cells(wide, deep, (across, ahead) -> across != 0 || ahead == -deep));
+        vault.scatter(level, yard, land, area, random, contents, wide, deep, VAULT, false, cells(wide, deep, (across, ahead) -> across != 0 || ahead == -deep));
     }
 
     private void roofed(WorldGenLevel level, SettlementType type, RandomSource random, YardPlan yard, BlockPos ground,
@@ -684,10 +685,10 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
         level.setBlock(pos, turned(look.shutters().get().getState(level, random, pos), out), 2);
     }
 
-    void furnish(WorldGenLevel level, YardPlan yard, int index, BoundingBox area) {
+    void furnish(WorldGenLevel level, YardPlan yard, Identifier land, int index, BoundingBox area) {
         RandomSource random = RandomSource.create(level.getSeed() ^ Mth.getSeed(yard.x(), 20 + index, yard.z()));
         if (frame == BuildingType.Frame.MOUND) {
-            stock(level, yard, area, random);
+            stock(level, yard, land, area, random);
             return;
         }
         if (frame == BuildingType.Frame.POND) {
@@ -706,21 +707,21 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
         if (stoked()) {
             House.Stove stove = look.house().stove().orElseThrow();
             Spot hearth = new Spot(wide, -1, -1, 0);
-            put(level, yard, area, within(BuildingType.Stack.of(stove.parts()), hearth, wide, deep), hearth, 0, free);
+            put(level, yard, land, area, within(BuildingType.Stack.of(stove.parts()), hearth, wide, deep), hearth, 0, free);
             free.remove(Spot.key(wide - 2, -1));
             float luck = random.nextFloat();
             Optional<BuildingType.Stack> bunk = stove.bunk().filter(found -> luck < found.chance());
-            bunk.ifPresent(found -> put(level, yard, area, found, hearth, 0, free));
+            bunk.ifPresent(found -> put(level, yard, land, area, found, hearth, 0, free));
             if (bunk.isEmpty()) {
-                scatter(level, yard, area, random, stove.bed().stream().toList(), wide, deep, 0, false, free);
+                scatter(level, yard, land, area, random, stove.bed().stream().toList(), wide, deep, 0, false, free);
             }
         }
         int inner = frame == BuildingType.Frame.PEN && !animals.isEmpty() ? 1 : 0;
-        scatter(level, yard, area, random, contents, wide - inner, deep - inner, 0, frame != BuildingType.Frame.CLOSED, free);
+        scatter(level, yard, land, area, random, contents, wide - inner, deep - inner, 0, frame != BuildingType.Frame.CLOSED, free);
         if (cellar.isPresent()) {
             int under = hole.get().width() / 2 - 1;
             int back = hole.get().depth() / 2 - 1;
-            scatter(level, yard, area, random, cellar.get().contents(), under, back, -hole.get().height() - 1, false,
+            scatter(level, yard, land, area, random, cellar.get().contents(), under, back, -hole.get().height() - 1, false,
                     cells(under, back, (across, ahead) -> stair(hole.get(), across, ahead) < 0
                             && stair(hole.get(), across - 1, ahead) < 0));
         }
@@ -729,8 +730,8 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
             int along = roof.shape() == House.Shape.ALONG ? wide : wide - inset;
             int row = ridgeAhead() ? deep : deep - inset;
             Set<Long> above = cells(along, row, (across, ahead) -> !climb(across, ahead) && !chimney(across, ahead) && (across < -1 || !half()));
-            look.loft().get().rooms().ifPresent(room -> divide(level, yard, area, room, along, row, above));
-            scatter(level, yard, area, random, look.loft().get().contents(), along, row, STOREY, false, above);
+            look.loft().get().rooms().ifPresent(room -> divide(level, yard, land, area, room, along, row, above));
+            scatter(level, yard, land, area, random, look.loft().get().contents(), along, row, STOREY, false, above);
         }
         bedding.ifPresent(straw -> strew(level, yard, area, straw, wide, deep));
         if (yard.decay().isEmpty()) {
@@ -764,14 +765,14 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
                 ? Math.abs(ChunkPos.getZ(spot.cell(part))) <= deep : Math.abs(ChunkPos.getX(spot.cell(part))) <= wide).toList());
     }
 
-    private void divide(WorldGenLevel level, YardPlan yard, BoundingBox area, BuildingType.Stack room, int wide, int deep, Set<Long> free) {
+    private void divide(WorldGenLevel level, YardPlan yard, Identifier land, BoundingBox area, BuildingType.Stack room, int wide, int deep, Set<Long> free) {
         int step = 1 + room.parts().stream().mapToInt(BuildingType.Part::side).max().orElse(0);
         for (int way = -1; way <= 1; way += 2) {
             for (int along = 0; along <= 2 * (ridgeAhead() ? deep : wide); along += step) {
                 Spot spot = ridgeAhead() ? new Spot(-way * wide, way * (deep - along), way, 0) : new Spot(way * (along - wide), -way * deep, 0, way);
                 BuildingType.Stack fitting = within(room, spot, wide, deep);
                 if (fitting.parts().stream().allMatch(part -> free.contains(spot.cell(part)))) {
-                    put(level, yard, area, fitting, spot, STOREY, free);
+                    put(level, yard, land, area, fitting, spot, STOREY, free);
                 }
             }
         }
@@ -805,7 +806,7 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
         return cells;
     }
 
-    private void scatter(WorldGenLevel level, YardPlan yard, BoundingBox area, RandomSource random, List<BuildingType.Stack> stacks,
+    private void scatter(WorldGenLevel level, YardPlan yard, Identifier land, BoundingBox area, RandomSource random, List<BuildingType.Stack> stacks,
                          int wide, int deep, int up, boolean middle, Set<Long> free) {
         List<Spot> spots = new ArrayList<>();
         for (int across = -wide; across <= wide; across++) {
@@ -828,7 +829,7 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
                 List<Spot> fitting = spots.stream().filter(spot -> !(hung && lit(spot)) && stack.parts().stream().allMatch(part -> free.contains(spot.cell(part))))
                         .toList();
                 if (!fitting.isEmpty()) {
-                    put(level, yard, area, stack, fitting.get(random.nextInt(fitting.size())), up, free);
+                    put(level, yard, land, area, stack, fitting.get(random.nextInt(fitting.size())), up, free);
                 }
             }
         }
@@ -839,7 +840,7 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
         return window(front, spot.across(), spot.ahead());
     }
 
-    private void put(WorldGenLevel level, YardPlan yard, BoundingBox area, BuildingType.Stack stack, Spot spot, int up, Set<Long> free) {
+    private void put(WorldGenLevel level, YardPlan yard, Identifier land, BoundingBox area, BuildingType.Stack stack, Spot spot, int up, Set<Long> free) {
         Direction inward = spot.way(yard.front());
         for (BuildingType.Part part : stack.parts()) {
             long cell = spot.cell(part);
@@ -856,7 +857,7 @@ record Room(BuildingType.Frame frame, boolean main, int side, int forward, Build
             }
             fill(level, pos, part.data());
             if (stack.loot().isPresent() && yard.decay().isEmpty() && level.getBlockEntity(pos) instanceof StockedBlockEntity stocked) {
-                stocked.stock(stack.loot().get(), level.getSeed() ^ Mth.getSeed(pos));
+                stocked.stock(stack.loot().get(), level.getSeed() ^ Mth.getSeed(pos), land);
             }
         }
         stack.flue().ifPresent(flue -> {

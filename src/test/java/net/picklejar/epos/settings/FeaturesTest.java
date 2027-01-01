@@ -35,6 +35,7 @@ class FeaturesTest {
         Features.apply(Map.of());
         assertFalse(Features.on(Feature.SIMPLE_CRAFTS));
         assertFalse(Features.on(Feature.SIMPLE_SMITHING));
+        assertFalse(Features.on(Feature.HIDE_DETAIL));
     }
 
     @Test

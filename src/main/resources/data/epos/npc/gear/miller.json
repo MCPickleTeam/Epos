@@ -1,0 +1,52 @@
+{
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:linen_shirt",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "trousers",
+      "options": [
+        {
+          "item": "epos:linen_trousers",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "hat",
+      "chance": 0.8,
+      "options": [
+        {
+          "item": "epos:padded_coif",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "gloves",
+      "chance": 0,
+      "options": [
+        {
+          "item": "epos:leather_gloves",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.15,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    }
+  ]
+}

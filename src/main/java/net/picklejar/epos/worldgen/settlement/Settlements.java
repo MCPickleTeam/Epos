@@ -1248,12 +1248,13 @@ public final class Settlements {
         gates.forEach(gate -> gate.build(level, terrain, area));
         for (int i = 0; i < here.size(); i++) {
             Plan plan = plan(here.get(i));
-            plan.plots().build(level, generator, terrain, lanes, owners.get(i), plan.fields().acres(terrain), plan.gates(), area);
+            Identifier land = level.registryAccess().lookupOrThrow(SettlementType.REGISTRY).getKey(here.get(i).type());
+            plan.plots().build(level, generator, terrain, land, lanes, owners.get(i), plan.fields().acres(terrain), plan.gates(), area);
             for (YardPlan yard : plan.plots().yards()) {
                 Household.settle(level, here.get(i).type(), yard, area);
             }
             for (Jetty jetty : plan.jetties()) {
-                jetty.build(level, generator, terrain, here.get(i).type(), area);
+                jetty.build(level, generator, terrain, here.get(i).type(), land, area);
             }
         }
         rests.forEach(camp -> camp.build(level, terrain, area));

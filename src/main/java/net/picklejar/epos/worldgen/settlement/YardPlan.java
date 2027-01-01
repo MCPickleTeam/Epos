@@ -2,6 +2,7 @@ package net.picklejar.epos.worldgen.settlement;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -98,7 +99,7 @@ record YardPlan(int street, int side, double start, double end, int back, int de
         return away > BLEND ? natural : Mth.lerp(Terrain.ease((away - EAVES) / (BLEND - EAVES)), floor, natural);
     }
 
-    void build(WorldGenLevel level, ChunkGenerator generator, Terrain terrain, SettlementType type, BoundingBox area) {
+    void build(WorldGenLevel level, ChunkGenerator generator, Terrain terrain, SettlementType type, Identifier land, BoundingBox area) {
         int reach = Math.max(Math.max(walk, building.half() + building.apart() + EAVES), building.wheel()
                 .map(wheel -> Math.max(wheel.radius(), building.width() / 2 + WHEEL_OUT + 1)).orElse(0));
         for (int blockX = Math.max(area.minX(), x - reach); blockX <= Math.min(area.maxX(), x + reach); blockX++) {
@@ -121,7 +122,7 @@ record YardPlan(int street, int side, double start, double end, int back, int de
                         && building.rooms().stream().noneMatch(room -> room.holds(side, forward))) {
                     put(level, random, building.paving().get(), new BlockPos(blockX, floor, blockZ));
                 }
-                building.layout().ifPresent(layout -> draw(level, type, random, layout, new BlockPos(column, floor, row), side, forward));
+                building.layout().ifPresent(layout -> draw(level, type, land, random, layout, new BlockPos(column, floor, row), side, forward));
                 if (building.wheel().isPresent()) {
                     roll(level, random, building.wheel().get(), new BlockPos(blockX, floor, blockZ), side - building.width() / 2, forward);
                 }
@@ -135,7 +136,7 @@ record YardPlan(int street, int side, double start, double end, int back, int de
             }
         }
         for (int i = 0; i < building.rooms().size(); i++) {
-            building.rooms().get(i).furnish(level, this, i, area);
+            building.rooms().get(i).furnish(level, this, land, i, area);
         }
         building.model().ifPresent(model -> building.place(level, model, x, floor, z, front, area));
         decay.filter(fall -> !building.pond()).ifPresent(fall -> fall.crumble(level, generator, this, area));
@@ -147,7 +148,7 @@ record YardPlan(int street, int side, double start, double end, int back, int de
                 .anyMatch(other -> other != rooms.get(index) && other.holds(side, forward));
     }
 
-    private void draw(WorldGenLevel level, SettlementType type, RandomSource random, Layout layout, BlockPos ground, int side, int forward) {
+    private void draw(WorldGenLevel level, SettlementType type, Identifier land, RandomSource random, Layout layout, BlockPos ground, int side, int forward) {
         int across = building.width() / 2 - side;
         int deep = building.depth() / 2 - forward;
         if (across < 0 || deep < 0 || across >= layout.width() || deep >= layout.depth()) {
@@ -156,7 +157,7 @@ record YardPlan(int street, int side, double start, double end, int back, int de
         if (building.mound().isPresent() && layout.bare(across, deep)) {
             return;
         }
-        layout.column(level, ground, across, deep, front.getOpposite());
+        layout.column(level, ground, across, deep, front.getOpposite(), decay.isEmpty() ? Optional.of(land) : Optional.empty());
         layout.signed(across, deep).ifPresent(up -> building.type().ifPresent(holder -> type.signs().hang(level, random, ground.above(up), front, holder)));
     }
 

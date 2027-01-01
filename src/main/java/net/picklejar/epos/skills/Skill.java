@@ -18,6 +18,7 @@ public enum Skill {
     SURVIVAL(Category.OTHER, false),
     CRAFTSMANSHIP(Category.OTHER, true),
     SMITHING(Category.OTHER, true),
+    SPEECH(Category.OTHER, true),
     STEALTH(Category.OTHER, false),
     ALCHEMY(Category.OTHER, false);
 

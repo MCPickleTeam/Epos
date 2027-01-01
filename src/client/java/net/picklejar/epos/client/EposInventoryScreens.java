@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.picklejar.epos.client.smithing.CrateScreen;
+import net.picklejar.epos.entity.SearchMenu;
 import net.picklejar.epos.equipment.TooHeavyTho;
 import net.picklejar.epos.equipment.EposInventoryMenu;
 import net.picklejar.epos.mixin.SlotPositionAccessor;
@@ -34,6 +35,7 @@ public final class EposInventoryScreens {
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(EposInventoryMenu.TYPE.get(), EposInventoryScreen::new);
         event.register(Smithing.CRATE_MENU.get(), CrateScreen::new);
+        event.register(SearchMenu.TYPE.get(), SearchScreen::new);
     }
 
     public static void onScreenOpening(ScreenEvent.Opening event) {

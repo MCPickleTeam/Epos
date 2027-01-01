@@ -10,12 +10,17 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.picklejar.epos.Epos;
 
-public record BreakS2C(BlockPos pos, int ticks, boolean struck, boolean refused) implements CustomPacketPayload {
+public record BreakS2C(BlockPos pos, int ticks, boolean struck, boolean refused, boolean dull) implements CustomPacketPayload {
     public static final Type<BreakS2C> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Epos.MODID, "break_blow"));
     public static final StreamCodec<RegistryFriendlyByteBuf, BreakS2C> STREAM_CODEC =
             StreamCodec.composite(BlockPos.STREAM_CODEC, BreakS2C::pos, ByteBufCodecs.VAR_INT, BreakS2C::ticks,
-                    ByteBufCodecs.BOOL, BreakS2C::struck, ByteBufCodecs.BOOL, BreakS2C::refused, BreakS2C::new);
+                    ByteBufCodecs.BOOL, BreakS2C::struck, ByteBufCodecs.BOOL, BreakS2C::refused,
+                    ByteBufCodecs.BOOL, BreakS2C::dull, BreakS2C::new);
     public static volatile Consumer<BreakS2C> clientHandler;
+
+    public BreakS2C(BlockPos pos, int ticks, boolean struck, boolean refused) {
+        this(pos, ticks, struck, refused, false);
+    }
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

@@ -1,8 +1,12 @@
 {
-  "roams": 20,
-  "chases": 32,
+  "roams": 64,
+  "chases": 160,
   "talks": true,
   "acts": {
+    "escort": {
+      "type": "epos:escort",
+      "priority": 0
+    },
     "swim": {
       "type": "epos:swim",
       "priority": 0
@@ -13,15 +17,15 @@
     },
     "stroll": {
       "type": "epos:stroll",
-      "priority": 6
+      "priority": 7
     },
     "look_at_players": {
       "type": "epos:look_at_players",
-      "priority": 7
+      "priority": 8
     },
     "look_around": {
       "type": "epos:look_around",
-      "priority": 8
+      "priority": 9
     },
     "fight": {
       "type": "epos:fight",
@@ -33,7 +37,7 @@
     },
     "keep_near_home": {
       "type": "epos:keep_near_home",
-      "priority": 5
+      "priority": 6
     },
     "fight_back": {
       "type": "epos:fight_back",
@@ -56,6 +60,16 @@
     "arm": {
       "type": "epos:arm_when_needed",
       "priority": 0
+    },
+    "keep_peace": {
+      "type": "epos:keep_peace",
+      "priority": 3,
+      "within": 28
+    },
+    "patrol": {
+      "type": "epos:patrol",
+      "priority": 5,
+      "rests": 200
     }
   }
 }

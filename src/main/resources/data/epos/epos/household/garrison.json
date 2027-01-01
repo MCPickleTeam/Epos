@@ -1,0 +1,20 @@
+{
+  "buildings": [
+    "epos:castle",
+    "epos:command_tent",
+    "epos:kamerlan_command_tent",
+    "epos:kamerlan_castle",
+    "epos:kurin",
+    "epos:graveluhn_lodge"
+  ],
+  "people": [
+    {
+      "profession": "epos:warrior",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+      }
+    }
+  ]
+}

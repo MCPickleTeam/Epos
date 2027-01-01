@@ -12,6 +12,9 @@ public record WeaponStats(DamageProfile panel, double baseImpact, double blockIm
     public static final int FISTS = 4;
     public static final int SHIELD = 5;
 
+    private static final java.util.Map<String, Integer> STYLES = java.util.Map.of(
+            "one_handed", ONE_HANDED, "longsword", LONGSWORD, "polearm", POLEARM, "heavy", HEAVY);
+
     public static final double DEFAULT_REACH = 2.3;
 
     public static final WeaponStats UNARMED = new WeaponStats(new DamageProfile(0, 1.0, 0), 8, 0.2, 0.5, 1.25,
@@ -43,12 +46,16 @@ public record WeaponStats(DamageProfile panel, double baseImpact, double blockIm
     }
 
     static int style(String name) {
-        return switch (name) {
-            case "longsword" -> LONGSWORD;
-            case "polearm" -> POLEARM;
-            case "heavy" -> HEAVY;
-            default -> ONE_HANDED;
-        };
+        return STYLES.getOrDefault(name, ONE_HANDED);
+    }
+
+    public static String styleProblem(JsonObject json, String where) {
+        if (json == null || !json.has("style")) {
+            return null;
+        }
+        String name = json.get("style").isJsonPrimitive() ? json.get("style").getAsString() : json.get("style").toString();
+        return STYLES.containsKey(name) ? null : "Unknown weapon style \"" + name + "\" in " + where + ", one_handed is used. Known styles: "
+                + String.join(", ", new java.util.TreeSet<>(STYLES.keySet()));
     }
 
     static double number(JsonObject json, String key, double fallback) {

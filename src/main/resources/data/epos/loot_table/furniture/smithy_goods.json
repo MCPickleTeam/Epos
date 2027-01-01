@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.2 }],
+      "entries": [
+        { "type": "minecraft:item", "name": "epos:rusty_iron_helmet", "weight": 3, "functions": [{ "function": "minecraft:set_damage", "damage": { "type": "minecraft:uniform", "min": 0.3, "max": 0.75 } }] },
+        { "type": "minecraft:item", "name": "epos:rusty_iron_mail_coif", "weight": 2, "functions": [{ "function": "minecraft:set_damage", "damage": { "type": "minecraft:uniform", "min": 0.3, "max": 0.75 } }] },
+        { "type": "minecraft:item", "name": "epos:rusty_iron_vambraces", "weight": 2, "functions": [{ "function": "minecraft:set_damage", "damage": { "type": "minecraft:uniform", "min": 0.3, "max": 0.75 } }] },
+        { "type": "minecraft:item", "name": "epos:rusty_iron_greaves", "weight": 2, "functions": [{ "function": "minecraft:set_damage", "damage": { "type": "minecraft:uniform", "min": 0.3, "max": 0.75 } }] }
+      ]
+    },
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 1, "max": 3 },
+      "entries": [
+        { "type": "minecraft:item", "name": "epos:iron_nails", "weight": 5, "functions": [{ "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 8 } }] },
+        { "type": "minecraft:item", "name": "epos:rivets", "weight": 4, "functions": [{ "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 8 } }] },
+        { "type": "minecraft:item", "name": "minecraft:charcoal", "weight": 3, "functions": [{ "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 2, "max": 5 } }] },
+        { "type": "minecraft:item", "name": "minecraft:iron_ingot", "weight": 2 },
+        { "type": "minecraft:item", "name": "epos:iron_hatchet_blade", "weight": 1 },
+        { "type": "minecraft:item", "name": "epos:iron_hammer_head", "weight": 1 },
+        { "type": "minecraft:item", "name": "epos:iron_hoe_head", "weight": 1 },
+        { "type": "minecraft:item", "name": "epos:iron_shovel_head", "weight": 1 },
+        { "type": "minecraft:item", "name": "epos:iron_spear_head", "weight": 1 },
+        { "type": "minecraft:item", "name": "epos:tongs", "weight": 1 }
+      ]
+    }
+  ]
+}

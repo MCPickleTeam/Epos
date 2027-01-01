@@ -22,6 +22,7 @@ import net.picklejar.epos.equipment.EquipmentItem;
 import net.picklejar.epos.equipment.EquipmentSlotKind;
 import net.picklejar.epos.equipment.EposInventoryMenu;
 import net.picklejar.epos.equipment.Layering;
+import net.picklejar.epos.equipment.Looks;
 import net.picklejar.epos.network.StatusS2C;
 import net.picklejar.epos.skills.Skills;
 
@@ -36,6 +37,9 @@ public class EposInventoryScreen extends AbstractContainerScreen<EposInventoryMe
     private static final int TEXT_DIM = 0xFF9A8670;
     private static final Identifier ZONES = Identifier.fromNamespaceAndPath(Epos.MODID, "textures/gui/condition_screen.png");
     private static final Identifier HITFLOW = Identifier.fromNamespaceAndPath(Epos.MODID, "textures/gui/hud/hitflow.png");
+    private static final int LOOKS_X = 143;
+    private static final int LOOKS_Y = 172;
+    private static final int LOOKS_REACH = 40;
     private static final int BOX_LEFT_X = 8;
     private static final int BOX_RIGHT_X = 212;
     private static final int BOX_WIDTH = 31;
@@ -69,6 +73,7 @@ public class EposInventoryScreen extends AbstractContainerScreen<EposInventoryMe
         InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, leftPos + 94, topPos + 24, leftPos + 170,
                 topPos + 160, 54, 0.0625F, mouseX, mouseY, minecraft.player);
         extractBody(graphics, mouseX, mouseY);
+        extractLooks(graphics, mouseX, mouseY);
         extractRows(graphics);
         extractBoxes(graphics, mouseX, mouseY);
     }
@@ -101,6 +106,22 @@ public class EposInventoryScreen extends AbstractContainerScreen<EposInventoryMe
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         graphics.text(font, title, titleLabelX, titleLabelY, TEXT, false);
+    }
+
+    private void extractLooks(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        int looks = Looks.of(minecraft.player);
+        int middle = leftPos + LOOKS_X;
+        int y = topPos + LOOKS_Y;
+        int at = middle + Math.round((float) looks * LOOKS_REACH / Looks.MOST);
+        int color = looks < 0 ? 0xFFC0473A : looks > 0 ? 0xFFE0B860 : TEXT_DIM;
+        graphics.fill(Math.min(middle, at), y, Math.max(middle, at) + 1, y + 1, color);
+        graphics.fill(middle, y - 1, middle + 1, y + 2, TEXT_DIM);
+        graphics.fill(at - 1, y - 2, at + 2, y + 3, color);
+        String value = looks > 0 ? "+" + looks : String.valueOf(looks);
+        graphics.text(font, value, at - font.width(value) / 2, y - 11, color, true);
+        if (Math.abs(mouseX - middle) <= LOOKS_REACH + 3 && mouseY >= y - 11 && mouseY <= y + 4) {
+            graphics.setTooltipForNextFrame(font, font.split(Component.translatable("condition.epos.looks", value), 200), mouseX, mouseY);
+        }
     }
 
     private void extractBody(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {

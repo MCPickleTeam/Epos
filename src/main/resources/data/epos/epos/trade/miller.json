@@ -1,0 +1,65 @@
+{
+  "purse_min": 25,
+  "purse_max": 55,
+  "sells": [
+    {
+      "item": "minecraft:wheat",
+      "price": 5,
+      "count": 4,
+      "stock": 6
+    },
+    {
+      "item": "epos:rye_grain",
+      "price": 5,
+      "count": 4,
+      "stock": 4,
+      "chance": 0.8
+    },
+    {
+      "item": "epos:oat_grain",
+      "price": 5,
+      "count": 4,
+      "stock": 4,
+      "chance": 0.8
+    },
+    {
+      "item": "minecraft:wheat_seeds",
+      "price": 2,
+      "count": 4,
+      "stock": 4
+    },
+    {
+      "item": "epos:straw_sheaf",
+      "price": 3,
+      "count": 2,
+      "stock": 4,
+      "chance": 0.8
+    },
+    {
+      "item": "minecraft:hay_block",
+      "price": 12,
+      "stock": 3,
+      "chance": 0.7
+    }
+  ],
+  "buys": [
+    {
+      "items": "minecraft:wheat",
+      "price": 2,
+      "count": 4,
+      "limit": 8
+    },
+    {
+      "items": "epos:rye_grain",
+      "price": 2,
+      "count": 4,
+      "limit": 8
+    },
+    {
+      "items": "epos:oat_grain",
+      "price": 2,
+      "count": 4,
+      "limit": 8
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "epos:monk",
+  "levels": {
+    "strength": [
+      1,
+      4
+    ],
+    "vitality": [
+      2,
+      6
+    ]
+  },
+  "dialogue": "epos:scholar",
+  "palettes": {
+    "habit": [
+      "#2A3A52",
+      "#4A2A3A",
+      "#26262E"
+    ]
+  }
+}

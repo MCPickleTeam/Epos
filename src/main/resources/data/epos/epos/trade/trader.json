@@ -1,0 +1,104 @@
+{
+  "purse_min": 60,
+  "purse_max": 140,
+  "sells": [
+    {
+      "item": "epos:linen_cloth",
+      "price": 10,
+      "stock": 4
+    },
+    {
+      "item": "epos:wool_cloth",
+      "price": 12,
+      "stock": 4,
+      "chance": 0.8
+    },
+    {
+      "item": "epos:salt_shard",
+      "price": 6,
+      "count": 2,
+      "stock": 5
+    },
+    {
+      "item": "epos:cordage",
+      "price": 5,
+      "count": 2,
+      "stock": 5
+    },
+    {
+      "item": "epos:belt_pouch",
+      "price": 30,
+      "stock": 1,
+      "chance": 0.6
+    },
+    {
+      "item": "epos:felt_hat",
+      "price": 18,
+      "stock": 2,
+      "chance": 0.6
+    },
+    {
+      "item": "minecraft:paper",
+      "price": 8,
+      "count": 3,
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:lantern",
+      "price": 28,
+      "stock": 2,
+      "chance": 0.5,
+      "reputation": 20
+    },
+    {
+      "item": "minecraft:compass",
+      "price": 90,
+      "stock": 1,
+      "chance": 0.35,
+      "reputation": 50
+    }
+  ],
+  "buys": [
+    {
+      "items": "#minecraft:wool",
+      "price": 3,
+      "limit": 12
+    },
+    {
+      "items": "minecraft:leather",
+      "price": 5,
+      "limit": 8
+    },
+    {
+      "items": "epos:raw_hide",
+      "price": 4,
+      "limit": 6
+    },
+    {
+      "items": "epos:linen_cloth",
+      "price": 5,
+      "limit": 4
+    },
+    {
+      "items": "minecraft:feather",
+      "price": 2,
+      "count": 4,
+      "limit": 4
+    },
+    {
+      "items": "#c:ingots",
+      "price": 9,
+      "limit": 4
+    },
+    {
+      "items": "minecraft:honeycomb",
+      "price": 4,
+      "limit": 4
+    },
+    {
+      "items": "#c:gems",
+      "price": 25,
+      "limit": 2
+    }
+  ]
+}

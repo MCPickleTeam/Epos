@@ -1,0 +1,66 @@
+{
+  "purse_min": 30,
+  "purse_max": 80,
+  "sells": [
+    {
+      "item": "epos:rivets",
+      "price": 8,
+      "count": 4,
+      "stock": 4
+    },
+    {
+      "item": "epos:iron_nails",
+      "price": 8,
+      "count": 4,
+      "stock": 4
+    },
+    {
+      "item": "epos:tongs",
+      "price": 26,
+      "stock": 1,
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:bucket",
+      "price": 34,
+      "stock": 1,
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:shears",
+      "price": 30,
+      "stock": 1,
+      "chance": 0.4
+    },
+    {
+      "item": "minecraft:charcoal",
+      "price": 6,
+      "count": 4,
+      "stock": 4
+    }
+  ],
+  "buys": [
+    {
+      "items": "#c:ingots",
+      "price": 10,
+      "limit": 6
+    },
+    {
+      "items": "#minecraft:coals",
+      "price": 2,
+      "count": 4,
+      "limit": 6
+    },
+    {
+      "items": "#minecraft:logs",
+      "price": 3,
+      "count": 4,
+      "limit": 6
+    },
+    {
+      "items": "epos:raw_hide",
+      "price": 4,
+      "limit": 3
+    }
+  ]
+}

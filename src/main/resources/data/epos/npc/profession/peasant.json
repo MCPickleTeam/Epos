@@ -1,0 +1,51 @@
+{
+  "gear": "epos:peasant",
+  "levels": {
+    "strength": [
+      3,
+      9
+    ],
+    "vitality": [
+      3,
+      9
+    ],
+    "agility": [
+      3,
+      8
+    ],
+    "fighting": [
+      1,
+      4
+    ]
+  },
+  "behavior": "epos:peasant",
+  "dialogue": "epos:peasant",
+  "trade": "epos:peasant",
+  "worth": 10,
+  "skill": "novice",
+  "health": 20,
+  "speed": 0.3,
+  "fears": {
+    "entities": [
+      "epos:blindling"
+    ],
+    "within": 14
+  },
+  "faces": {
+    "prefix": "epos:textures/entity/npc/face_",
+    "count": 16
+  },
+  "palettes": {
+    "linen": [
+      "#E4DCC4",
+      "#D8CCAE",
+      "#CFC3A0",
+      "#F0EAD8"
+    ],
+    "leather": [
+      "#4A3220",
+      "#5A3E26",
+      "#3A2618"
+    ]
+  }
+}

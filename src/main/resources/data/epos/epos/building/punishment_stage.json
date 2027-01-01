@@ -1,0 +1,207 @@
+{
+  "common": true,
+  "layouts": [
+    {
+      "weight": 1,
+      "data": {
+        "sunk": 1,
+        "mirrored": true,
+        "key": {
+          ".": {
+            "block": {
+              "type": "minecraft:weighted_state_provider",
+              "entries": [
+                {
+                  "weight": 4,
+                  "data": {
+                    "Name": "minecraft:dirt_path"
+                  }
+                },
+                {
+                  "weight": 2,
+                  "data": {
+                    "Name": "minecraft:coarse_dirt"
+                  }
+                },
+                {
+                  "weight": 1,
+                  "data": {
+                    "Name": "minecraft:grass_block"
+                  }
+                }
+              ]
+            }
+          },
+          "#": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:stripped_oak_log",
+                "Properties": {
+                  "axis": "y"
+                }
+              }
+            }
+          },
+          "=": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:oak_beam",
+                "Properties": {
+                  "axis": "x"
+                }
+              }
+            }
+          },
+          "|": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:oak_beam",
+                "Properties": {
+                  "axis": "z"
+                }
+              }
+            }
+          },
+          "-": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_slab",
+                "Properties": {
+                  "type": "top"
+                }
+              }
+            }
+          },
+          "s": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_stairs",
+                "Properties": {
+                  "facing": "north",
+                  "half": "bottom"
+                }
+              }
+            }
+          },
+          "I": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:oak_beam",
+                "Properties": {
+                  "axis": "y"
+                }
+              }
+            }
+          },
+          "f": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:oak_fence"
+              }
+            }
+          },
+          "P": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:pillory",
+                "Properties": {
+                  "facing": "south"
+                }
+              }
+            }
+          },
+          "H": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:headsman_block",
+                "Properties": {
+                  "facing": "south"
+                }
+              }
+            }
+          },
+          "v": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:vat",
+                "Properties": {
+                  "axis": "y",
+                  "closed": "true",
+                  "sealed": "false"
+                }
+              }
+            }
+          },
+          "t": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "epos:thatch"
+              }
+            }
+          },
+          "l": {
+            "block": {
+              "type": "minecraft:simple_state_provider",
+              "state": {
+                "Name": "minecraft:lantern"
+              }
+            }
+          }
+        },
+        "layers": [
+          [
+            ".........",
+            ".........",
+            ".........",
+            ".........",
+            ".........",
+            "........."
+          ],
+          [
+            "",
+            "   ss",
+            "#==--===#",
+            "|-------|",
+            "|-------|",
+            "#=======#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "  P   H",
+            "        v",
+            "IfffIfffI"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "I   I   I"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "l       l"
+          ]
+        ]
+      }
+    }
+  ]
+}

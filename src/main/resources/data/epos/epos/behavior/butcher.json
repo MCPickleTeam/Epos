@@ -1,0 +1,18 @@
+{
+  "parent": "epos:resident",
+  "acts": {
+    "work": {
+      "type": "epos:work",
+      "priority": 5,
+      "blocks": [
+        "epos:maple_table",
+        "epos:oak_table",
+        "epos:pine_table",
+        "epos:birch_table",
+        "epos:spruce_table"
+      ],
+      "stroke": 24,
+      "sound": "minecraft:block.wood.hit"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "people": [
+    {
+      "profession": "epos:peasant",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+      }
+    },
+    {
+      "profession": "epos:militia",
+      "chance": 0.2
+    }
+  ]
+}

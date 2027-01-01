@@ -1,0 +1,115 @@
+{
+  "purse_min": 40,
+  "purse_max": 90,
+  "sells": [
+    {
+      "item": "epos:iron_nails",
+      "price": 8,
+      "count": 4,
+      "stock": 4
+    },
+    {
+      "item": "epos:rivets",
+      "price": 8,
+      "count": 4,
+      "stock": 4
+    },
+    {
+      "item": "minecraft:charcoal",
+      "price": 6,
+      "count": 4,
+      "stock": 4
+    },
+    {
+      "item": "epos:tongs",
+      "price": 26,
+      "stock": 1,
+      "chance": 0.6
+    },
+    {
+      "item": "minecraft:bucket",
+      "price": 34,
+      "stock": 1,
+      "chance": 0.6
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "price": 18,
+      "stock": 4,
+      "chance": 0.7,
+      "rank": 1
+    },
+    {
+      "item": "epos:iron_hammer_head",
+      "price": 30,
+      "stock": 1,
+      "chance": 0.6,
+      "rank": 1
+    },
+    {
+      "item": "epos:iron_hatchet_blade",
+      "price": 30,
+      "stock": 1,
+      "chance": 0.6,
+      "rank": 1
+    },
+    {
+      "item": "epos:iron_hoe_head",
+      "price": 26,
+      "stock": 1,
+      "chance": 0.5,
+      "rank": 1
+    },
+    {
+      "item": "epos:iron_shovel_head",
+      "price": 22,
+      "stock": 1,
+      "chance": 0.5,
+      "rank": 1
+    },
+    {
+      "item": "epos:steel_ingot",
+      "price": 45,
+      "stock": 3,
+      "rank": 2
+    },
+    {
+      "item": "epos:steel_hammer_head",
+      "price": 75,
+      "stock": 1,
+      "rank": 2
+    },
+    {
+      "item": "epos:iron_helmet",
+      "price": 120,
+      "stock": 1,
+      "chance": 0.7,
+      "rank": 2,
+      "reputation": 20
+    }
+  ],
+  "buys": [
+    {
+      "items": "#c:ingots",
+      "price": 10,
+      "limit": 6
+    },
+    {
+      "items": "#minecraft:coals",
+      "price": 2,
+      "count": 4,
+      "limit": 6
+    },
+    {
+      "items": "#c:raw_materials",
+      "price": 4,
+      "limit": 8
+    },
+    {
+      "items": "#minecraft:logs",
+      "price": 3,
+      "count": 4,
+      "limit": 4
+    }
+  ]
+}

@@ -24,7 +24,7 @@ public record FistGuardC2S(boolean raised) implements CustomPacketPayload {
     public static void handle(FistGuardC2S packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
-                HandsUp.set(player, packet.raised());
+                HandsUp.set(player, packet.raised() && !net.picklejar.epos.entity.Captivity.bound(player));
             }
         });
     }

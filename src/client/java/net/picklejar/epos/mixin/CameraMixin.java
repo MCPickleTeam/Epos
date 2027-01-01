@@ -10,6 +10,8 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.picklejar.epos.client.LockOn;
+import net.picklejar.epos.client.TalkView;
+import net.picklejar.epos.client.anim.CaptivePose;
 import net.picklejar.epos.client.smithing.StationView;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -28,6 +30,9 @@ public abstract class CameraMixin {
     private static final double EPOS_PULL_IN = 1.4;
     @Unique
     private static double epos$blend;
+
+    @Shadow
+    private boolean detached;
 
     @Shadow
     public abstract Vec3 position();
@@ -51,8 +56,12 @@ public abstract class CameraMixin {
             return;
         }
         if (!isDetached() && entity() == minecraft.player) {
-            Vec3 low = GatherPose.camera(position());
+            Vec3 low = TalkView.camera(CaptivePose.camera(minecraft.player, GatherPose.camera(position())));
             setPosition(low.x, low.y, low.z);
+            if (TalkView.showsPlayer()) {
+                detached = true;
+                return;
+            }
         }
         boolean wanted = LockOn.active() && isDetached() && minecraft.options.getCameraType() == CameraType.THIRD_PERSON_BACK
                 && entity() == minecraft.player;

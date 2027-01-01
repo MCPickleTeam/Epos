@@ -1,0 +1,14 @@
+{
+  "parent": "epos:resident",
+  "acts": {
+    "work": {
+      "type": "epos:work",
+      "priority": 5,
+      "blocks": [
+        "epos:millstone"
+      ],
+      "stroke": 30,
+      "sound": "minecraft:block.grindstone.use"
+    }
+  }
+}

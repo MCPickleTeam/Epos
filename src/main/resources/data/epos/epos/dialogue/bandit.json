@@ -1,0 +1,124 @@
+{
+  "nodes": {
+    "extort": {
+      "lines": [
+        {
+          "say": "dialogue.epos.extort.stop.1"
+        },
+        {
+          "say": "dialogue.epos.extort.stop.2"
+        },
+        {
+          "say": "dialogue.epos.extort.stop.3"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.extort.ask.pay",
+          "to": "extort_paid",
+          "settles": "pays",
+          "check": {
+            "fails": "extort_firm"
+          }
+        },
+        {
+          "say": "dialogue.epos.extort.ask.talk",
+          "to": "extort_let_go",
+          "settles": "forgiven",
+          "check": {
+            "skill": "speech",
+            "level": 6,
+            "fails": "extort_firm"
+          },
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.extort.ask.resist",
+          "settles": "resists"
+        }
+      ]
+    },
+    "extort_firm": {
+      "lines": [
+        {
+          "say": "dialogue.epos.extort.firm.1"
+        },
+        {
+          "say": "dialogue.epos.extort.firm.2"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.extort.ask.pay",
+          "to": "extort_paid",
+          "settles": "pays",
+          "check": {
+            "fails": "extort_firm"
+          }
+        },
+        {
+          "say": "dialogue.epos.extort.ask.resist",
+          "settles": "resists"
+        }
+      ]
+    },
+    "extort_paid": {
+      "lines": [
+        {
+          "say": "dialogue.epos.extort.paid.1"
+        },
+        {
+          "say": "dialogue.epos.extort.paid.2"
+        }
+      ],
+      "ends": true
+    },
+    "extort_let_go": {
+      "lines": [
+        {
+          "say": "dialogue.epos.extort.let_go.1"
+        }
+      ],
+      "ends": true
+    }
+  },
+  "barks": {
+    "fight": [
+      {
+        "say": "dialogue.epos.bark.bandit.1"
+      },
+      {
+        "say": "dialogue.epos.bark.bandit.2"
+      }
+    ],
+    "hurt": [
+      {
+        "say": "dialogue.epos.bark.bandit.3"
+      }
+    ],
+    "spare": [
+      {
+        "say": "dialogue.epos.bark.bandit.spare.1"
+      },
+      {
+        "say": "dialogue.epos.bark.bandit.spare.2"
+      }
+    ],
+    "no_mercy": [
+      {
+        "say": "dialogue.epos.bark.bandit.no_mercy.1"
+      },
+      {
+        "say": "dialogue.epos.bark.bandit.no_mercy.2"
+      },
+      {
+        "say": "dialogue.epos.bark.bandit.no_mercy.3"
+      }
+    ],
+    "resist": [
+      {
+        "say": "dialogue.epos.bark.bandit.resist.1"
+      }
+    ]
+  }
+}

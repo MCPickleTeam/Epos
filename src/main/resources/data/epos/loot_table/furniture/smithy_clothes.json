@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 1, "max": 2 },
+      "entries": [
+        { "type": "epos:gear", "by": "smith", "pieces": ["gloves"], "weight": 4 },
+        { "type": "epos:gear", "by": "smith", "pieces": ["shirt"], "weight": 2 },
+        { "type": "epos:gear", "by": "smith", "pieces": ["shoes"], "weight": 2 },
+        { "type": "epos:gear", "by": "smith", "pieces": ["helmet"], "weight": 1 }
+      ]
+    }
+  ]
+}

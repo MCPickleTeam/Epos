@@ -1,0 +1,102 @@
+{
+  "parent": "epos:peasant",
+  "gear": "epos:craftsman",
+  "levels": {
+    "strength": [
+      7,
+      12
+    ],
+    "vitality": [
+      4,
+      10
+    ]
+  },
+  "behavior": "epos:resident",
+  "dialogue": "epos:craftsman",
+  "trade": "epos:craftsman",
+  "worth": 15,
+  "weight": 6,
+  "palettes": {
+    "fine": [
+      "#5B1F2A",
+      "#1F3A4A",
+      "#2F4A2A",
+      "#4A2A4A",
+      "#7A5A1E"
+    ]
+  },
+  "grades": {
+    "apprentice": {
+      "weight": 3,
+      "rank": 0,
+      "purse": 0.5,
+      "worth": 8,
+      "height": [
+        0.92,
+        0.96
+      ],
+      "outfit": [
+        {
+          "slot": "helmet",
+          "chance": 0,
+          "options": [
+            {
+              "item": "epos:felt_hat",
+              "palette": "drab"
+            }
+          ]
+        },
+        {
+          "slot": "shoes",
+          "chance": 0.6,
+          "options": [
+            {
+              "item": "epos:leather_shoes",
+              "palette": "leather"
+            }
+          ]
+        }
+      ]
+    },
+    "master": {
+      "weight": 1,
+      "rank": 2,
+      "purse": 2,
+      "worth": 30,
+      "outfit": [
+        {
+          "slot": "shirt",
+          "options": [
+            {
+              "item": "epos:wool_cotte",
+              "palette": "fine"
+            }
+          ]
+        },
+        {
+          "slot": "tabard",
+          "chance": 0.6,
+          "options": [
+            {
+              "item": "epos:shoulder_mantle",
+              "palette": "fine"
+            }
+          ]
+        },
+        {
+          "slot": "shoes",
+          "options": [
+            {
+              "item": "epos:riding_boots",
+              "palette": "leather"
+            },
+            {
+              "item": "epos:leather_shoes",
+              "palette": "leather"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

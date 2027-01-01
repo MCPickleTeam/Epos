@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.25 }],
+      "entries": [
+        { "type": "epos:gear", "arms": "epos:watchman" }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.12 }],
+      "entries": [
+        { "type": "epos:gear", "by": "warrior", "pieces": ["chainmail"], "weight": 1 }
+      ]
+    },
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 1, "max": 2 },
+      "entries": [
+        { "type": "epos:gear", "by": "watchman", "pieces": ["tabard"], "weight": 4 },
+        { "type": "epos:gear", "by": "watchman", "pieces": ["shirt"], "weight": 4 },
+        { "type": "epos:gear", "by": "watchman", "pieces": ["hat"], "weight": 2 },
+        { "type": "epos:gear", "by": "militia", "pieces": ["tabard"], "weight": 2 },
+        { "type": "epos:gear", "by": "watchman", "pieces": ["shoes"], "weight": 1 }
+      ]
+    }
+  ]
+}

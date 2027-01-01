@@ -1,8 +1,0 @@
-{
-  "settlements": [ "epos:rivudonlan" ],
-  "buildings": [ "epos:rivudonlan_town_square" ],
-  "people": [
-    { "npc": "epos:rivudonlan_watchman", "count": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 3 } },
-    { "npc": "epos:rivudonlan_trader", "count": { "type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 2 } }
-  ]
-}

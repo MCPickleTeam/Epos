@@ -1,5 +1,0 @@
-{
-  "settlements": [ "epos:kamerlan" ],
-  "buildings": [ "epos:kamerlan_command_tent" ],
-  "people": [ { "npc": "epos:kamerlan_warrior", "count": { "type": "minecraft:uniform", "min_inclusive": 2, "max_inclusive": 3 } } ]
-}

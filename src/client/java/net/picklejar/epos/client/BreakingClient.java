@@ -28,6 +28,7 @@ public final class BreakingClient {
     private static BlockPos vanilla;
     private static long start;
     private static int ticks;
+    private static boolean dull;
     private static long rest;
     private static BlockPos pending;
     private static int held;
@@ -134,6 +135,7 @@ public final class BreakingClient {
         if (packet.ticks() > 0) {
             start = minecraft.level.getGameTime();
             ticks = packet.ticks();
+            dull = packet.dull();
             CombatAnimator.start(minecraft.player.getId(), SwingS2C.WORK, direction(minecraft), ticks / 20F / 0.85F,
                     Swing.style(minecraft.player.getMainHandItem()));
             return;
@@ -149,7 +151,7 @@ public final class BreakingClient {
 
     public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (ticks <= 0 || target == null || minecraft.level == null) {
+        if (ticks <= 0 || dull || target == null || minecraft.level == null) {
             return;
         }
         float progress = Math.min(1F, (minecraft.level.getGameTime() - start + delta.getGameTimeDeltaPartialTick(true)) / ticks);

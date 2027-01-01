@@ -33,8 +33,14 @@ public class BuiltInBindings {
                 .targetFilter((ctx, binding) -> ctx.hasBlockTarget()
                         && ChoppingBlock.ready(ctx.player().level(), ctx.targetPos(), ctx.stack())).build());
 
+        resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.SCRAPE)
+                .targetFilter((ctx, binding) -> ctx.hasBlockTarget() && !ctx.player().isSecondaryUseActive()
+                        && WorkFrameBlock.scrapes(ctx.player().level(), ctx.targetPos())
+                        && WorkFrameBlock.ready(ctx.player().level(), ctx.targetPos(), ctx.stack())).build());
+
         resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.WEAVE)
                 .targetFilter((ctx, binding) -> ctx.hasBlockTarget() && !ctx.player().isSecondaryUseActive()
+                        && !WorkFrameBlock.scrapes(ctx.player().level(), ctx.targetPos())
                         && WorkFrameBlock.ready(ctx.player().level(), ctx.targetPos(), ctx.stack())).build());
 
         resolver.addBindingFirst(TimerBinding.builder().target(TimerClass.HEW)

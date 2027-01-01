@@ -15,5 +15,6 @@
       "id": "minecraft:leather"
     }
   ],
-  "seconds": 900
+  "seconds": 900,
+  "when": "!hide_detail"
 }

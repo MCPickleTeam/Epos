@@ -1,12 +1,18 @@
 package net.picklejar.epos.entity;
 
+import com.mojang.serialization.Codec;
+import net.minecraft.world.entity.Pose;
+import net.picklejar.epos.entity.behavior.Acts;
+import net.picklejar.epos.faction.Villages;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -37,26 +43,69 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.combat.Shields;
 import net.picklejar.epos.entity.behavior.Behavior;
+import net.picklejar.epos.entity.behavior.Sleep;
 import net.picklejar.epos.equipment.EquipmentSlotKind;
+import net.picklejar.epos.equipment.Layering;
+import net.picklejar.epos.equipment.Looks;
+import net.picklejar.epos.equipment.WornSync;
 import net.picklejar.epos.faction.Faction;
 import net.picklejar.epos.faction.Factions;
 import net.picklejar.epos.faction.Reputation;
-import net.picklejar.epos.faction.ReputationRank;
+import net.picklejar.epos.furniture.GearLoot;
+import net.picklejar.epos.furniture.Seat;
+import net.picklejar.epos.network.WornS2C;
+import net.picklejar.epos.skills.Build;
+import net.picklejar.epos.talk.Conversing;
+import net.picklejar.epos.talk.Dialogue;
+import net.picklejar.epos.talk.FolkNames;
+import net.picklejar.epos.talk.Memories;
+import net.picklejar.epos.talk.Nature;
+import net.picklejar.epos.talk.Talks;
+import net.picklejar.epos.talk.Voice;
+import net.picklejar.epos.trade.Coin;
+import net.picklejar.epos.trade.Shop;
+import net.picklejar.epos.trade.Wares;
 import org.jspecify.annotations.Nullable;
 
 public class Person extends Monster {
     private static final EntityDataAccessor<String> FACE = SynchedEntityData.defineId(Person.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> KIND = SynchedEntityData.defineId(Person.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> NAME = SynchedEntityData.defineId(Person.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> NATURE = SynchedEntityData.defineId(Person.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> TITLE = SynchedEntityData.defineId(Person.class, EntityDataSerializers.STRING);
+    private static final float REPUTE_WEIGHS = 0.2F;
+    private static final float NEIGHBOURS_WEIGH = 0.5F;
+    private static final int TELLS_EVERY = 100;
+    private static final long DAY = 24000;
+    private static final ResourceKey<LootTable> POCKETS = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(Epos.MODID, "people/pockets"));
     private static final String DEFAULT_FACE = Epos.MODID + ":textures/entity/npc/face_00.png";
 
     private final NonNullList<ItemStack> kept = NonNullList.withSize(EquipmentSlotKind.KEPT.length, ItemStack.EMPTY);
     private boolean rolled;
     private ItemStack stowed = ItemStack.EMPTY;
+    private @Nullable List<ItemStack> pockets;
     private boolean called;
     private Behavior.Whole behavior = Behavior.Whole.NONE;
+    private @Nullable Voice voice;
+    private static final float LOOKS_WEIGH = 0.75F;
+
+    private Build build = Build.COMMON;
+    private Memories memories = new Memories();
+    private Shop shop = new Shop();
+    private @Nullable Quarrel quarrel;
+    private @Nullable String village;
+    private boolean asking;
+    private boolean lay;
+    private boolean dozes;
 
     public Person(EntityType<? extends Person> type, Level level) {
         super(type, level);
@@ -90,6 +139,15 @@ public class Person extends Monster {
         return recipe == null ? 0 : recipe.worth();
     }
 
+    public @Nullable Voice voice() {
+        return voice;
+    }
+
+    public Identifier dialogue() {
+        NpcRecipes.Recipe recipe = recipe();
+        return recipe == null ? Dialogue.COMMON : recipe.dialogue();
+    }
+
     public boolean outlaw() {
         NpcRecipes.Recipe recipe = recipe();
         return recipe != null && recipe.outlaw();
@@ -106,7 +164,7 @@ public class Person extends Monster {
 
     @Override
     public boolean canAttack(LivingEntity other) {
-        return super.canAttack(other) && (!hasHome() || getHomePosition().closerToCenterThan(other.position(), behavior.chases()));
+        return super.canAttack(other) && !Downed.is(other) && !Captivity.bound(other) && !Surrender.spares(this, other) && (!hasHome() || getHomePosition().closerToCenterThan(other.position(), behavior.chases()));
     }
 
     public void draw() {
@@ -120,6 +178,129 @@ public class Person extends Monster {
         if (stowed.isEmpty()) {
             stowed = getMainHandItem();
             setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        }
+    }
+
+    public boolean asleep() {
+        return isSleeping() || dozes;
+    }
+
+    public void dozes(boolean dozes) {
+        this.dozes = dozes;
+    }
+
+    public @Nullable String village() {
+        return village;
+    }
+
+    @Nullable Quarrel quarrel() {
+        return quarrel;
+    }
+
+    void quarrel(@Nullable Quarrel quarrel) {
+        this.quarrel = quarrel;
+    }
+
+    boolean fights() {
+        return behavior.acts().stream().anyMatch(entry -> entry.act() instanceof Acts.Fight);
+    }
+
+    public boolean brawls(LivingEntity other) {
+        return quarrel != null && quarrel.foe.equals(other.getUUID()) && quarrel.serious() && quarrel.bold() && !quarrel.deadly();
+    }
+
+    public boolean brawling() {
+        return getTarget() != null && brawls(getTarget());
+    }
+
+    public boolean attackedWithWeapon() {
+        return quarrel != null && quarrel.deadly();
+    }
+
+    public boolean afraid() {
+        return quarrel != null && quarrel.serious() && !fights() && (quarrel.deadly() || !quarrel.bold());
+    }
+
+    public boolean strikesBack(LivingEntity other) {
+        return !(other instanceof Player) || faction() == null || outlaw() || quarrel != null && quarrel.serious() && !afraid();
+    }
+
+    public void pickQuarrel(ServerPlayer player) {
+        quarrel = Quarrel.pick(this, player);
+        setTarget(player);
+        if (voice != null) {
+            voice.bark("quarrel");
+        }
+    }
+
+    public void calmDown() {
+        quarrel = null;
+        setTarget(null);
+        setLastHurtByMob(null);
+        getNavigation().stop();
+    }
+
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || Downed.is(this) || Captivity.helpless(this);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide()) {
+            return;
+        }
+        Captivity.tick(this);
+        boolean lies = Downed.is(this) && isAlive();
+        if (lies != lay) {
+            lay = lies;
+            setPose(lies ? Pose.SLEEPING : Pose.STANDING);
+            if (!lies && isAlive()) {
+                setHealth(Math.max(getHealth(), getMaxHealth() / 2));
+                if (voice != null) {
+                    voice.bark("lost");
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
+        if (faction() == null || outlaw()) {
+            return;
+        }
+        if (quarrel != null && quarrel.over(level)) {
+            calmDown();
+        }
+        if (village == null && hasHome() && !asking) {
+            asking = true;
+            Villages.around(level, getHomePosition(), faction()).thenAcceptAsync(found -> {
+                village = found;
+                Villages.of(level).lives(found, this);
+            }, level.getServer());
+        }
+        if (village != null && tickCount % TELLS_EVERY == 0) {
+            level.players().stream().filter(player -> memories.met(player.getUUID()) > 0 || opinion(player) != 0).forEach(this::tell);
+        }
+    }
+
+    private float opinion(Player player) {
+        return memories.opinion(player.getUUID(), day(), character());
+    }
+
+    private void tell(ServerPlayer player) {
+        if (village != null) {
+            Villages.of(player.level()).thinks(village, this, player, opinion(player));
+        }
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (village != null && level() instanceof ServerLevel level) {
+            Villages.of(level).dies(village, this, (source.getEntity() == null ? getKillCredit() : source.getEntity()) instanceof ServerPlayer player ? player : null);
         }
     }
 
@@ -159,6 +340,10 @@ public class Person extends Monster {
         called = true;
     }
 
+    public Build build() {
+        return build;
+    }
+
     public boolean novice() {
         NpcRecipes.Recipe recipe = recipe();
         return recipe != null && recipe.novice();
@@ -169,6 +354,9 @@ public class Person extends Monster {
         super.defineSynchedData(builder);
         builder.define(FACE, DEFAULT_FACE);
         builder.define(KIND, "");
+        builder.define(NAME, "");
+        builder.define(NATURE, "");
+        builder.define(TITLE, "");
     }
 
     public Identifier face() {
@@ -176,10 +364,116 @@ public class Person extends Monster {
         return face != null ? face : Identifier.parse(DEFAULT_FACE);
     }
 
+    public boolean named() {
+        return !entityData.get(NAME).isEmpty();
+    }
+
+    public Component trade() {
+        return getTypeName();
+    }
+
+    public @Nullable Wares wares() {
+        NpcRecipes.Recipe recipe = recipe();
+        return recipe == null || recipe.trade() == null ? null : registryAccess().lookupOrThrow(Wares.REGISTRY).getValue(recipe.trade());
+    }
+
+    public Shop shop() {
+        Wares wares = wares();
+        if (wares != null) {
+            shop.restock(wares, recipe().mastery(), day(), getRandom());
+        }
+        return shop;
+    }
+
+    public void makes() {
+        Wares wares = wares();
+        if (wares != null) {
+            shop().made(wares, recipe().mastery(), getRandom());
+        }
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+        return getVehicle() instanceof Seat ? getRemovalReason() == null || getRemovalReason().shouldSave() : super.shouldBeSaved();
+    }
+
+    @Override
+    public boolean save(ValueOutput output) {
+        return getVehicle() instanceof Seat ? saveAsPassenger(output) : super.save(output);
+    }
+
+    private void setNature(@Nullable Identifier nature) {
+        entityData.set(NATURE, nature == null ? "" : nature.toString());
+    }
+
+    public @Nullable Identifier nature() {
+        String nature = entityData.get(NATURE);
+        return nature.isEmpty() ? null : Identifier.tryParse(nature);
+    }
+
+    public Nature character() {
+        return Nature.of(registryAccess(), nature());
+    }
+
+    private long day() {
+        return level().getGameTime() / DAY;
+    }
+
+    public float attitude(Player player) {
+        float repute = faction() == null ? 0 : Reputation.of(player, faction()) * REPUTE_WEIGHS;
+        float neighbours = player instanceof ServerPlayer known && village != null ? Villages.of(known.level()).standing(village, known) * NEIGHBOURS_WEIGH : 0;
+        return Math.clamp(opinion(player) + character().trust() + impression(player) + neighbours + Math.clamp(repute, -40, 40), -Memories.MOST, Memories.MOST);
+    }
+
+    private float impression(Player player) {
+        return Looks.of(player) * (outlaw() ? -LOOKS_WEIGH : LOOKS_WEIGH);
+    }
+
+    public int met(Player player) {
+        return memories.met(player.getUUID());
+    }
+
+    public void meet(Player player) {
+        memories.met(player.getUUID(), day(), character());
+    }
+
+    public boolean once(Player player, String what) {
+        return memories.once(player.getUUID(), what, day(), character());
+    }
+
+    public void think(Player player, float by) {
+        if (by != 0) {
+            memories.think(player.getUUID(), by, day(), character());
+            if (player instanceof ServerPlayer known) {
+                tell(known);
+            }
+        }
+    }
+
+    private void become() {
+        if (!named()) {
+            entityData.set(NAME, FolkNames.roll(registryAccess(), faction(), getRandom()));
+        }
+        if (nature() == null) {
+            setNature(Nature.roll(registryAccess(), getRandom()));
+        }
+    }
+
+    @Override
+    public Component getName() {
+        return hasCustomName() || !named() ? super.getName() : FolkNames.shown(entityData.get(NAME));
+    }
+
     @Override
     protected Component getTypeName() {
         Identifier kind = kind();
-        return kind == null ? super.getTypeName() : Component.translatable("entity." + kind.getNamespace() + "." + kind.getPath());
+        if (kind == null) {
+            return super.getTypeName();
+        }
+        String title = entityData.get(TITLE);
+        Language words = Language.getInstance();
+        int grade = title.lastIndexOf('.');
+        return Component.translatable(title.isEmpty() ? kind.toLanguageKey("entity") : words.has(title) || !words.has(title.substring(0, grade)) ? title : title.substring(0, grade));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -192,15 +486,13 @@ public class Person extends Monster {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (hand != InteractionHand.MAIN_HAND || faction() == null || level().isClientSide() || !behavior.talks() || getTarget() != null) {
+        if (hand != InteractionHand.MAIN_HAND || faction() == null || level().isClientSide() || !behavior.talks() || getTarget() != null || Downed.is(this) || Captivity.helpless(this)) {
             return super.mobInteract(player, hand);
         }
-        if (player instanceof ServerPlayer speaker) {
-            List<Component> words = Reputation.rank(player, faction()).map(ReputationRank::greetings).orElse(List.of());
-            if (!words.isEmpty()) {
-                getLookControl().setLookAt(player);
-                speaker.sendOverlayMessage(Component.translatable("reputation.epos.says", getDisplayName(), words.get(getRandom().nextInt(words.size()))));
-            }
+        if (asleep()) {
+            Sleep.rouse(this, player);
+        } else if (player instanceof ServerPlayer speaker) {
+            Talks.open(speaker, this);
         }
         return InteractionResult.SUCCESS;
     }
@@ -215,6 +507,7 @@ public class Person extends Monster {
         if (recipe == null) {
             return;
         }
+        entityData.set(TITLE, recipe.title() == null ? "" : recipe.title());
         recipe.attributes().forEach((id, value) -> BuiltInRegistries.ATTRIBUTE.get(id).map(this::getAttribute).ifPresent(own -> own.setBaseValue(value)));
         AttributeInstance health = getAttribute(Attributes.MAX_HEALTH);
         if (health != null && health.getBaseValue() != recipe.health()) {
@@ -226,6 +519,7 @@ public class Person extends Monster {
             speed.setBaseValue(recipe.speed());
         }
         if (!level().isClientSide()) {
+            become();
             act(recipe.behavior());
         }
     }
@@ -237,6 +531,11 @@ public class Person extends Monster {
         getNavigation().setCanOpenDoors(false);
         if (hasHome()) {
             setHomeTo(getHomePosition(), behavior.roams());
+        }
+        voice = new Voice(this, behavior.talks() && faction() != null);
+        goalSelector.addGoal(Voice.PRIORITY, voice);
+        if (behavior.talks()) {
+            goalSelector.addGoal(Conversing.PRIORITY, new Conversing(this));
         }
         for (Behavior.Entry entry : behavior.acts()) {
             Goal goal = entry.act().goal(this);
@@ -304,6 +603,30 @@ public class Person extends Monster {
         }
     }
 
+    List<Search.Place> places() {
+        if (pockets == null && level() instanceof ServerLevel level) {
+            NpcRecipes.Recipe recipe = recipe();
+            pockets = new ArrayList<>(Coin.minted(faction(), getRandom().nextInt(1 + Math.round((recipe == null ? 0 : recipe.worth()) / 2))));
+            pockets.addAll(level.getServer().reloadableRegistries().getLootTable(POCKETS)
+                    .getRandomItems(new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, position()).create(GearLoot.HOUSE), getRandom().nextLong()));
+        }
+        List<Search.Place> places = new ArrayList<>();
+        for (EquipmentSlotKind kind : EquipmentSlotKind.values()) {
+            places.add(new Search.Place(() -> worn(kind), stack -> {
+                wear(kind, stack);
+                PacketDistributor.sendToPlayersTrackingEntity(this, new WornS2C(getId(), WornSync.entries(wornList())));
+            }, () -> Layering.wornOver(this::worn, kind) != null));
+        }
+        places.add(new Search.Place(this::getMainHandItem, stack -> setItemSlot(EquipmentSlot.MAINHAND, stack)));
+        places.add(new Search.Place(this::getOffhandItem, stack -> setItemSlot(EquipmentSlot.OFFHAND, stack)));
+        places.add(new Search.Place(() -> stowed, stack -> stowed = stack));
+        for (int i = 0; pockets != null && i < pockets.size(); i++) {
+            int pocket = i;
+            places.add(new Search.Place(() -> pockets.get(pocket), stack -> pockets.set(pocket, stack)));
+        }
+        return places;
+    }
+
     private void dress() {
         NpcRecipes.Recipe recipe = recipe();
         if (recipe == null) {
@@ -314,12 +637,13 @@ public class Person extends Monster {
             wear(kind, ItemStack.EMPTY);
         }
         NpcRecipes.Person person = recipe.roll(getRandom());
+        build = person.build();
         if (person.face() != null) {
             entityData.set(FACE, person.face().toString());
         }
         AttributeInstance scale = getAttribute(Attributes.SCALE);
         if (scale != null) {
-            scale.setBaseValue(person.height());
+            scale.setBaseValue(person.height() * build.size());
         }
         person.worn().forEach(this::wear);
         stowed = ItemStack.EMPTY;
@@ -345,6 +669,7 @@ public class Person extends Monster {
             }
             entityData.set(KIND, kind.toString());
         }
+        entityData.set(KIND, NpcRecipes.graded(kind(), getRandom()).toString());
         dress();
         return result;
     }
@@ -363,6 +688,11 @@ public class Person extends Monster {
             if (!stack.isEmpty() && getRandom().nextFloat() < layers[Math.clamp(kind.layer, 0, 3)]) {
                 spawnAtLocation(level, stack.copy());
             }
+        }
+        if (pockets != null) {
+            pockets.stream().filter(stack -> !stack.isEmpty()).forEach(stack -> spawnAtLocation(level, stack.copy()));
+        } else if (killedByPlayer && recipe != null) {
+            Coin.minted(faction(), getRandom().nextInt(1 + Math.round(recipe.worth() / 2))).forEach(coins -> spawnAtLocation(level, coins));
         }
         float held = recipe != null ? recipe.weaponDrop() : 0;
         for (ItemStack stack : List.of(getMainHandItem(), getOffhandItem(), stowed)) {
@@ -385,7 +715,14 @@ public class Person extends Monster {
         super.addAdditionalSaveData(output);
         output.store("epos_worn", ItemStack.OPTIONAL_CODEC.listOf(), List.copyOf(kept));
         output.store("epos_stowed", ItemStack.OPTIONAL_CODEC, stowed);
+        output.storeNullable("epos_pockets", ItemStack.OPTIONAL_CODEC.listOf(), pockets);
         output.putBoolean("epos_called", called);
+        output.storeNullable("epos_village", Codec.STRING, village);
+        output.putString("epos_name", entityData.get(NAME));
+        output.storeNullable("epos_nature", Identifier.CODEC, nature());
+        output.store("epos_memories", Memories.CODEC, memories);
+        output.store("epos_shop", Shop.CODEC, shop);
+        output.store("epos_build", Build.CODEC, build);
         output.putString("epos_face", entityData.get(FACE));
         output.putString("epos_kind", entityData.get(KIND));
     }
@@ -401,7 +738,17 @@ public class Person extends Monster {
             }
         });
         stowed = input.read("epos_stowed", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        pockets = input.read("epos_pockets", ItemStack.OPTIONAL_CODEC.listOf()).<List<ItemStack>>map(ArrayList::new).orElse(null);
+        if (getMainHandItem().has(DataComponents.FOOD)) {
+            setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        }
         called = input.getBooleanOr("epos_called", false);
+        village = input.read("epos_village", Codec.STRING).orElse(null);
+        entityData.set(NAME, input.getStringOr("epos_name", ""));
+        setNature(input.read("epos_nature", Identifier.CODEC).orElse(null));
+        shop = input.read("epos_shop", Shop.CODEC).orElseGet(Shop::new);
+        build = input.read("epos_build", Build.CODEC).orElse(Build.COMMON);
+        memories = input.read("epos_memories", Memories.CODEC).orElseGet(Memories::new);
         input.getString("epos_face").ifPresent(face -> entityData.set(FACE, face));
         String kind = input.getStringOr("epos_kind", "epos:bandit");
         entityData.set(KIND, kind);

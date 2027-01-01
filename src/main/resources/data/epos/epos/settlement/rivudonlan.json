@@ -69,7 +69,7 @@
       "lanes": 2,
       "most_lanes": 6,
       "required": [
-        [ { "building": "epos:rivudonlan_town_square" } ],
+        [ { "building": "epos:rivudonlan_town_square" } ], [ { "weight": 1 }, { "building": "epos:punishment_stage" } ],
         [ { "building": "epos:rivudonlan_town_row" } ],
         [ { "building": "epos:rivudonlan_town_row" } ],
         [ { "building": "epos:rivudonlan_town_row" } ],
@@ -236,7 +236,7 @@
       "lanes": 1,
       "most_lanes": 5,
       "required": [
-        [ { "building": "epos:rivudonlan_market" } ],
+        [ { "building": "epos:rivudonlan_market" } ], [ { "weight": 2 }, { "building": "epos:punishment_stage" } ],
         [ { "weight": 1 }, { "building": "epos:rivudonlan_church", "weight": 1 } ],
         [ { "building": "epos:tavern" } ],
         [ { "weight": 1 }, { "building": "epos:manor", "weight": 1 } ],
@@ -273,7 +273,7 @@
       "lanes": 2,
       "most_lanes": 6,
       "required": [
-        [ { "building": "epos:rivudonlan_town_square" } ],
+        [ { "building": "epos:rivudonlan_town_square" } ], [ { "weight": 1 }, { "building": "epos:punishment_stage" } ],
         [ { "building": "epos:rivudonlan_castle" } ],
         [ { "building": "epos:rivudonlan_town_row" } ],
         [ { "building": "epos:rivudonlan_town_row" } ],

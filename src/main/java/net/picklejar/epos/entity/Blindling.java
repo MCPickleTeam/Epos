@@ -147,6 +147,7 @@ public class Blindling extends Monster implements Gesture.Performer {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new Devouring(this));
         goalSelector.addGoal(2, new HitAndRun(this));
         goalSelector.addGoal(3, new Stalking(this));
         goalSelector.addGoal(4, new Perching(this));

@@ -9,8 +9,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.picklejar.epos.furniture.StrawBedBlock;
 
 public final class StrawBedRest {
-    private static final double BED = 0.6875;
-
     private StrawBedRest() {
     }
 
@@ -23,6 +21,6 @@ public final class StrawBedRest {
 
     private static double drop(LivingEntityRenderState state) {
         return state.hasPose(Pose.SLEEPING) && Minecraft.getInstance().level != null && Minecraft.getInstance().level
-                .getBlockState(BlockPos.containing(state.x, state.y, state.z)).getBlock() instanceof StrawBedBlock ? BED - StrawBedBlock.THICK : 0.0;
+                .getBlockState(BlockPos.containing(state.x, state.y, state.z)).getBlock() instanceof StrawBedBlock ? state.y - Math.floor(state.y) - StrawBedBlock.THICK : 0.0;
     }
 }

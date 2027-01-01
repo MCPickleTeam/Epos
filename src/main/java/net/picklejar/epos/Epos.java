@@ -161,6 +161,17 @@ public class Epos {
         modEventBus.addListener(DebugCheck::registries);
         modEventBus.addListener(net.picklejar.epos.faction.Faction::registries);
         net.picklejar.epos.faction.Reputation.register(modEventBus);
+        net.picklejar.epos.trade.Coin.register(modEventBus);
+        net.picklejar.epos.talk.Talks.register(modEventBus);
+        net.picklejar.epos.entity.Downed.register(modEventBus);
+        net.picklejar.epos.entity.Search.register();
+        net.picklejar.epos.entity.SearchMenu.register(modEventBus);
+        net.picklejar.epos.entity.Quarrel.register();
+        net.picklejar.epos.entity.Theft.register(modEventBus);
+        net.picklejar.epos.entity.Surrender.register();
+        net.picklejar.epos.item.PickUp.register();
+        net.picklejar.epos.entity.Captivity.register(modEventBus);
+        net.picklejar.epos.entity.Justice.places(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
         modEventBus.addListener(ModCatalogContent::populateCreativeTabs);
         modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(ModCatalogContent::setFlammable));
@@ -202,6 +213,7 @@ public class Epos {
         net.picklejar.epos.commands.EposPermissions.register();
         TooHeavyTho.register(modEventBus);
         net.picklejar.epos.equipment.Patching.register(modEventBus);
+        net.picklejar.epos.equipment.Looks.register(modEventBus);
         net.picklejar.epos.item.BrokenStone.register(modEventBus);
         net.picklejar.epos.smithing.QuickTool.register(modEventBus);
         net.picklejar.epos.craft.SimpleCraft.register(modEventBus);

@@ -31,6 +31,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.picklejar.epos.Epos;
 import net.picklejar.epos.common.map.MapDescriptor;
 import net.picklejar.epos.handler.ServerState;
+import net.picklejar.epos.faction.FactionLore;
 import net.picklejar.epos.knowledge.Knowledge;
 import net.picklejar.epos.network.MapExploredS2C;
 import net.picklejar.epos.worldgen.TerrumbraMapData;
@@ -87,6 +88,7 @@ public final class MapExploration {
         }
         player.setData(EXPLORED.get(), explored);
         learn(player, List.of(pack));
+        FactionLore.charted(player, List.of(pack));
         PacketDistributor.sendToPlayer(player, new MapExploredS2C(false, land(player), TerrumbraMapRuntime.map(player.level().getServer()), size(player), new int[0], new String[] {pack}, new String[0], new String[0]));
         return true;
     }
@@ -120,6 +122,7 @@ public final class MapExploration {
                 Explored explored = player.getData(EXPLORED.get());
                 learn(player, explored.discovered);
                 learn(player, explored.charted);
+                FactionLore.charted(player, explored.charted);
             }
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> sendAll(event.getEntity()));

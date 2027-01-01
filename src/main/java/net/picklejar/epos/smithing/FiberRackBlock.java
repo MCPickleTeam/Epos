@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.picklejar.epos.entity.Theft;
 
 public class FiberRackBlock extends BaseEntityBlock {
     public static final MapCodec<FiberRackBlock> CODEC = simpleCodec(FiberRackBlock::new);
@@ -127,7 +128,7 @@ public class FiberRackBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FiberRackBlockEntity rack) {
-            ItemStack taken = rack.take();
+            ItemStack taken = Theft.taken(player, rack.take());
             if (!taken.isEmpty()) {
                 player.getInventory().placeItemBackInInventory(taken);
                 if (!FiberRackBlockEntity.green(taken)) {

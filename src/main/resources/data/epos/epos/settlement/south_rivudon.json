@@ -71,7 +71,7 @@
       "lanes": 1,
       "most_lanes": 2,
       "required": [
-        [ { "building": "epos:rivudon_market" } ],
+        [ { "building": "epos:rivudon_market" } ], [ { "weight": 2 }, { "building": "epos:punishment_stage" } ],
         [ { "weight": 1 }, { "building": "epos:three_domed_church", "weight": 1 } ],
         [ { "building": "epos:tavern" } ],
         [ { "weight": 1 }, { "building": "epos:turreted_manor", "weight": 1 } ],

@@ -1,0 +1,21 @@
+{
+  "type": "epos:vat",
+  "fluid": {
+    "ingredient": "epos:tannin",
+    "amount": 250
+  },
+  "items": [
+    {
+      "ingredient": "epos:scraped_hide",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "epos:wet_leather"
+    }
+  ],
+  "seconds": 900,
+  "early": 0.5,
+  "when": "hide_detail"
+}

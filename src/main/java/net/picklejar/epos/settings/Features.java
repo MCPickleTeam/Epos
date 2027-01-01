@@ -26,7 +26,11 @@ public final class Features {
         GUIDE,
         START_KIT,
         SIMPLE_CRAFTS,
-        SIMPLE_SMITHING;
+        SIMPLE_SMITHING,
+        HIDE_DETAIL,
+        LYING_ITEMS,
+        PICK_BY_HAND,
+        NO_DAMAGE_RULES;
 
         public String key() {
             return name().toLowerCase(Locale.ROOT);
@@ -53,8 +57,16 @@ public final class Features {
         return chosen(feature) && available(feature);
     }
 
+    public static boolean allows(String when) {
+        return when.isEmpty() || (when.startsWith("!") ? !on(Feature.byKey(when.substring(1))) : on(Feature.byKey(when)));
+    }
+
+    public static boolean known(String when) {
+        return when.isEmpty() || Feature.byKey(when.startsWith("!") ? when.substring(1) : when) != null;
+    }
+
     public static boolean chosen(Feature feature) {
-        return chosen.getOrDefault(feature, feature != Feature.SIMPLE_CRAFTS && feature != Feature.SIMPLE_SMITHING);
+        return chosen.getOrDefault(feature, feature != Feature.SIMPLE_CRAFTS && feature != Feature.SIMPLE_SMITHING && feature != Feature.HIDE_DETAIL);
     }
 
     public static boolean available(Feature feature) {

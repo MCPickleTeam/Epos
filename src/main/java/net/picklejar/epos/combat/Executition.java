@@ -19,7 +19,10 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.picklejar.epos.entity.Captivity;
 import net.picklejar.epos.handler.ServerState;
+import net.picklejar.epos.entity.Downed;
+import net.picklejar.epos.entity.Quarrel;
 import net.picklejar.epos.network.SwingS2C;
 
 public final class Executition {
@@ -30,6 +33,9 @@ public final class Executition {
     private static final int STRIKER_TICKS = 37;
     private static final int FOE_TICKS = 31;
     private static final int KILL_AT = 24;
+
+    private static final int LIES_ON = 80;
+    private static final double AT_FEET = 1.2;
 
     private record Finishing(ServerPlayer striker, long start) {}
 
@@ -67,8 +73,12 @@ public final class Executition {
                     || !(foe instanceof Mob) && !(foe instanceof Player)) {
                 continue;
             }
+            boolean lies = Downed.is(foe) || Captivity.awaitsDeath(foe);
+            if (lies && Quarrel.gentle(player)) {
+                continue;
+            }
             Vec3 to = foe.position().subtract(player.position()).multiply(1, 0, 1).normalize();
-            if (ready(foe) && to.dot(look) > 0.75) {
+            if (lies ? to.dot(look) > 0.4 || player.distanceTo(foe) < AT_FEET : ready(foe) && to.dot(look) > 0.75) {
                 victim = foe;
                 break;
             }
@@ -79,11 +89,20 @@ public final class Executition {
         long now = player.level().getGameTime();
         FINISHING.put(victim, new Finishing(player, now));
         BUSY_UNTIL.put(player.getUUID(), now + STRIKER_TICKS);
-        setFaceToFace(player, victim);
+        boolean lies = Downed.is(victim) || Captivity.awaitsDeath(victim);
+        if (lies) {
+            if (Downed.is(victim)) {
+                Downed.keepDown(victim, LIES_ON);
+            }
+            Vec3 to = victim.position().subtract(player.position());
+            player.connection.teleport(player.getX(), player.getY(), player.getZ(), (float) Math.toDegrees(Math.atan2(-to.x, to.z)), 35);
+        } else {
+            setFaceToFace(player, victim);
+        }
         hold(player, STRIKER_TICKS);
         hold(victim, FOE_TICKS);
-        Swing.broadcast(player, SwingS2C.EXECUTION, AttackDirection.RIGHT, STRIKER_TICKS, 0);
-        Swing.broadcast(victim, SwingS2C.EXECUTED, AttackDirection.RIGHT, FOE_TICKS, 0);
+        Swing.broadcast(player, lies ? SwingS2C.FINISH : SwingS2C.EXECUTION, AttackDirection.RIGHT, STRIKER_TICKS, 0);
+        Swing.broadcast(victim, lies ? SwingS2C.FINISHED : SwingS2C.EXECUTED, AttackDirection.RIGHT, FOE_TICKS, 0);
         return true;
     }
 

@@ -23,7 +23,7 @@ public record CombatModeC2S(boolean inFight) implements CustomPacketPayload {
     public static void handle(CombatModeC2S packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
-                CombatMode.set(player, packet.inFight());
+                CombatMode.set(player, packet.inFight() && !net.picklejar.epos.entity.Captivity.bound(player));
             }
         });
     }

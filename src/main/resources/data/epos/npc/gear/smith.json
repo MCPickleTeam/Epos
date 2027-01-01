@@ -1,0 +1,58 @@
+{
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:linen_shirt",
+          "weight": 3,
+          "palette": "linen"
+        },
+        {
+          "item": "epos:wool_cotte",
+          "weight": 1,
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "chainmail",
+      "chance": 0.9,
+      "options": [
+        {
+          "item": "epos:leather_jerkin",
+          "palette": "leather",
+          "worn": [
+            0.2,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "gloves",
+      "chance": 0.9,
+      "options": [
+        {
+          "item": "epos:leather_gloves",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.1,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "arms": "epos:tools/smith"
+    }
+  ]
+}

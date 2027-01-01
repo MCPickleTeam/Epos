@@ -70,7 +70,7 @@
       "lanes": 1,
       "most_lanes": 5,
       "required": [
-        [ { "building": "epos:ottorlan_market" } ],
+        [ { "building": "epos:ottorlan_market" } ], [ { "weight": 2 }, { "building": "epos:punishment_stage" } ],
         [ { "weight": 1 }, { "building": "epos:ottorlan_church", "weight": 1 } ],
         [ { "building": "epos:tavern" } ],
         [ { "weight": 1 }, { "building": "epos:manor", "weight": 1 } ],

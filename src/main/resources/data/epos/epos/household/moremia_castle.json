@@ -1,5 +1,0 @@
-{
-  "settlements": [ "epos:moremia" ],
-  "buildings": [ "epos:moremia_castle" ],
-  "people": [ { "npc": "epos:moremia_warrior", "count": { "type": "minecraft:uniform", "min_inclusive": 3, "max_inclusive": 5 } } ]
-}

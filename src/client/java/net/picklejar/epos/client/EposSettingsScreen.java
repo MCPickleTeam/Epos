@@ -131,6 +131,10 @@ public class EposSettingsScreen extends Screen {
         y += 16;
         y = add(y, "settings.epos.station_lean", true, () -> yesNo(ClientSettings.stationLean),
                 () -> ClientSettings.stationLean = !ClientSettings.stationLean);
+        y = add(y, "settings.epos.speech_bubbles", true, () -> yesNo(ClientSettings.speechBubbles),
+                () -> ClientSettings.speechBubbles = !ClientSettings.speechBubbles);
+        y = add(y, "settings.epos.voices", true, () -> yesNo(ClientSettings.voices),
+                () -> ClientSettings.voices = !ClientSettings.voices);
         y = add(y, "settings.epos.grade_look", true, () -> yesNo(ClientSettings.gradeLook),
                 () -> ClientSettings.gradeLook = !ClientSettings.gradeLook);
         for (LookToggle toggle : LookToggle.values()) {

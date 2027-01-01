@@ -70,10 +70,13 @@ public final class MetalCatalog {
         }
     }
 
-    private static MetalCatalog fromJson(String id, JsonObject json, boolean addon) {
+    static MetalCatalog fromJson(String id, JsonObject json, boolean addon) {
         Kind kind = Kind.valueOf(json.get("kind").getAsString().toUpperCase(Locale.ROOT));
         JsonObject names = json.getAsJsonObject("names");
-        JsonArray uk = names.getAsJsonArray("uk_ua");
+        if (names == null || !names.has("en_us")) {
+            throw new IllegalStateException("metal " + id + " has no English name: names.en_us is required");
+        }
+        JsonArray uk = names.has("uk_ua") ? names.getAsJsonArray("uk_ua") : new JsonArray();
         String[] ukrainian = new String[uk.size()];
         for (int i = 0; i < ukrainian.length; i++) {
             ukrainian[i] = uk.get(i).getAsString();
@@ -350,6 +353,9 @@ public final class MetalCatalog {
     }
 
     public String ukrainianName(Part part) {
+        if (ukrainian.length == 0) {
+            return englishName(part);
+        }
         return ukrainian.length == 1
                 ? Character.toUpperCase(part.ukrainian().charAt(0)) + part.ukrainian().substring(1) + " " + ukrainian[0]
                 : ukrainian[part.gender()] + " " + part.ukrainian();

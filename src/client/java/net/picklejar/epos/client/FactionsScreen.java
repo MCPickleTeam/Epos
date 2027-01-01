@@ -1,16 +1,19 @@
 package net.picklejar.epos.client;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.picklejar.epos.faction.Faction;
+import net.picklejar.epos.faction.FactionLore;
 import net.picklejar.epos.faction.Factions;
 import net.picklejar.epos.faction.Reputation;
-import net.picklejar.epos.map.RegionLore;
+import net.picklejar.epos.faction.ReputationRank;
 
 public class FactionsScreen extends Screen {
     private static final int BOOK_WIDTH = 380;
@@ -22,6 +25,7 @@ public class FactionsScreen extends Screen {
     private static final int THUMB_WIDTH = 30;
     private static final int THUMB_HEIGHT = 16;
     private static final int PICTURE_HEIGHT = 66;
+    private static final int PLAQUE = 32;
 
     private final Screen parent;
     private Factions factions = new Factions(Map.of());
@@ -40,7 +44,7 @@ public class FactionsScreen extends Screen {
     protected void init() {
         ClientSettings.load();
         factions = FactionSpheres.factions();
-        ids = List.copyOf(factions.all().keySet());
+        ids = factions.all().keySet().stream().filter(id -> minecraft.player != null && FactionLore.knows(minecraft.player, id)).toList();
         if (selected == null || !ids.contains(selected)) {
             selected = ids.isEmpty() ? null : ids.getFirst();
         }
@@ -63,8 +67,11 @@ public class FactionsScreen extends Screen {
     }
 
     private boolean mappable() {
-        return FullMapScreen.mapped() && selected != null && !factions.all().get(selected).seats().isEmpty() && (FullMapScreen.canSurvey()
-                || minecraft.player != null && RegionLore.knowsAny(minecraft.player, factions.all().get(selected).lands()));
+        return FullMapScreen.mapped() && selected != null && !factions.all().get(selected).seats().isEmpty() && borders(selected);
+    }
+
+    private static boolean borders(Identifier id) {
+        return FactionSpheres.visible().contains(id);
     }
 
     private boolean overMap(double x, double y) {
@@ -89,7 +96,7 @@ public class FactionsScreen extends Screen {
         for (int i = 0; i < visible() && i + scroll < ids.size(); i++) {
             Identifier id = ids.get(i + scroll);
             int y = listTop() + i * LIST_ROW;
-            if (FullMapScreen.mapped()) {
+            if (FullMapScreen.mapped() && borders(id)) {
                 Territories.draw(graphics, id, factions.all().get(id), start, y, THUMB_WIDTH, THUMB_HEIGHT);
             }
             String name = factions.all().get(id).name().getString();
@@ -116,17 +123,18 @@ public class FactionsScreen extends Screen {
         PaperUi.heading(graphics, font, faction.name().getString(), (start + end) / 2, y, start, end);
         y += 18;
         int bottom = top + BOOK_HEIGHT - MARGIN - 12;
-        if (FullMapScreen.mapped() && !faction.lands().isEmpty()) {
+        if (FullMapScreen.mapped() && !faction.lands().isEmpty() && borders(selected)) {
             Territories.draw(graphics, selected, faction, start, y, end - start, PICTURE_HEIGHT);
             y += PICTURE_HEIGHT + 6;
         }
         if (minecraft.player != null) {
-            graphics.text(font, Reputation.words(minecraft.player, selected), start, y, PaperUi.ink(), false);
-            y += ROW;
+            y = standing(graphics, start, end, y);
         }
-        y = lands(graphics, "factions.epos.lands", faction.lands(), start, end, y);
-        y = lands(graphics, "factions.epos.loosely_held", faction.looselyHeld(), start, end, y);
-        if (ids.stream().allMatch(id -> id.equals(selected) || factions.relation(selected, id) == Faction.Relation.NEUTRAL)) {
+        if (borders(selected)) {
+            y = lands(graphics, "factions.epos.lands", faction.lands(), start, end, y);
+            y = lands(graphics, "factions.epos.loosely_held", faction.looselyHeld(), start, end, y);
+        }
+        if (factions.all().keySet().stream().allMatch(id -> id.equals(selected) || factions.relation(selected, id) == Faction.Relation.NEUTRAL)) {
             graphics.text(font, Component.translatable("factions.epos.neutral"), start, y, PaperUi.faded(0xB0), false);
         }
         for (Faction.Relation relation : Faction.Relation.values()) {
@@ -147,6 +155,33 @@ public class FactionsScreen extends Screen {
             graphics.text(font, Component.translatable("factions.epos.see_map"), start, top + BOOK_HEIGHT - MARGIN - 8,
                     overMap ? PaperUi.accent() : PaperUi.ink(), false);
         }
+    }
+
+    private int standing(GuiGraphicsExtractor graphics, int start, int end, int y) {
+        var registries = minecraft.player.registryAccess();
+        float reputation = Reputation.of(minecraft.player, selected);
+        Optional<ReputationRank> rank = ReputationRank.of(registries, reputation);
+        Optional<ReputationRank> next = ReputationRank.after(registries, reputation);
+        if (rank.isEmpty()) {
+            return y;
+        }
+        graphics.fill(start, y, end, y + PLAQUE, PaperUi.faded(0x18));
+        graphics.outline(start, y, end - start, PLAQUE, PaperUi.faded(0x70));
+        String number = number(reputation);
+        graphics.text(font, rank.get().name(), start + 5, y + 4, PaperUi.accent(), false);
+        graphics.text(font, number, end - 5 - font.width(number), y + 4, PaperUi.ink(), false);
+        float from = rank.get().from();
+        float to = next.map(ReputationRank::from).orElse(Reputation.MOST);
+        int room = end - start - 10;
+        graphics.fill(start + 5, y + 15, end - 5, y + 18, PaperUi.faded(0x40));
+        graphics.fill(start + 5, y + 15, start + 5 + Math.round(room * Math.clamp((reputation - from) / Math.max(1, to - from), 0, 1)), y + 18, PaperUi.accent());
+        next.ifPresent(one -> graphics.text(font, Component.translatable("reputation.epos.next", one.name(), number(to - reputation)),
+                start + 5, y + 21, PaperUi.faded(0xB0), false));
+        return y + PLAQUE + 5;
+    }
+
+    private static String number(float reputation) {
+        return String.format(Locale.ROOT, "%.1f", reputation);
     }
 
     private int lands(GuiGraphicsExtractor graphics, String key, List<String> lands, int start, int end, int y) {
@@ -170,10 +205,8 @@ public class FactionsScreen extends Screen {
             return true;
         }
         if (event.button() == 0 && overMap(event.x(), event.y())) {
-            if (FullMapScreen.canSurvey()) {
-                ClientSettings.showSpheres = true;
-                FactionSpheres.showOnly(List.of(selected));
-            }
+            ClientSettings.showSpheres = true;
+            FactionSpheres.showOnly(List.of(selected));
             minecraft.setScreen(FullMapScreen.on(this, factions.all().get(selected).seats().getFirst()));
             return true;
         }

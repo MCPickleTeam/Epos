@@ -17,7 +17,7 @@
     },
     {
       "count": 1,
-      "loot": "epos:furniture/clothes",
+      "loot": "epos:furniture/wealthy_clothes",
       "parts": [ { "side": 0, "up": 1, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:fiber_rack" } } } ]
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "count": 1,
-      "loot": "epos:furniture/clothes",
+      "loot": "epos:furniture/wealthy_clothes",
       "parts": [ { "side": 0, "up": 1, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:fiber_rack" } } } ]
     },
     {
@@ -138,7 +138,7 @@
         },
         {
           "count": 1,
-          "loot": "epos:furniture/clothes",
+          "loot": "epos:furniture/wealthy_clothes",
           "parts": [ { "side": 0, "up": 1, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:fiber_rack" } } } ]
         },
         {
@@ -161,7 +161,7 @@
         },
         {
           "count": 1,
-          "loot": "epos:furniture/clothes",
+          "loot": "epos:furniture/wealthy_clothes",
           "parts": [ { "side": 0, "up": 1, "out": 0, "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:fiber_rack" } } } ]
         },
         {

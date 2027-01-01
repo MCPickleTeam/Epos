@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.02 }],
+      "entries": [
+        { "type": "epos:gear", "by": "warrior", "pieces": ["cuirass"], "weight": 1 }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.05 }],
+      "entries": [
+        { "type": "epos:gear", "by": "warrior", "pieces": ["helmet", "coif", "chainmail", "chausses", "vambrace"], "weight": 1 }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.06 }],
+      "entries": [
+        { "type": "epos:gear", "arms": "epos:warrior" }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [{ "condition": "minecraft:random_chance", "chance": 0.2 }],
+      "entries": [
+        { "type": "epos:gear", "by": "watchman", "pieces": ["tabard"], "weight": 3 },
+        { "type": "epos:gear", "by": "watchman", "pieces": ["shirt"], "weight": 3 },
+        { "type": "epos:gear", "by": "watchman", "pieces": ["hat"], "weight": 2 },
+        { "type": "epos:gear", "by": "warrior", "pieces": ["gloves"], "weight": 2 },
+        { "type": "minecraft:item", "name": "epos:linen_bandage", "weight": 1, "functions": [{ "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 1, "max": 2 } }] }
+      ]
+    }
+  ]
+}

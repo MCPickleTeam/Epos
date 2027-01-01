@@ -14,7 +14,9 @@
     "HopperMixin",
     "InventoryMixin",
     "SlotMixin",
+    "ShapedRecipeMixin",
     "SlotPositionAccessor",
+    "ItemEntityAccessor",
     "PlayerSpawnFinderMixin",
     "OreFeatureMixin",
     "NoiseGeneratorSettingsMixin"
@@ -27,6 +29,7 @@
     "HumanoidModelMixin",
     "HumanoidRenderStateMixin",
     "LivingEntityRendererMixin",
+    "ItemEntityRendererMixin",
     "ItemInHandRendererMixin",
     "ItemInHandLayerMixin",
     "ItemModelResolverMixin",

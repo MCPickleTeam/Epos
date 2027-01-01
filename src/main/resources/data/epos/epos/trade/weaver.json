@@ -1,0 +1,92 @@
+{
+  "purse_min": 30,
+  "purse_max": 70,
+  "sells": [
+    {
+      "item": "epos:linen_cloth",
+      "price": 10,
+      "stock": 5
+    },
+    {
+      "item": "epos:wool_cloth",
+      "price": 12,
+      "stock": 4
+    },
+    {
+      "item": "epos:fiber_twine",
+      "price": 3,
+      "count": 2,
+      "stock": 4
+    },
+    {
+      "item": "epos:linen_bandage",
+      "price": 6,
+      "stock": 4
+    },
+    {
+      "item": "epos:linen_shirt",
+      "price": 24,
+      "stock": 2,
+      "chance": 0.7
+    },
+    {
+      "item": "epos:linen_trousers",
+      "price": 22,
+      "stock": 2,
+      "chance": 0.7
+    },
+    {
+      "item": "epos:wool_cotte",
+      "price": 42,
+      "stock": 1,
+      "chance": 0.7,
+      "rank": 1
+    },
+    {
+      "item": "epos:wool_hose",
+      "price": 34,
+      "stock": 1,
+      "chance": 0.7,
+      "rank": 1
+    },
+    {
+      "item": "epos:felt_hat",
+      "price": 18,
+      "stock": 2,
+      "chance": 0.6,
+      "rank": 1
+    },
+    {
+      "item": "epos:shoulder_mantle",
+      "price": 60,
+      "stock": 1,
+      "rank": 2
+    },
+    {
+      "item": "epos:gambeson",
+      "price": 130,
+      "stock": 1,
+      "chance": 0.7,
+      "rank": 2,
+      "reputation": 20
+    }
+  ],
+  "buys": [
+    {
+      "items": "#minecraft:wool",
+      "price": 4,
+      "limit": 12
+    },
+    {
+      "items": "minecraft:string",
+      "price": 1,
+      "limit": 12
+    },
+    {
+      "items": "epos:dried_fiber",
+      "price": 1,
+      "count": 2,
+      "limit": 12
+    }
+  ]
+}

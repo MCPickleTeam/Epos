@@ -13,6 +13,7 @@ public record GatherS2C(int entityId, int bend) implements CustomPacketPayload {
     public static final int UPRIGHT = 0;
     public static final int REACH = 1;
     public static final int KNEEL = 2;
+    public static final int YIELD = 3;
     public static final Type<GatherS2C> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Epos.MODID, "gather"));
     public static final StreamCodec<ByteBuf, GatherS2C> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, GatherS2C::entityId,

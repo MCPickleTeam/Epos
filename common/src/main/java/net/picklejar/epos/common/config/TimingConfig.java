@@ -47,12 +47,12 @@ public final class TimingConfig {
     );
 
     @ConfigValue("timerMultipliers")
-    @Comment("Duration of each kind of interaction (1.0 = normal, 0.5 = half, 0 = instant). hew = stripping a log with an axe, chop = splitting wood on a chopping block, gather = picking things up from the ground, kindle = lighting something with flint and steel, beat = beating out a smoking block by hand, stir = stirring a vat with a stick, weave = a stroke on a loom or a hide frame.")
+    @Comment("Duration of each kind of interaction (1.0 = normal, 0.5 = half, 0 = instant). hew = stripping a log with an axe, chop = splitting wood on a chopping block, gather = picking things up from the ground, kindle = lighting something with flint and steel, beat = beating out a smoking block by hand, stir = stirring a vat with a stick, weave = a stroke on a loom, scrape = one patch of a hide on a hide frame.")
     @Setter
     private Map<String, Double> timerMultipliers = new java.util.TreeMap<>(Map.ofEntries(Map.entry("container", 1.0), Map.entry("workstation", 1.0),
             Map.entry("bed", 1.0), Map.entry("mount", 1.0), Map.entry("till", 1.0), Map.entry("path", 1.0), Map.entry("plant", 1.0),
             Map.entry("bone_meal", 1.0), Map.entry("harvest", 1.0), Map.entry("hang", 1.0), Map.entry("shear", 1.0), Map.entry("milk", 1.0),
-            Map.entry("place_block", 1.0), Map.entry("bucket", 1.0), Map.entry("hew", 1.0), Map.entry("chop", 1.0), Map.entry("gather", 1.0), Map.entry("kindle", 1.0), Map.entry("beat", 1.0), Map.entry("stir", 1.0), Map.entry("weave", 1.0)));
+            Map.entry("place_block", 1.0), Map.entry("bucket", 1.0), Map.entry("hew", 1.0), Map.entry("chop", 1.0), Map.entry("gather", 1.0), Map.entry("kindle", 1.0), Map.entry("beat", 1.0), Map.entry("stir", 1.0), Map.entry("weave", 1.0), Map.entry("scrape", 1.0)));
 
     @ConfigValue("resultAt")
     @Comment("When within its time an action does what it is for: 0 = at once, then the hands stay busy for the rest; 0.5 = halfway; 1 = at the very end. Kinds not listed: 1.")
@@ -115,6 +115,14 @@ public final class TimingConfig {
     @Comment("Block health = vanilla hardness x this. Datapacks can set health per block in data/<ns>/epos_timers/break/*.json.")
     private double breakHealthPerHardness = 15.0;
 
+    @ConfigValue("breakingHealth")
+    @Comment("""
+            Health of the hard kinds of blocks, in blows: an iron tool takes 6 a blow. 0 = by hardness alone; a block never gets less than its hardness gives.
+            The blocks of a kind are in the block tag epos:breaks_as/<kind>. Datapacks can add kinds with "kind" in data/<ns>/epos_timers/break/*.json.
+            """)
+    @Setter
+    private Map<String, Double> breakingHealth = new java.util.TreeMap<>(Map.of("rock", 66.0, "ores", 66.0, "masonry", 90.0, "planks", 66.0, "doors", 108.0));
+
     @ConfigValue("breakingPowerPerSpeed")
     @Comment("Damage of a full blow = tool mining speed (1 by hand) x this.")
     private double breakPowerPerSpeed = 1.0;
@@ -150,7 +158,7 @@ public final class TimingConfig {
     private double forgeCharcoalTime = 1.0;
 
     @ConfigValue("fiberDryTime")
-    @Comment("How long fiber dries on a rack (1.0 = normal, 2.0 = twice as long).")
+    @Comment("How long fiber dries on a rack and leather on a frame (1.0 = normal, 2.0 = twice as long).")
     @Setter
     private double fiberDryTime = 1.0;
 

@@ -1,0 +1,24 @@
+{
+  "parent": "epos:watchman",
+  "gear": "epos:warrior",
+  "levels": {
+    "strength": [
+      10,
+      16
+    ],
+    "vitality": [
+      10,
+      16
+    ],
+    "agility": [
+      8,
+      13
+    ],
+    "fighting": [
+      11,
+      16
+    ]
+  },
+  "behavior": "epos:warrior",
+  "worth": 25
+}

@@ -18,7 +18,8 @@ final class SphereMenu {
 
     private static boolean folded;
 
-    private final List<Map.Entry<Identifier, Faction>> factions = List.copyOf(FactionSpheres.factions().all().entrySet());
+    private final List<Map.Entry<Identifier, Faction>> factions = FactionSpheres.factions().all().entrySet().stream()
+            .filter(entry -> FactionSpheres.visible().contains(entry.getKey())).toList();
     private int scroll;
     private int left;
     private int top;

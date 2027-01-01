@@ -7,12 +7,18 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.picklejar.epos.Epos;
 
 public final class Quality {
+    public static final TagKey<Item> LENDS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Epos.MODID, "lends_quality"));
+
     private record Grade(int from, String name, int colour, float factor, double xp, float wear) {
     }
 
@@ -121,6 +127,13 @@ public final class Quality {
 
     public static void add(ItemStack stack, int amount) {
         set(stack, of(stack) + amount);
+    }
+
+    public static void lend(List<ItemStack> materials, ItemStack made) {
+        List<ItemStack> lenders = materials.stream().filter(stack -> stack.is(LENDS)).toList();
+        if (made.isDamageableItem() && lenders.stream().anyMatch(stack -> stack.has(Smithing.QUALITY.get()))) {
+            set(made, middle(grade((int) lenders.stream().mapToInt(Quality::of).average().orElse(DEFAULT))));
+        }
     }
 
     public static int grade(int quality) {

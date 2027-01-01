@@ -1,0 +1,4 @@
+{
+  "blocks": ["#epos:breaks_as/rock", "#epos:breaks_as/ores", "#epos:breaks_as/masonry"],
+  "when": { "without": "pickaxe" }
+}

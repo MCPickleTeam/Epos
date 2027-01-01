@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.picklejar.epos.Epos;
+import net.picklejar.epos.faction.Villages;
 import net.picklejar.epos.map.KnownSettlements;
 import net.picklejar.epos.map.MapMarks;
 import net.picklejar.epos.network.DepositsS2C;
@@ -33,6 +34,8 @@ public final class MapPlaces {
     private static final double FOOTPATHS_FROM = 48.0;
     private static final int GAP = 3;
     private static final int HOVER = 7;
+    private static final int STANDING_W = 50;
+    private static final float STANDING_MOST = 50;
     private static final int SPARE = 96;
 
     private static final Layer KNOWN = new Layer(new LinkedHashSet<>(), new LinkedHashMap<>());
@@ -154,6 +157,22 @@ public final class MapPlaces {
 
     static boolean alive(Spot spot) {
         return spot.own() ? marks().stream().anyMatch(mark -> mark.x() == spot.x() && mark.z() == spot.z()) : place(spot) != null;
+    }
+
+    static void standing(GuiGraphicsExtractor graphics, Spot spot, int x, int y, int ink) {
+        Float standing = spot.own() || Minecraft.getInstance().player == null ? null : Villages.shown(Minecraft.getInstance().player, spot.x(), spot.z());
+        if (standing == null) {
+            return;
+        }
+        int mood = standing > 5 ? 0 : standing > -5 ? 1 : standing > -20 ? 2 : 3;
+        TalkView.icon(graphics, Identifier.fromNamespaceAndPath(Epos.MODID, "mood/" + mood), x, y, -1);
+        int from = x + TalkView.MARK + 3;
+        int middle = from + STANDING_W / 2;
+        int top = y + TalkView.MARK / 2 - 1;
+        int end = middle + Math.round(Math.clamp(standing / STANDING_MOST, -1, 1) * STANDING_W / 2);
+        graphics.fill(from, top, from + STANDING_W, top + 3, 0x60000000 | ink & 0xFFFFFF);
+        graphics.fill(Math.min(middle, end), top, Math.max(middle, end), top + 3, standing < 0 ? 0xFFA8392B : 0xFF4F7F3A);
+        graphics.fill(middle, top - 1, middle + 1, top + 4, 0xFF000000 | ink);
     }
 
     static Component title(Spot spot) {

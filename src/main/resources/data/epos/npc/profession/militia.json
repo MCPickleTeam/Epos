@@ -1,0 +1,23 @@
+{
+  "parent": "epos:peasant",
+  "gear": "epos:militia",
+  "levels": {
+    "strength": [
+      5,
+      10
+    ],
+    "vitality": [
+      5,
+      10
+    ],
+    "agility": [
+      4,
+      9
+    ],
+    "fighting": [
+      4,
+      8
+    ]
+  },
+  "behavior": "epos:militia"
+}

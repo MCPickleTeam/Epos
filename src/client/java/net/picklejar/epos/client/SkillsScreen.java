@@ -34,7 +34,7 @@ public final class SkillsScreen extends Screen {
     private static final int COLUMN_W = 112;
     private static final int LEFT_X = 10;
     private static final int RIGHT_X = 130;
-    private static final int ROW_H = 21;
+    private static final int ROW_H = 18;
 
     private int left;
     private int top;
@@ -267,12 +267,15 @@ public final class SkillsScreen extends Screen {
             case STRENGTH -> Component.translatable("skills.epos.effect.strength",
                     format(0.95 + 0.2 * (Skills.level(player, skill) - 1) / 19.0), format(Skills.carryFactor(player)));
             case VITALITY -> Component.translatable("skills.epos.effect.vitality",
-                    Math.round(Skills.staminaPool(player)), format(Skills.woundTaken(player)));
+                    Math.round(Skills.staminaPool(player)), format(Skills.woundTaken(player)),
+                    Math.round(100 * Skills.knockPoint(player)));
             case AGILITY -> Component.translatable("skills.epos.effect.agility", format(Skills.dodgeCost(player)));
             case WARFARE -> Component.translatable("skills.epos.effect.warfare", Skills.perfectWindow(player),
                     format(Skills.blockCost(player)));
             case BOW -> Component.translatable("skills.epos.effect.bow", format(Skills.bowDamage(player)),
                     format(Skills.bowSway(player)));
+            case SPEECH -> Component.translatable("skills.epos.effect.speech", format(1.5 * (Skills.level(player, skill) - 1)),
+                    format(0.4 * (Skills.level(player, skill) - 1)));
             case CRAFTSMANSHIP -> chances(Skills.level(player, skill));
             default -> {
                 int style = switch (skill) {

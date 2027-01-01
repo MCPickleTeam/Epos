@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "epos:block/headsman_block"
+  },
+  "facing=east": {
+   "model": "epos:block/headsman_block",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "epos:block/headsman_block",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "epos:block/headsman_block",
+   "y": 270
+  }
+ }
+}

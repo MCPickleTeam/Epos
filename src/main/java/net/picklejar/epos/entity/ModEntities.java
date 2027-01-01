@@ -32,7 +32,7 @@ public final class ModEntities {
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, Epos.MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<Person>> PERSON = ENTITIES.register("person",
-            () -> EntityType.Builder.of(Person::new, MobCategory.MONSTER).sized(0.6F, 1.8F).clientTrackingRange(8)
+            () -> EntityType.Builder.of(Person::new, MobCategory.MONSTER).sized(0.6F, 1.8F).vehicleAttachment(net.minecraft.world.entity.Avatar.DEFAULT_VEHICLE_ATTACHMENT).clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Epos.MODID, "person"))));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Cancer>> CANCER = ENTITIES.register("cancer",

@@ -1,0 +1,20 @@
+{
+  "buildings": [
+    "epos:north_abbey_range",
+    "epos:north_cloister",
+    "epos:south_abbey_range",
+    "epos:south_cloister",
+    "epos:rivudonlan_abbey_range",
+    "epos:rivudonlan_cloister"
+  ],
+  "people": [
+    {
+      "profession": "epos:monk",
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+      }
+    }
+  ]
+}

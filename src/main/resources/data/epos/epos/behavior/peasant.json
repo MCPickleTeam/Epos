@@ -3,14 +3,21 @@
   "roams": 40,
   "acts": {
     "work": {
-      "type": "epos:visit_blocks",
-      "priority": 6,
+      "type": "epos:work",
+      "priority": 5,
       "blocks": [
-        "minecraft:farmland",
-        "minecraft:composter",
-        "minecraft:hay_block"
+        "minecraft:wheat",
+        "minecraft:carrots",
+        "minecraft:potatoes",
+        "minecraft:beetroots",
+        "epos:rye",
+        "epos:oat"
       ],
-      "within": 20
+      "within": 24,
+      "lasts": 160,
+      "rests": 120,
+      "stroke": 20,
+      "sound": "minecraft:item.hoe.till"
     }
   }
 }

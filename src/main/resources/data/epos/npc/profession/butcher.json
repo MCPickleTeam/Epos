@@ -1,0 +1,17 @@
+{
+  "parent": "epos:craftsman",
+  "gear": "epos:butcher",
+  "behavior": "epos:butcher",
+  "levels": {
+    "strength": [
+      8,
+      13
+    ],
+    "vitality": [
+      6,
+      11
+    ]
+  },
+  "dialogue": "epos:butcher",
+  "trade": "epos:butcher"
+}

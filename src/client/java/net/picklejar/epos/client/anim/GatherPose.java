@@ -20,6 +20,10 @@ public final class GatherPose {
     private static final float BACK_LEG = 1.15F;
     private static final float ARM_DOWN = -0.55F;
     private static final float ARM_REACH = -1.15F;
+    private static final float HANDS_UP = -2.6F;
+    private static final float HANDS_APART = -0.35F;
+    private static final float KNEES_BACK = 1.1F;
+    private static final float ON_KNEES = 6.5F;
     private static final float RUMMAGE = 0.12F;
     private static final float BLOW = 0.9F;
     private static final double CAMERA_DOWN = 0.5;
@@ -29,6 +33,7 @@ public final class GatherPose {
     private static final class Bend {
         private boolean active;
         private boolean kneel;
+        private boolean yields;
         private float weight;
         private long last = System.currentTimeMillis();
 
@@ -55,6 +60,7 @@ public final class GatherPose {
         Bend bend = BENDS.computeIfAbsent(packet.entityId(), id -> new Bend());
         bend.active = true;
         bend.kneel = packet.bend() == GatherS2C.KNEEL;
+        bend.yields = packet.bend() == GatherS2C.YIELD;
     }
 
     static void clear() {
@@ -77,6 +83,10 @@ public final class GatherPose {
         Bend bend = BENDS.get(player.getId());
         float weight = weight(player.getId());
         if (weight <= 0) {
+            return;
+        }
+        if (bend.yields) {
+            yields(model, weight);
             return;
         }
         boolean left = player.getMainArm() == HumanoidArm.LEFT;
@@ -107,10 +117,34 @@ public final class GatherPose {
         }
     }
 
+    private static void yields(HumanoidModel<?> model, float weight) {
+        float shiver = 0.03F * Mth.sin(System.currentTimeMillis() % 100000L / 1000F * 13);
+        model.rightArm.xRot = Mth.lerp(weight, model.rightArm.xRot, HANDS_UP + shiver);
+        model.leftArm.xRot = Mth.lerp(weight, model.leftArm.xRot, HANDS_UP - shiver);
+        model.rightArm.yRot = Mth.lerp(weight, model.rightArm.yRot, 0);
+        model.leftArm.yRot = Mth.lerp(weight, model.leftArm.yRot, 0);
+        model.rightArm.zRot = Mth.lerp(weight, model.rightArm.zRot, HANDS_APART);
+        model.leftArm.zRot = Mth.lerp(weight, model.leftArm.zRot, -HANDS_APART);
+        model.head.xRot += 0.25F * weight;
+        for (ModelPart leg : new ModelPart[] {model.rightLeg, model.leftLeg}) {
+            leg.xRot = Mth.lerp(weight, leg.xRot, KNEES_BACK);
+            leg.yRot = Mth.lerp(weight, leg.yRot, 0);
+            leg.y += ON_KNEES * weight;
+        }
+        for (ModelPart part : new ModelPart[] {model.body, model.head, model.rightArm, model.leftArm}) {
+            part.y += ON_KNEES * weight;
+        }
+    }
+
+    public static boolean yields(Player player) {
+        Bend bend = BENDS.get(player.getId());
+        return bend != null && bend.yields;
+    }
+
     public static Vec3 camera(Vec3 from) {
         var player = Minecraft.getInstance().player;
         Bend bend = player == null ? null : BENDS.get(player.getId());
-        if (bend == null || !bend.kneel) {
+        if (bend == null || !bend.kneel && !bend.yields) {
             return from;
         }
         float weight = weight(player.getId());

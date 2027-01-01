@@ -69,7 +69,7 @@
       "lanes": 2,
       "most_lanes": 6,
       "required": [
-        [ { "building": "epos:kamerlan_town_square" } ],
+        [ { "building": "epos:kamerlan_town_square" } ], [ { "weight": 1 }, { "building": "epos:punishment_stage" } ],
         [ { "building": "epos:kamerlan_town_row" } ],
         [ { "building": "epos:kamerlan_town_row" } ],
         [ { "building": "epos:kamerlan_town_row" } ],
@@ -230,7 +230,7 @@
       "lanes": 2,
       "most_lanes": 6,
       "required": [
-        [ { "building": "epos:kamerlan_town_square" } ],
+        [ { "building": "epos:kamerlan_town_square" } ], [ { "weight": 1 }, { "building": "epos:punishment_stage" } ],
         [ { "building": "epos:kamerlan_castle" } ],
         [ { "building": "epos:kamerlan_town_row" } ],
         [ { "building": "epos:kamerlan_town_row" } ],

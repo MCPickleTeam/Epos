@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TreeMap;
 
 /** What the player came for. Each style is a set of starting settings, and every one of them can be changed afterwards. */
 public enum PlayStyle {
@@ -43,6 +44,10 @@ public enum PlayStyle {
         features.put("body_aim", one(false, false, true));
         features.put("smithing_aim", one(false, false, true));
         features.put("smithing_heat", one(false, false, true));
+        features.put("hide_detail", one(false, false, true));
+        features.put("lying_items", true);
+        features.put("pick_by_hand", one(false, true, true));
+        features.put("no_damage_rules", one(false, true, true));
         features.put("simple_crafts", one(true, false, false));
         features.put("simple_smithing", one(true, false, false));
         return features;
@@ -65,6 +70,10 @@ public enum PlayStyle {
         gameplay.setVatTime(one(0.33, 1.0, 2.0));
         timing.setGlobalMultiplier(one(0.5, 1.0, 1.5));
         timing.setBreakingMultiplier(one(0.5, 1.0, 1.5));
+        timing.setBreakingHealth(new TreeMap<>(one(
+                Map.of("rock", 0.0, "ores", 0.0, "masonry", 0.0, "planks", 0.0, "doors", 0.0),
+                Map.of("rock", 66.0, "ores", 66.0, "masonry", 90.0, "planks", 66.0, "doors", 108.0),
+                Map.of("rock", 120.0, "ores", 120.0, "masonry", 180.0, "planks", 120.0, "doors", 210.0))));
         timing.setCraftingMultiplier(one(0.5, 1.0, 2.0));
         timing.setBloomeryTime(one(0.5, 1.0, 2.0));
         timing.setForgeCharcoalTime(one(2.0, 1.0, 1.0));

@@ -1,0 +1,1861 @@
+{
+  "nodes": {
+    "start": {
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.place",
+          "to": "place",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.work",
+          "to": "work",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.trade",
+          "opens": "trade",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.land",
+          "to": "land",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.chat",
+          "to": "chat",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.sorry",
+          "to": "sorry",
+          "reputation": {
+            "min": -50
+          },
+          "opinion": {
+            "max": -15
+          },
+          "check": {
+            "opinion": {
+              "min": -60
+            },
+            "fails": "not_forgiven"
+          },
+          "pleases": 12,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.explain",
+          "to": "explained",
+          "opinion": {
+            "max": -15
+          },
+          "check": {
+            "skill": "speech",
+            "level": 4,
+            "fails": "not_forgiven"
+          },
+          "pleases": 16,
+          "offends": 4,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.farewell",
+          "to": "farewell",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "place": {
+      "lines": [
+        {
+          "say": "dialogue.epos.place.1",
+          "facts": [
+            "here",
+            "ruler"
+          ]
+        },
+        {
+          "say": "dialogue.epos.place.2",
+          "facts": [
+            "here"
+          ]
+        }
+      ]
+    },
+    "next": {
+      "lines": [
+        {
+          "say": "dialogue.epos.next.1",
+          "facts": [
+            "next",
+            "next_way",
+            "next_walk"
+          ]
+        },
+        {
+          "say": "dialogue.epos.next.2",
+          "facts": [
+            "next",
+            "next_way",
+            "next_walk"
+          ]
+        }
+      ]
+    },
+    "roads": {
+      "lines": [
+        {
+          "say": "dialogue.epos.roads.robbers",
+          "facts": [
+            "robbers_way"
+          ]
+        },
+        {
+          "say": "dialogue.epos.roads.ruin",
+          "facts": [
+            "ruin_way",
+            "ruin_walk"
+          ]
+        },
+        {
+          "say": "dialogue.epos.roads.calm",
+          "unrest": {
+            "max": 0.35
+          }
+        },
+        {
+          "say": "dialogue.epos.roads.uneasy",
+          "unrest": {
+            "min": 0.35,
+            "max": 0.7
+          }
+        },
+        {
+          "say": "dialogue.epos.roads.wild",
+          "unrest": {
+            "min": 0.7
+          }
+        }
+      ]
+    },
+    "ruler": {
+      "lines": [
+        {
+          "say": "dialogue.epos.ruler.war",
+          "facts": [
+            "ruler",
+            "foe"
+          ]
+        },
+        {
+          "say": "dialogue.epos.ruler.peace",
+          "facts": [
+            "ruler"
+          ]
+        }
+      ]
+    },
+    "farewell": {
+      "ends": true,
+      "lines": [
+        {
+          "say": "dialogue.epos.farewell.1",
+          "reputation": {
+            "max": 50
+          }
+        },
+        {
+          "say": "dialogue.epos.farewell.2"
+        },
+        {
+          "say": "dialogue.epos.farewell.warm",
+          "reputation": {
+            "min": 50
+          }
+        },
+        {
+          "say": "dialogue.epos.farewell.nature.1",
+          "natures": [
+            "epos:kindly"
+          ]
+        },
+        {
+          "say": "dialogue.epos.farewell.nature.2",
+          "natures": [
+            "epos:grim"
+          ]
+        },
+        {
+          "say": "dialogue.epos.farewell.nature.3",
+          "natures": [
+            "epos:chatty"
+          ]
+        },
+        {
+          "say": "dialogue.epos.farewell.nature.4",
+          "natures": [
+            "epos:timid"
+          ]
+        },
+        {
+          "say": "dialogue.epos.farewell.nature.5",
+          "natures": [
+            "epos:proud"
+          ]
+        },
+        {
+          "say": "dialogue.epos.farewell.nature.6",
+          "natures": [
+            "epos:sly"
+          ]
+        }
+      ]
+    },
+    "land": {
+      "lines": [
+        {
+          "say": "dialogue.epos.land.1"
+        },
+        {
+          "say": "dialogue.epos.land.2"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.next",
+          "to": "next",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.roads",
+          "to": "roads",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.ruler",
+          "to": "ruler",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.secret",
+          "to": "secret",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "opinion": {
+              "min": 30
+            },
+            "fails": "secret_kept"
+          },
+          "offends": 2,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.assure",
+          "to": "secret",
+          "check": {
+            "skill": "speech",
+            "level": 5,
+            "fails": "secret_kept"
+          },
+          "offends": 2,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "chat": {
+      "lines": [
+        {
+          "say": "dialogue.epos.chat.1",
+          "natures": [
+            "epos:kindly"
+          ]
+        },
+        {
+          "say": "dialogue.epos.chat.2",
+          "natures": [
+            "epos:grim"
+          ]
+        },
+        {
+          "say": "dialogue.epos.chat.3",
+          "natures": [
+            "epos:chatty"
+          ]
+        },
+        {
+          "say": "dialogue.epos.chat.4",
+          "natures": [
+            "epos:timid"
+          ]
+        },
+        {
+          "say": "dialogue.epos.chat.5",
+          "natures": [
+            "epos:proud"
+          ]
+        },
+        {
+          "say": "dialogue.epos.chat.6",
+          "natures": [
+            "epos:sly"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.self",
+          "to": "self",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.life",
+          "to": "life",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.gossip",
+          "to": "gossip",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.joke",
+          "to": "joke",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:kindly",
+              "epos:chatty",
+              "epos:sly"
+            ],
+            "fails": "joke_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.praise",
+          "to": "praise",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:proud",
+              "epos:kindly",
+              "epos:timid"
+            ],
+            "fails": "praise_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.threaten",
+          "to": "scared",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "skill": "strength",
+            "level": 8,
+            "fails": "not_scared"
+          },
+          "pleases": -30,
+          "offends": 20,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "back": {
+      "lines": [
+        {
+          "say": "dialogue.epos.back.1"
+        },
+        {
+          "say": "dialogue.epos.back.2",
+          "natures": [
+            "epos:grim",
+            "epos:proud"
+          ]
+        }
+      ]
+    },
+    "self": {
+      "lines": [
+        {
+          "say": "dialogue.epos.self.1",
+          "natures": [
+            "epos:kindly"
+          ]
+        },
+        {
+          "say": "dialogue.epos.self.2",
+          "facts": [
+            "name"
+          ],
+          "natures": [
+            "epos:grim"
+          ]
+        },
+        {
+          "say": "dialogue.epos.self.3",
+          "natures": [
+            "epos:chatty"
+          ]
+        },
+        {
+          "say": "dialogue.epos.self.4",
+          "natures": [
+            "epos:timid"
+          ]
+        },
+        {
+          "say": "dialogue.epos.self.5",
+          "facts": [
+            "name"
+          ],
+          "natures": [
+            "epos:proud"
+          ]
+        },
+        {
+          "say": "dialogue.epos.self.6",
+          "facts": [
+            "name"
+          ],
+          "natures": [
+            "epos:sly"
+          ]
+        },
+        {
+          "say": "dialogue.epos.self.7",
+          "facts": [
+            "name"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.self",
+          "to": "self",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.life",
+          "to": "life",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.gossip",
+          "to": "gossip",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.joke",
+          "to": "joke",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:kindly",
+              "epos:chatty",
+              "epos:sly"
+            ],
+            "fails": "joke_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.praise",
+          "to": "praise",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:proud",
+              "epos:kindly",
+              "epos:timid"
+            ],
+            "fails": "praise_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.threaten",
+          "to": "scared",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "skill": "strength",
+            "level": 8,
+            "fails": "not_scared"
+          },
+          "pleases": -30,
+          "offends": 20,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "life": {
+      "lines": [
+        {
+          "say": "dialogue.epos.life.1",
+          "natures": [
+            "epos:kindly"
+          ]
+        },
+        {
+          "say": "dialogue.epos.life.2",
+          "natures": [
+            "epos:grim"
+          ]
+        },
+        {
+          "say": "dialogue.epos.life.3",
+          "natures": [
+            "epos:grim"
+          ]
+        },
+        {
+          "say": "dialogue.epos.life.4",
+          "natures": [
+            "epos:chatty"
+          ]
+        },
+        {
+          "say": "dialogue.epos.life.5",
+          "natures": [
+            "epos:timid"
+          ]
+        },
+        {
+          "say": "dialogue.epos.life.6",
+          "natures": [
+            "epos:proud"
+          ]
+        },
+        {
+          "say": "dialogue.epos.life.7",
+          "natures": [
+            "epos:sly"
+          ]
+        },
+        {
+          "say": "dialogue.epos.life.8"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.self",
+          "to": "self",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.life",
+          "to": "life",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.gossip",
+          "to": "gossip",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.joke",
+          "to": "joke",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:kindly",
+              "epos:chatty",
+              "epos:sly"
+            ],
+            "fails": "joke_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.praise",
+          "to": "praise",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:proud",
+              "epos:kindly",
+              "epos:timid"
+            ],
+            "fails": "praise_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.threaten",
+          "to": "scared",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "skill": "strength",
+            "level": 8,
+            "fails": "not_scared"
+          },
+          "pleases": -30,
+          "offends": 20,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "gossip": {
+      "lines": [
+        {
+          "say": "dialogue.epos.gossip.1",
+          "facts": [
+            "neighbour"
+          ],
+          "natures": [
+            "epos:kindly"
+          ]
+        },
+        {
+          "say": "dialogue.epos.gossip.2",
+          "facts": [
+            "neighbour"
+          ],
+          "natures": [
+            "epos:grim"
+          ]
+        },
+        {
+          "say": "dialogue.epos.gossip.3",
+          "facts": [
+            "neighbour"
+          ],
+          "natures": [
+            "epos:chatty"
+          ]
+        },
+        {
+          "say": "dialogue.epos.gossip.4",
+          "facts": [
+            "neighbour"
+          ],
+          "natures": [
+            "epos:timid"
+          ]
+        },
+        {
+          "say": "dialogue.epos.gossip.5",
+          "facts": [
+            "neighbour"
+          ],
+          "natures": [
+            "epos:proud"
+          ]
+        },
+        {
+          "say": "dialogue.epos.gossip.6",
+          "facts": [
+            "neighbour"
+          ],
+          "natures": [
+            "epos:sly"
+          ]
+        },
+        {
+          "say": "dialogue.epos.gossip.7",
+          "facts": [
+            "neighbour"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.self",
+          "to": "self",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.life",
+          "to": "life",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.gossip",
+          "to": "gossip",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.joke",
+          "to": "joke",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:kindly",
+              "epos:chatty",
+              "epos:sly"
+            ],
+            "fails": "joke_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.praise",
+          "to": "praise",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:proud",
+              "epos:kindly",
+              "epos:timid"
+            ],
+            "fails": "praise_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.threaten",
+          "to": "scared",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "skill": "strength",
+            "level": 8,
+            "fails": "not_scared"
+          },
+          "pleases": -30,
+          "offends": 20,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "joke": {
+      "lines": [
+        {
+          "say": "dialogue.epos.joke.1"
+        },
+        {
+          "say": "dialogue.epos.joke.2",
+          "natures": [
+            "epos:chatty"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.self",
+          "to": "self",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.life",
+          "to": "life",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.gossip",
+          "to": "gossip",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.joke",
+          "to": "joke",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:kindly",
+              "epos:chatty",
+              "epos:sly"
+            ],
+            "fails": "joke_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.praise",
+          "to": "praise",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:proud",
+              "epos:kindly",
+              "epos:timid"
+            ],
+            "fails": "praise_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.threaten",
+          "to": "scared",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "skill": "strength",
+            "level": 8,
+            "fails": "not_scared"
+          },
+          "pleases": -30,
+          "offends": 20,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "joke_failed": {
+      "lines": [
+        {
+          "say": "dialogue.epos.joke_failed.1"
+        },
+        {
+          "say": "dialogue.epos.joke_failed.2",
+          "natures": [
+            "epos:timid",
+            "epos:proud"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.self",
+          "to": "self",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.life",
+          "to": "life",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.gossip",
+          "to": "gossip",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.joke",
+          "to": "joke",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:kindly",
+              "epos:chatty",
+              "epos:sly"
+            ],
+            "fails": "joke_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.praise",
+          "to": "praise",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:proud",
+              "epos:kindly",
+              "epos:timid"
+            ],
+            "fails": "praise_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.threaten",
+          "to": "scared",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "skill": "strength",
+            "level": 8,
+            "fails": "not_scared"
+          },
+          "pleases": -30,
+          "offends": 20,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "praise": {
+      "lines": [
+        {
+          "say": "dialogue.epos.praise.1"
+        },
+        {
+          "say": "dialogue.epos.praise.2",
+          "natures": [
+            "epos:proud"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.self",
+          "to": "self",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.life",
+          "to": "life",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.gossip",
+          "to": "gossip",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.joke",
+          "to": "joke",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:kindly",
+              "epos:chatty",
+              "epos:sly"
+            ],
+            "fails": "joke_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.praise",
+          "to": "praise",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:proud",
+              "epos:kindly",
+              "epos:timid"
+            ],
+            "fails": "praise_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.threaten",
+          "to": "scared",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "skill": "strength",
+            "level": 8,
+            "fails": "not_scared"
+          },
+          "pleases": -30,
+          "offends": 20,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "praise_failed": {
+      "lines": [
+        {
+          "say": "dialogue.epos.praise_failed.1"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.self",
+          "to": "self",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.life",
+          "to": "life",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.gossip",
+          "to": "gossip",
+          "reputation": {
+            "min": -10
+          }
+        },
+        {
+          "say": "dialogue.epos.ask.joke",
+          "to": "joke",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:kindly",
+              "epos:chatty",
+              "epos:sly"
+            ],
+            "fails": "joke_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.praise",
+          "to": "praise",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "natures": [
+              "epos:proud",
+              "epos:kindly",
+              "epos:timid"
+            ],
+            "fails": "praise_failed"
+          },
+          "pleases": 6,
+          "offends": 3,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.threaten",
+          "to": "scared",
+          "reputation": {
+            "min": -10
+          },
+          "check": {
+            "skill": "strength",
+            "level": 8,
+            "fails": "not_scared"
+          },
+          "pleases": -30,
+          "offends": 20,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.back",
+          "to": "back",
+          "reputation": {
+            "min": -10
+          }
+        }
+      ]
+    },
+    "secret": {
+      "borders": true,
+      "lines": [
+        {
+          "say": "dialogue.epos.secret.1"
+        }
+      ]
+    },
+    "secret_kept": {
+      "lines": [
+        {
+          "say": "dialogue.epos.secret_kept.1"
+        },
+        {
+          "say": "dialogue.epos.secret_kept.2",
+          "natures": [
+            "epos:sly",
+            "epos:grim",
+            "epos:timid"
+          ]
+        }
+      ]
+    },
+    "scared": {
+      "borders": true,
+      "ends": true,
+      "lines": [
+        {
+          "say": "dialogue.epos.scared.1"
+        }
+      ]
+    },
+    "not_scared": {
+      "lines": [
+        {
+          "say": "dialogue.epos.not_scared.1"
+        },
+        {
+          "say": "dialogue.epos.not_scared.2",
+          "natures": [
+            "epos:timid",
+            "epos:kindly",
+            "epos:chatty"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.ask.jest",
+          "to": "jest",
+          "check": {
+            "skill": "speech",
+            "level": 3,
+            "fails": "not_believed"
+          },
+          "pleases": 15,
+          "offends": 2,
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.ask.farewell",
+          "to": "farewell"
+        }
+      ]
+    },
+    "sorry": {
+      "lines": [
+        {
+          "say": "dialogue.epos.sorry.1"
+        },
+        {
+          "say": "dialogue.epos.sorry.2",
+          "natures": [
+            "epos:kindly",
+            "epos:chatty"
+          ]
+        }
+      ]
+    },
+    "not_forgiven": {
+      "ends": true,
+      "lines": [
+        {
+          "say": "dialogue.epos.not_forgiven.1"
+        }
+      ]
+    },
+    "explained": {
+      "lines": [
+        {
+          "say": "dialogue.epos.explained.1"
+        },
+        {
+          "say": "dialogue.epos.explained.2"
+        }
+      ]
+    },
+    "jest": {
+      "lines": [
+        {
+          "say": "dialogue.epos.jest.1"
+        },
+        {
+          "say": "dialogue.epos.jest.2"
+        }
+      ]
+    },
+    "not_believed": {
+      "lines": [
+        {
+          "say": "dialogue.epos.not_believed.1"
+        }
+      ],
+      "ends": true
+    }
+  },
+  "barks": {
+    "woken": [ { "say": "dialogue.epos.bark.woken.1" }, { "say": "dialogue.epos.bark.woken.2" }, { "say": "dialogue.epos.bark.woken.3" } ],
+    "lost_sight": [ { "say": "dialogue.epos.bark.lost_sight.1" }, { "say": "dialogue.epos.bark.lost_sight.2" } ],
+    "busy": [
+      {
+        "say": "dialogue.epos.busy"
+      }
+    ],
+    "hurt": [
+      {
+        "say": "dialogue.epos.bark.hurt.1"
+      },
+      {
+        "say": "dialogue.epos.bark.hurt.2"
+      }
+    ],
+    "fight": [
+      {
+        "say": "dialogue.epos.bark.fight.1"
+      },
+      {
+        "say": "dialogue.epos.bark.fight.2"
+      }
+    ],
+    "chat": [
+      {
+        "say": "dialogue.epos.bark.chat.1"
+      },
+      {
+        "say": "dialogue.epos.bark.chat.2"
+      },
+      {
+        "say": "dialogue.epos.bark.chat.3"
+      },
+      {
+        "say": "dialogue.epos.bark.chat.4"
+      },
+      {
+        "say": "dialogue.epos.bark.nature.1",
+        "natures": [
+          "epos:chatty"
+        ]
+      },
+      {
+        "say": "dialogue.epos.bark.nature.2",
+        "natures": [
+          "epos:grim"
+        ]
+      },
+      {
+        "say": "dialogue.epos.bark.nature.3",
+        "natures": [
+          "epos:timid"
+        ]
+      },
+      {
+        "say": "dialogue.epos.bark.nature.4",
+        "natures": [
+          "epos:proud"
+        ]
+      },
+      {
+        "say": "dialogue.epos.bark.nature.5",
+        "natures": [
+          "epos:sly"
+        ]
+      },
+      {
+        "say": "dialogue.epos.bark.nature.6",
+        "natures": [
+          "epos:kindly"
+        ]
+      }
+    ],
+    "reply": [
+      {
+        "say": "dialogue.epos.bark.reply.1"
+      },
+      {
+        "say": "dialogue.epos.bark.reply.2"
+      },
+      {
+        "say": "dialogue.epos.bark.reply.3"
+      },
+      {
+        "say": "dialogue.epos.bark.reply.4"
+      }
+    ],
+    "greet": [
+      {
+        "say": "dialogue.epos.greet.1",
+        "natures": [
+          "epos:kindly"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        },
+        "met": {
+          "max": 1
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.2",
+        "natures": [
+          "epos:kindly"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.3",
+        "natures": [
+          "epos:kindly"
+        ],
+        "opinion": {
+          "min": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.4",
+        "natures": [
+          "epos:kindly"
+        ],
+        "opinion": {
+          "max": -15
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.5",
+        "natures": [
+          "epos:grim"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.6",
+        "natures": [
+          "epos:grim"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.7",
+        "natures": [
+          "epos:grim"
+        ],
+        "opinion": {
+          "min": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.8",
+        "natures": [
+          "epos:grim"
+        ],
+        "opinion": {
+          "max": -15
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.9",
+        "natures": [
+          "epos:chatty"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.10",
+        "natures": [
+          "epos:chatty"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.11",
+        "natures": [
+          "epos:chatty"
+        ],
+        "opinion": {
+          "min": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.12",
+        "natures": [
+          "epos:chatty"
+        ],
+        "opinion": {
+          "max": -15
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.13",
+        "natures": [
+          "epos:timid"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.14",
+        "natures": [
+          "epos:timid"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        },
+        "met": {
+          "max": 2
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.15",
+        "natures": [
+          "epos:timid"
+        ],
+        "opinion": {
+          "min": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.16",
+        "natures": [
+          "epos:timid"
+        ],
+        "opinion": {
+          "max": -15
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.17",
+        "natures": [
+          "epos:proud"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.18",
+        "natures": [
+          "epos:proud"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        },
+        "met": {
+          "max": 2
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.19",
+        "natures": [
+          "epos:proud"
+        ],
+        "opinion": {
+          "min": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.20",
+        "natures": [
+          "epos:proud"
+        ],
+        "opinion": {
+          "max": -15
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.21",
+        "natures": [
+          "epos:sly"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.22",
+        "natures": [
+          "epos:sly"
+        ],
+        "opinion": {
+          "min": -15,
+          "max": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.23",
+        "natures": [
+          "epos:sly"
+        ],
+        "opinion": {
+          "min": 25
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.24",
+        "natures": [
+          "epos:sly"
+        ],
+        "opinion": {
+          "max": -15
+        }
+      },
+      {
+        "say": "dialogue.epos.greet.25",
+        "opinion": {
+          "min": -15,
+          "max": 25
+        },
+        "met": {
+          "min": 2
+        }
+      }
+    ],
+    "brawl": [
+      {
+        "say": "dialogue.epos.bark.brawl.1"
+      },
+      {
+        "say": "dialogue.epos.bark.brawl.2"
+      },
+      {
+        "say": "dialogue.epos.bark.brawl.3"
+      }
+    ],
+    "help": [
+      {
+        "say": "dialogue.epos.bark.help.1"
+      },
+      {
+        "say": "dialogue.epos.bark.help.2"
+      }
+    ],
+    "quarrel": [
+      {
+        "say": "dialogue.epos.bark.quarrel.1"
+      },
+      {
+        "say": "dialogue.epos.bark.quarrel.2"
+      },
+      {
+        "say": "dialogue.epos.bark.quarrel.3"
+      }
+    ],
+    "won": [
+      {
+        "say": "dialogue.epos.bark.won.1"
+      },
+      {
+        "say": "dialogue.epos.bark.won.2"
+      }
+    ],
+    "lost": [
+      {
+        "say": "dialogue.epos.bark.lost.1"
+      },
+      {
+        "say": "dialogue.epos.bark.lost.2"
+      }
+    ],
+    "witness": [
+      {
+        "say": "dialogue.epos.bark.witness.1"
+      },
+      {
+        "say": "dialogue.epos.bark.witness.2"
+      },
+      {
+        "say": "dialogue.epos.bark.witness.3"
+      }
+    ],
+    "thief": [
+      {
+        "say": "dialogue.epos.bark.thief.1"
+      },
+      {
+        "say": "dialogue.epos.bark.thief.2"
+      },
+      {
+        "say": "dialogue.epos.bark.thief.3"
+      }
+    ],
+    "shabby": [
+      {
+        "say": "dialogue.epos.bark.shabby.1"
+      },
+      {
+        "say": "dialogue.epos.bark.shabby.2"
+      },
+      {
+        "say": "dialogue.epos.bark.shabby.3"
+      }
+    ],
+    "splendid": [
+      {
+        "say": "dialogue.epos.bark.splendid.1"
+      },
+      {
+        "say": "dialogue.epos.bark.splendid.2"
+      },
+      {
+        "say": "dialogue.epos.bark.splendid.3"
+      }
+    ],
+    "missing": [
+      {
+        "say": "dialogue.epos.bark.missing.1"
+      },
+      {
+        "say": "dialogue.epos.bark.missing.2"
+      },
+      {
+        "say": "dialogue.epos.bark.missing.3"
+      }
+    ],
+    "suspects": [
+      {
+        "say": "dialogue.epos.bark.suspects.1"
+      },
+      {
+        "say": "dialogue.epos.bark.suspects.2"
+      },
+      {
+        "say": "dialogue.epos.bark.suspects.3"
+      }
+    ],
+    "spare": [
+      {
+        "say": "dialogue.epos.bark.spare.1"
+      },
+      {
+        "say": "dialogue.epos.bark.spare.2"
+      },
+      {
+        "say": "dialogue.epos.bark.spare.3"
+      },
+      {
+        "say": "dialogue.epos.bark.spare.grim",
+        "natures": [
+          "epos:grim",
+          "epos:proud"
+        ]
+      }
+    ],
+    "no_mercy": [
+      {
+        "say": "dialogue.epos.bark.no_mercy.1"
+      },
+      {
+        "say": "dialogue.epos.bark.no_mercy.2"
+      },
+      {
+        "say": "dialogue.epos.bark.no_mercy.3"
+      }
+    ],
+    "yielded": [
+      {
+        "say": "dialogue.epos.bark.yielded.1"
+      },
+      {
+        "say": "dialogue.epos.bark.yielded.2"
+      }
+    ],
+    "strange": [
+      {
+        "say": "dialogue.epos.bark.strange.1"
+      },
+      {
+        "say": "dialogue.epos.bark.strange.2"
+      },
+      {
+        "say": "dialogue.epos.bark.strange.3"
+      }
+    ],
+    "reports": [
+      {
+        "say": "dialogue.epos.bark.reports.1"
+      },
+      {
+        "say": "dialogue.epos.bark.reports.2"
+      },
+      {
+        "say": "dialogue.epos.bark.reports.3"
+      }
+    ],
+    "jeer": [
+      {
+        "say": "dialogue.epos.bark.jeer.1"
+      },
+      {
+        "say": "dialogue.epos.bark.jeer.2"
+      },
+      {
+        "say": "dialogue.epos.bark.jeer.3"
+      },
+      {
+        "say": "dialogue.epos.bark.jeer.4"
+      },
+      {
+        "say": "dialogue.epos.bark.jeer.5"
+      }
+    ],
+    "pity": [
+      {
+        "say": "dialogue.epos.bark.pity.1"
+      },
+      {
+        "say": "dialogue.epos.bark.pity.2"
+      }
+    ]
+  }
+}

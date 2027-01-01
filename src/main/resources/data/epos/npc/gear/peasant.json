@@ -1,0 +1,64 @@
+{
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:linen_shirt",
+          "weight": 5,
+          "palette": "linen"
+        },
+        {
+          "item": "epos:wool_cotte",
+          "weight": 2,
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "trousers",
+      "options": [
+        {
+          "item": "epos:linen_trousers",
+          "weight": 3,
+          "palette": "linen"
+        },
+        {
+          "item": "epos:wool_hose",
+          "weight": 1,
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "shoes",
+      "chance": 0.75,
+      "options": [
+        {
+          "item": "epos:leather_shoes",
+          "palette": "leather"
+        }
+      ]
+    },
+    {
+      "slot": "socks",
+      "chance": 0.5,
+      "options": [
+        {
+          "item": "epos:foot_wraps",
+          "palette": "linen"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.45,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    }
+  ]
+}

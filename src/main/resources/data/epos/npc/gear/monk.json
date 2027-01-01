@@ -1,0 +1,48 @@
+{
+  "outfit": [
+    {
+      "slot": "shirt",
+      "options": [
+        {
+          "item": "epos:wool_cotte",
+          "palette": "habit"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "habit"
+        }
+      ]
+    },
+    {
+      "slot": "tabard",
+      "chance": 0.8,
+      "options": [
+        {
+          "item": "epos:shoulder_mantle",
+          "palette": "habit"
+        }
+      ]
+    },
+    {
+      "slot": "trousers",
+      "options": [
+        {
+          "item": "epos:linen_trousers",
+          "weight": 3,
+          "palette": "linen"
+        },
+        {
+          "item": "epos:wool_hose",
+          "weight": 1,
+          "palette": "habit"
+        }
+      ]
+    }
+  ]
+}

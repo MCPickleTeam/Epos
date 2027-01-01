@@ -239,7 +239,7 @@ record Jetty(Trail path, double x, double z, double headX, double headZ, int len
         return Optional.empty();
     }
 
-    void build(WorldGenLevel level, ChunkGenerator generator, Terrain terrain, SettlementType type, BoundingBox area) {
+    void build(WorldGenLevel level, ChunkGenerator generator, Terrain terrain, SettlementType type, Identifier land, BoundingBox area) {
         int reach = length + ROOM;
         if (!area.inflatedBy(reach).isInside(Mth.floor(x), area.minY(), Mth.floor(z))) {
             return;
@@ -273,7 +273,7 @@ record Jetty(Trail path, double x, double z, double headX, double headZ, int len
                     }
                 }
             }
-            mill.build(level, generator, terrain, type, area);
+            mill.build(level, generator, terrain, type, land, area);
             mill.building().wheel().ifPresent(wheel -> stilt(level, area, mill.at(wide + YardPlan.WHEEL_OUT + 1, 0).above(wheel.hub())));
         });
     }

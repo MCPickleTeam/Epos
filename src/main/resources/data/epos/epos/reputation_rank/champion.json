@@ -1,0 +1,15 @@
+{
+  "name": {
+    "translate": "reputation.epos.rank.champion"
+  },
+  "from": 600,
+  "price": 0.8,
+  "greetings": [
+    {
+      "translate": "reputation.epos.greeting.champion.1"
+    },
+    {
+      "translate": "reputation.epos.greeting.champion.2"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package net.picklejar.epos.api;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -182,6 +183,52 @@ public final class EposEvents {
 
         public void setAmount(float amount) {
             this.amount = amount;
+        }
+    }
+
+    public static final class Speech extends Event implements ICancellableEvent {
+        private final LivingEntity speaker;
+        private Component words;
+
+        public Speech(LivingEntity speaker, Component words) {
+            this.speaker = speaker;
+            this.words = words;
+        }
+
+        public LivingEntity speaker() {
+            return speaker;
+        }
+
+        public Component words() {
+            return words;
+        }
+
+        public void setWords(Component words) {
+            this.words = words;
+        }
+    }
+
+    public static final class SpeechShown extends Event implements ICancellableEvent {
+        private final LivingEntity speaker;
+        private final Component words;
+        private final int ticks;
+
+        public SpeechShown(LivingEntity speaker, Component words, int ticks) {
+            this.speaker = speaker;
+            this.words = words;
+            this.ticks = ticks;
+        }
+
+        public LivingEntity speaker() {
+            return speaker;
+        }
+
+        public Component words() {
+            return words;
+        }
+
+        public int ticks() {
+            return ticks;
         }
     }
 

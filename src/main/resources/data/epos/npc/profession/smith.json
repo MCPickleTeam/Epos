@@ -1,0 +1,17 @@
+{
+  "parent": "epos:craftsman",
+  "gear": "epos:smith",
+  "behavior": "epos:smith",
+  "levels": {
+    "strength": [
+      10,
+      15
+    ],
+    "vitality": [
+      7,
+      12
+    ]
+  },
+  "dialogue": "epos:smith",
+  "trade": "epos:smith"
+}

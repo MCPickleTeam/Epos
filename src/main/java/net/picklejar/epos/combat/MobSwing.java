@@ -97,7 +97,11 @@ public final class MobSwing {
         aim(mob, target, direction, duration, stats.style());
     }
 
-    static boolean attackingOther(LivingEntity target, Mob except) {
+    public static boolean resting(Mob mob) {
+        return !ACTIVE.containsKey(mob) && mob.level().getGameTime() < LAST_END.getOrDefault(mob, Long.MIN_VALUE);
+    }
+
+    public static boolean attackingOther(LivingEntity target, Mob except) {
         if (!(target instanceof Player)) {
             return false;
         }

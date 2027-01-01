@@ -1,0 +1,17 @@
+{
+  "parent": "epos:craftsman",
+  "gear": "epos:tanner",
+  "behavior": "epos:tanner",
+  "levels": {
+    "strength": [
+      6,
+      11
+    ],
+    "vitality": [
+      5,
+      10
+    ]
+  },
+  "dialogue": "epos:tanner",
+  "trade": "epos:tanner"
+}

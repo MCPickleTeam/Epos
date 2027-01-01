@@ -1,0 +1,417 @@
+{
+  "parent": "epos:common",
+  "nodes": {
+    "work": {
+      "lines": [
+        {
+          "say": "dialogue.epos.work.soldier.1"
+        },
+        {
+          "say": "dialogue.epos.work.soldier.2"
+        }
+      ]
+    },
+    "offence": {
+      "lines": [
+        {
+          "say": "dialogue.epos.offence.stop.1"
+        },
+        {
+          "say": "dialogue.epos.offence.stop.2"
+        },
+        {
+          "say": "dialogue.epos.offence.stop.3"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.offence.ask.pay",
+          "to": "offence_paid",
+          "settles": "pays",
+          "check": {
+            "fails": "offence_poor"
+          },
+          "pleases": 4
+        },
+        {
+          "say": "dialogue.epos.offence.ask.sorry",
+          "to": "offence_let_go",
+          "settles": "forgiven",
+          "fine": {
+            "max": 15
+          },
+          "check": {
+            "opinion": {
+              "min": 0
+            },
+            "fails": "offence_firm"
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.explain",
+          "to": "offence_let_go",
+          "settles": "forgiven",
+          "fine": {
+            "max": 40
+          },
+          "check": {
+            "skill": "speech",
+            "level": 5,
+            "fails": "offence_firm"
+          },
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.offence.ask.pillory",
+          "settles": "serves",
+          "fine": {
+            "max": 21
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.prison",
+          "settles": "serves",
+          "fine": {
+            "min": 21,
+            "max": 80
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.block",
+          "settles": "serves",
+          "fine": {
+            "min": 80
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.resist",
+          "settles": "resists"
+        }
+      ]
+    },
+    "offence_paid": {
+      "ends": true,
+      "lines": [
+        {
+          "say": "dialogue.epos.offence.paid.1"
+        },
+        {
+          "say": "dialogue.epos.offence.paid.2"
+        }
+      ]
+    },
+    "offence_let_go": {
+      "ends": true,
+      "lines": [
+        {
+          "say": "dialogue.epos.offence.let_go.1"
+        },
+        {
+          "say": "dialogue.epos.offence.let_go.2"
+        }
+      ]
+    },
+    "offence_poor": {
+      "lines": [
+        {
+          "say": "dialogue.epos.offence.poor.1"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.offence.ask.sorry",
+          "to": "offence_let_go",
+          "settles": "forgiven",
+          "fine": {
+            "max": 15
+          },
+          "check": {
+            "opinion": {
+              "min": 0
+            },
+            "fails": "offence_firm"
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.explain",
+          "to": "offence_let_go",
+          "settles": "forgiven",
+          "fine": {
+            "max": 40
+          },
+          "check": {
+            "skill": "speech",
+            "level": 5,
+            "fails": "offence_firm"
+          },
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.offence.ask.pillory",
+          "settles": "serves",
+          "fine": {
+            "max": 21
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.prison",
+          "settles": "serves",
+          "fine": {
+            "min": 21,
+            "max": 80
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.block",
+          "settles": "serves",
+          "fine": {
+            "min": 80
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.resist",
+          "settles": "resists"
+        }
+      ]
+    },
+    "offence_firm": {
+      "lines": [
+        {
+          "say": "dialogue.epos.offence.firm.1"
+        },
+        {
+          "say": "dialogue.epos.offence.firm.2"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.offence.ask.pay",
+          "to": "offence_paid",
+          "settles": "pays",
+          "check": {
+            "fails": "offence_poor"
+          },
+          "pleases": 4
+        },
+        {
+          "say": "dialogue.epos.offence.ask.pillory",
+          "settles": "serves",
+          "fine": {
+            "max": 21
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.prison",
+          "settles": "serves",
+          "fine": {
+            "min": 21,
+            "max": 80
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.block",
+          "settles": "serves",
+          "fine": {
+            "min": 80
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.resist",
+          "settles": "resists"
+        }
+      ]
+    },
+    "bag": {
+      "lines": [
+        {
+          "say": "dialogue.epos.bag.stop.1"
+        },
+        {
+          "say": "dialogue.epos.bag.stop.2"
+        },
+        {
+          "say": "dialogue.epos.bag.stop.3"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.bag.ask.show",
+          "to": "bag_clean",
+          "settles": "searched",
+          "check": {
+            "fails": "bag_found"
+          }
+        },
+        {
+          "say": "dialogue.epos.bag.ask.explain",
+          "to": "bag_trusted",
+          "settles": "trusted",
+          "check": {
+            "skill": "speech",
+            "level": 4,
+            "fails": "bag_firm"
+          },
+          "daily": true
+        },
+        {
+          "say": "dialogue.epos.bag.ask.refuse",
+          "settles": "resists"
+        }
+      ]
+    },
+    "bag_clean": {
+      "ends": true,
+      "lines": [
+        {
+          "say": "dialogue.epos.bag.clean.1"
+        },
+        {
+          "say": "dialogue.epos.bag.clean.2"
+        }
+      ]
+    },
+    "bag_trusted": {
+      "ends": true,
+      "lines": [
+        {
+          "say": "dialogue.epos.bag.trusted.1"
+        },
+        {
+          "say": "dialogue.epos.bag.trusted.2"
+        }
+      ]
+    },
+    "bag_firm": {
+      "lines": [
+        {
+          "say": "dialogue.epos.bag.firm.1"
+        },
+        {
+          "say": "dialogue.epos.bag.firm.2"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.bag.ask.show",
+          "to": "bag_clean",
+          "settles": "searched",
+          "check": {
+            "fails": "bag_found"
+          }
+        },
+        {
+          "say": "dialogue.epos.bag.ask.refuse",
+          "settles": "resists"
+        }
+      ]
+    },
+    "bag_found": {
+      "lines": [
+        {
+          "say": "dialogue.epos.bag.found.1"
+        },
+        {
+          "say": "dialogue.epos.bag.found.2"
+        }
+      ],
+      "choices": [
+        {
+          "say": "dialogue.epos.offence.ask.pay",
+          "to": "offence_paid",
+          "settles": "pays",
+          "check": {
+            "fails": "offence_poor"
+          },
+          "pleases": 4
+        },
+        {
+          "say": "dialogue.epos.offence.ask.pillory",
+          "settles": "serves",
+          "fine": {
+            "max": 21
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.prison",
+          "settles": "serves",
+          "fine": {
+            "min": 21,
+            "max": 80
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.block",
+          "settles": "serves",
+          "fine": {
+            "min": 80
+          }
+        },
+        {
+          "say": "dialogue.epos.offence.ask.resist",
+          "settles": "resists"
+        }
+      ]
+    }
+  },
+  "barks": {
+    "fight": [
+      {
+        "say": "dialogue.epos.bark.soldier.1"
+      },
+      {
+        "say": "dialogue.epos.bark.soldier.2"
+      }
+    ],
+    "hurt": [
+      {
+        "say": "dialogue.epos.bark.soldier.3"
+      }
+    ],
+    "part": [
+      {
+        "say": "dialogue.epos.bark.part.1"
+      },
+      {
+        "say": "dialogue.epos.bark.part.2"
+      },
+      {
+        "say": "dialogue.epos.bark.part.3"
+      }
+    ],
+    "resist": [
+      {
+        "say": "dialogue.epos.bark.resist.1"
+      },
+      {
+        "say": "dialogue.epos.bark.resist.2"
+      }
+    ],
+    "yielded": [
+      {
+        "say": "dialogue.epos.bark.yielded.1"
+      },
+      {
+        "say": "dialogue.epos.bark.yielded.2"
+      }
+    ],
+    "follow": [
+      {
+        "say": "dialogue.epos.bark.follow.1"
+      },
+      {
+        "say": "dialogue.epos.bark.follow.2"
+      },
+      {
+        "say": "dialogue.epos.bark.follow.3"
+      }
+    ],
+    "seizes": [
+      {
+        "say": "dialogue.epos.bark.seizes.1"
+      },
+      {
+        "say": "dialogue.epos.bark.seizes.2"
+      }
+    ]
+  }
+}

@@ -158,7 +158,7 @@ public class FullMapScreen extends Screen {
         controls.add(new MapControl(MapAction.TOGGLE_PLAYER, 1, 2, 9, "map.epos.toggle_player"));
         controls.add(new MapControl(MapAction.TOGGLE_HIDDEN_WAYPOINTS, 1, 3, 10, "map.epos.toggle_hidden_waypoints"));
         controls.add(new MapControl(MapAction.ADD_MARK, 1, 4, 11, "map.epos.add_mark"));
-        if (canSurvey()) {
+        if (seesSpheres()) {
             controls.add(new MapControl(MapAction.TOGGLE_SPHERES, 1, 5, 17, "map.epos.toggle_spheres"));
         }
 
@@ -647,6 +647,7 @@ public class FullMapScreen extends Screen {
         }
         if (hovered != null && (menu == null || !hovered.equals(menu.spot()))) {
             inkText(graphics, MapPlaces.title(hovered).getString(), mouseX + 8, mouseY - 9, accent, style);
+            MapPlaces.standing(graphics, hovered, mouseX + 7, mouseY - 23, ink);
         }
 
         if (ClientSettings.sepiaMap) {
@@ -969,7 +970,12 @@ public class FullMapScreen extends Screen {
     }
 
     private static boolean spheresOn() {
-        return ClientSettings.showSpheres && canSurvey();
+        return ClientSettings.showSpheres && seesSpheres();
+    }
+
+    private static boolean seesSpheres() {
+        FactionSpheres.factions();
+        return !FactionSpheres.visible().isEmpty();
     }
 
     static boolean canSurvey() {

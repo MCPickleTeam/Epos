@@ -10,8 +10,10 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Pose;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.picklejar.epos.Epos;
+import net.picklejar.epos.entity.Downed;
 import net.picklejar.epos.entity.Person;
 import net.picklejar.epos.entity.ModEntities;
 
@@ -39,6 +41,10 @@ public final class PersonRenderer extends HumanoidMobRenderer<Person, PersonRend
     public void extractRenderState(Person bandit, State state, float partialTick) {
         super.extractRenderState(bandit, state, partialTick);
         state.face = bandit.face();
+        if (bandit.deathTime > 0 && Downed.is(bandit)) {
+            state.pose = Pose.SLEEPING;
+            state.deathTime = 0;
+        }
     }
 
     @Override

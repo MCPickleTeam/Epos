@@ -43,12 +43,24 @@ public class Seat extends Entity {
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel) {
-            Seat seat = new Seat(ModEntities.SEAT.get(), level);
-            seat.snapTo(pos.getX() + 0.5, pos.getY() + Sittable.HEIGHT, pos.getZ() + 0.5, facing.toYRot(), 0.0F);
-            level.addFreshEntity(seat);
-            player.startRiding(seat);
+            rest(player, pos, facing.toYRot());
         }
         return InteractionResult.SUCCESS;
+    }
+
+    public static void rest(LivingEntity sitter, BlockPos pos, float facing) {
+        Seat seat = new Seat(ModEntities.SEAT.get(), sitter.level());
+        seat.snapTo(pos.getX() + 0.5, pos.getY() + Sittable.HEIGHT, pos.getZ() + 0.5, facing, 0.0F);
+        sitter.level().addFreshEntity(seat);
+        sitter.startRiding(seat);
+    }
+
+    public static void floor(LivingEntity sitter) {
+        Seat seat = new Seat(ModEntities.SEAT.get(), sitter.level());
+        seat.ground = true;
+        seat.snapTo(sitter.getX(), sitter.getY(), sitter.getZ(), sitter.getYRot(), 0.0F);
+        sitter.level().addFreshEntity(seat);
+        sitter.startRiding(seat);
     }
 
     public static void toggle(ServerPlayer player) {
@@ -56,11 +68,7 @@ public class Seat extends Entity {
             player.stopRiding();
         } else if (!player.isPassenger() && player.onGround() && !player.isSpectator() && !player.isSleeping() && !player.isInWater()
                 && !player.isSecondaryUseActive() && !moving(player) && !CombatMode.in(player)) {
-            Seat seat = new Seat(ModEntities.SEAT.get(), player.level());
-            seat.ground = true;
-            seat.snapTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
-            player.level().addFreshEntity(seat);
-            player.startRiding(seat);
+            floor(player);
         }
     }
 

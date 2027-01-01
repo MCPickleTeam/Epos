@@ -1,0 +1,47 @@
+{
+  "values": {
+    "epos:ternus_heller": {
+      "value": 1,
+      "mint": "epos:ternus"
+    },
+    "epos:ternus_groschen": {
+      "value": 12,
+      "mint": "epos:ternus"
+    },
+    "epos:moremian_parvus": {
+      "value": 1,
+      "mint": "epos:moremia"
+    },
+    "epos:moremian_denar": {
+      "value": 10,
+      "mint": "epos:moremia"
+    },
+    "epos:kamerlan_denier": {
+      "value": 1,
+      "mint": "epos:kamerlan"
+    },
+    "epos:kamerlan_gros": {
+      "value": 12,
+      "mint": "epos:kamerlan"
+    },
+    "epos:ottorlan_pfennig": {
+      "value": 1,
+      "mint": "epos:ottorlan"
+    },
+    "epos:ottorlan_thaler": {
+      "value": 30,
+      "mint": "epos:ottorlan"
+    },
+    "epos:graveluhn_rappen": {
+      "value": 1,
+      "mint": "epos:graveluhn"
+    },
+    "epos:graveluhn_batzen": {
+      "value": 10,
+      "mint": "epos:graveluhn"
+    },
+    "epos:imperial_ducat": {
+      "value": 120
+    }
+  }
+}

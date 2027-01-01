@@ -173,6 +173,7 @@ public class InteractionTimer {
             case BEAT -> SoundEvents.WOOL_HIT;
             case STIR -> SoundEvents.GENERIC_SWIM;
             case HEW, CHOP -> SoundEvents.AXE_STRIP;
+            case SCRAPE -> SoundEvents.BRUSH_GENERIC;
             default -> level.getBlockState(pos).getSoundType(level, pos, player).getHitSound();
         }, SoundSource.BLOCKS, 0.6F, 0.8F + level.getRandom().nextFloat() * 0.3F);
         if (work == TimerClass.HEW || work == TimerClass.CHOP) {

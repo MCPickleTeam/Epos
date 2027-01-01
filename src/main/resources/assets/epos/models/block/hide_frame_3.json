@@ -3,7 +3,7 @@
   "textures": {
     "particle": "minecraft:block/stripped_spruce_log",
     "wood": "minecraft:block/stripped_spruce_log",
-    "hide": "epos:block/hide_stretched_3"
+    "hide": "epos:block/leather_stretched_stiff"
   },
   "elements": [
     {

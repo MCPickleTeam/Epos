@@ -1,0 +1,65 @@
+{
+  "purse_min": 6,
+  "purse_max": 22,
+  "sells": [
+    {
+      "item": "minecraft:apple",
+      "price": 3,
+      "count": 2,
+      "stock": 3
+    },
+    {
+      "item": "minecraft:carrot",
+      "price": 3,
+      "count": 3,
+      "stock": 3,
+      "chance": 0.7
+    },
+    {
+      "item": "minecraft:potato",
+      "price": 3,
+      "count": 3,
+      "stock": 3,
+      "chance": 0.6
+    },
+    {
+      "item": "minecraft:egg",
+      "price": 3,
+      "count": 3,
+      "stock": 3,
+      "chance": 0.7
+    },
+    {
+      "item": "minecraft:wheat",
+      "price": 4,
+      "count": 4,
+      "stock": 3
+    },
+    {
+      "item": "minecraft:wheat_seeds",
+      "price": 2,
+      "count": 4,
+      "stock": 3,
+      "chance": 0.6
+    }
+  ],
+  "buys": [
+    {
+      "items": "#minecraft:logs",
+      "price": 2,
+      "count": 4,
+      "limit": 3
+    },
+    {
+      "items": "minecraft:bone_meal",
+      "price": 1,
+      "count": 3,
+      "limit": 3
+    },
+    {
+      "items": "#minecraft:fishes",
+      "price": 2,
+      "limit": 3
+    }
+  ]
+}

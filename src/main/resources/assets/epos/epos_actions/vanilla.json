@@ -1,0 +1,9 @@
+[
+  { "blocks": ["#minecraft:wooden_doors", "#minecraft:wooden_trapdoors", "#minecraft:fence_gates"], "when": { "open": "false" }, "say": "action.epos.open" },
+  { "blocks": ["#minecraft:wooden_doors", "#minecraft:wooden_trapdoors", "#minecraft:fence_gates"], "when": { "open": "true" }, "say": "action.epos.close" },
+  { "blocks": ["#minecraft:beds"], "say": "action.epos.sleep" },
+  { "blocks": ["minecraft:lever", "#minecraft:buttons"], "say": "action.epos.press" },
+  { "blocks": ["minecraft:bell"], "say": "action.epos.ring" },
+  { "blocks": ["minecraft:sweet_berry_bush"], "when": { "age": "2" }, "say": "action.epos.pick" },
+  { "blocks": ["minecraft:sweet_berry_bush"], "when": { "age": "3" }, "say": "action.epos.pick" }
+]

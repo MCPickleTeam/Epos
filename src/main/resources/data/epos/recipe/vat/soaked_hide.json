@@ -1,0 +1,20 @@
+{
+  "type": "epos:vat",
+  "fluid": {
+    "ingredient": "minecraft:water",
+    "amount": 250
+  },
+  "items": [
+    {
+      "ingredient": "epos:raw_hide",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "epos:soaked_hide"
+    }
+  ],
+  "seconds": 240,
+  "when": "hide_detail"
+}

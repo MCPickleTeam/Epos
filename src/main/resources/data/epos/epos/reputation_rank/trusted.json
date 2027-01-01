@@ -3,6 +3,7 @@
     "translate": "reputation.epos.rank.trusted"
   },
   "from": 100,
+  "price": 0.9,
   "greetings": [
     {
       "translate": "reputation.epos.greeting.trusted.1"

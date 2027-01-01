@@ -126,7 +126,7 @@ public final class Vats {
     }
 
     public static List<VatRecipe> vatRecipes(Level level) {
-        return recipes(level, VAT_RECIPE.get());
+        return recipes(level, VAT_RECIPE.get()).stream().filter(recipe -> net.picklejar.epos.settings.Features.allows(recipe.when())).toList();
     }
 
     public static List<SimpleCraft> simpleCrafts(Level level) {

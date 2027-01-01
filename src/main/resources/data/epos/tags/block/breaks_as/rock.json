@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#c:stones",
+    "#minecraft:base_stone_overworld",
+    "#epos:own_rock",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:end_stone",
+    "minecraft:red_sandstone",
+    "minecraft:sandstone",
+    "minecraft:smooth_basalt"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "faction": "epos:antoiedu_lan",
+  "palettes": {
+    "drab": [
+      "#8E5A6B",
+      "#B5763A",
+      "#6E4A2A"
+    ],
+    "livery": [
+      "#8E5A6B",
+      "#8E5A6B",
+      "#7D4F5E",
+      "#6C4451",
+      "#9C6376"
+    ]
+  },
+  "professions": {
+    "epos:mercenary": {
+      "title": "entity.epos.antois_mercenary"
+    }
+  }
+}

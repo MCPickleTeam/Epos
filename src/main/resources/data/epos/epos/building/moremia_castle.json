@@ -67,12 +67,12 @@
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "north", "half": "bottom", "open": "true" } } }
           },
           "!": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "true", "west": "true" } } } },
-          "%": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "south", "part": "head" } } } },
-          "&": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
+          "%": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          "&": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "(": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:gneiss_bricks" } } },
           "*": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:chimney" } } },
-          "+": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "head" } } } },
-          ",": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "foot" } } } },
+          "+": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          ",": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "-": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_table" } } },
           ":": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_stool" } } },
           ";": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } } },
@@ -155,8 +155,8 @@
           "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "bottom" } } } },
           "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_litter", "Properties": { "segment_amount": "3" } } } },
           "f": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_planks" } } },
-          "i": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "north", "part": "head" } } } },
-          "j": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "north", "part": "foot" } } } },
+          "i": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "north", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
+          "j": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "north", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
           "l": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_firewood", "Properties": { "count": "9", "facing": "west" } } } },
           "m": {
             "block": {
@@ -213,8 +213,8 @@
           },
           "Ù": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:water_cauldron", "Properties": { "level": "2" } } } },
           "Ú": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chopping_block" } } },
-          "Ü": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "north", "part": "head" } } } },
-          "Ý": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "north", "part": "foot" } } } },
+          "Ü": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "north", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          "Ý": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "north", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "Þ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_table" } } },
           "ß": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "north", "part": "head" } } } },
           "à": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "north", "part": "foot" } } } },
@@ -253,8 +253,8 @@
           "ó": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "east", "half": "bottom", "shape": "straight" } } }
           },
-          "ô": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "head" } } } },
-          "õ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "ô": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          "õ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "ö": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:blue_wall_banner", "Properties": { "facing": "south" } } },
             "data": {
@@ -291,9 +291,9 @@
           "đ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_firewood", "Properties": { "count": "9", "facing": "south" } } } },
           "Ē": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower" } } } },
           "ē": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper" } } } },
-          "Ĕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
+          "Ĕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
           "ĕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chair", "Properties": { "facing": "east" } } } },
-          "Ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "head" } } } },
+          "Ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
           "ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:iron_bars", "Properties": { "west": "true", "east": "true" } } } },
           "Ę": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "east", "half": "bottom", "open": "true" } } }
@@ -304,14 +304,14 @@
               "state": { "Name": "epos:leaded_glass_casement", "Properties": { "facing": "east", "hinge": "left", "open": "false", "part": "single" } }
             }
           },
-          "Ě": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "west", "part": "head" } } } },
-          "ě": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "Ě": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
+          "ě": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
           "Ĝ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "east", "part": "head" } } } },
-          "ĝ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "west", "part": "head" } } } },
-          "Ğ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
-          "ğ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
+          "ĝ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
+          "Ğ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
+          "ğ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "Ġ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "east", "part": "foot" } } } },
-          "ġ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "south", "part": "head" } } } },
+          "ġ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
           "Ģ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_bench", "Properties": { "facing": "north", "part": "head" } } } },
           "ģ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "head" } } } },
           "Ĥ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_bench", "Properties": { "facing": "north", "part": "foot" } } } },
@@ -319,8 +319,8 @@
           "Ħ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "foot" } } } },
           "ħ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_bench", "Properties": { "facing": "north", "part": "foot" } } } },
           "Ĩ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_chair", "Properties": { "facing": "north" } } } },
-          "ĩ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
-          "Ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "head" } } } },
+          "ĩ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
+          "Ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
           "ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:dirt_path_slab", "Properties": { "type": "bottom" } } } },
           "Ĭ": {
             "block": {
@@ -337,10 +337,10 @@
           "į": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "west", "half": "top", "shape": "inner_left" } } }
           },
-          "İ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "İ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
           "ı": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_chair", "Properties": { "facing": "north" } } } },
           "Ĳ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "east", "part": "head" } } } },
-          "ĳ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "head" } } } },
+          "ĳ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
           "Ĵ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "east", "part": "foot" } } } },
           "ĵ": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "west", "half": "bottom", "shape": "straight" } } }
@@ -3433,8 +3433,8 @@
           "<": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:target" } } },
           "=": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "west", "part": "foot" } } } },
           ">": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "west", "part": "head" } } } },
-          "?": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "east", "part": "head" } } } },
-          "@": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "east", "part": "foot" } } } },
+          "?": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "east", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
+          "@": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "east", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
           "A": {
             "block": {
               "type": "minecraft:weighted_state_provider",
@@ -3567,8 +3567,8 @@
           "Ë": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:iron_bars", "Properties": { "north": "true", "south": "true" } } } },
           "Î": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_stool" } } },
           "Ï": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_table" } } },
-          "Ô": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "east", "part": "head" } } } },
-          "Õ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "east", "part": "foot" } } } },
+          "Ô": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "east", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
+          "Õ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "east", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
           "Ö": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_stool" } } },
           "Ø": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dark_oak_stairs", "Properties": { "facing": "west", "half": "top", "shape": "straight" } } }
@@ -3610,8 +3610,8 @@
           "ó": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "east", "half": "bottom", "shape": "straight" } } }
           },
-          "ô": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "head" } } } },
-          "õ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "ô": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          "õ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "ö": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:blue_wall_banner", "Properties": { "facing": "south" } } },
             "data": {
@@ -3638,8 +3638,8 @@
             }
           },
           "Ą": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:ladder", "Properties": { "facing": "north" } } } },
-          "Ć": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "east", "part": "head" } } } },
-          "ć": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "east", "part": "foot" } } } },
+          "Ć": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "east", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          "ć": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "east", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "Ĉ": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:gneiss_cobbled_stairs", "Properties": { "facing": "north", "half": "top", "shape": "straight" } } }
           },
@@ -3654,8 +3654,8 @@
           "đ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_firewood", "Properties": { "count": "9", "facing": "south" } } } },
           "Ē": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower" } } } },
           "ē": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper" } } } },
-          "Ĕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
-          "Ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "head" } } } },
+          "Ĕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
+          "Ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
           "ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:iron_bars", "Properties": { "west": "true", "east": "true" } } } },
           "Ę": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "east", "half": "bottom", "open": "true" } } }
@@ -3668,8 +3668,8 @@
           },
           "Ĝ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "east", "part": "head" } } } },
           "Ġ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "east", "part": "foot" } } } },
-          "ĩ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
-          "Ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "head" } } } },
+          "ĩ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
+          "Ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
           "ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:dirt_path_slab", "Properties": { "type": "bottom" } } } },
           "Ĭ": {
             "block": {
@@ -3680,8 +3680,8 @@
           "ĭ": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "east", "half": "bottom", "shape": "outer_left" } } }
           },
-          "İ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
-          "ĳ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "head" } } } },
+          "İ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
+          "ĳ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
           "Ķ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_fence", "Properties": { "south": "true", "north": "true" } } } },
           "ķ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_chair", "Properties": { "facing": "west" } } } },
           "ĸ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "north", "part": "head" } } } },
@@ -3715,7 +3715,7 @@
           "ń": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:thatch" } } },
           "Ņ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:carved_pumpkin", "Properties": { "facing": "south" } } } },
           "ņ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:brushwood", "Properties": { "facing": "east", "lit": "true" } } } },
-          "Ň": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "west", "part": "head" } } } },
+          "Ň": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
           "ň": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:blue_wall_banner", "Properties": { "facing": "east" } } },
             "data": {
@@ -3724,18 +3724,18 @@
           },
           "ŉ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "east", "part": "foot" } } } },
           "Ŋ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "west", "part": "head" } } } },
-          "ŋ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "ŋ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "Ō": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "east", "part": "head" } } } },
           "ō": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "west", "part": "foot" } } } },
-          "Ŏ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "east", "part": "foot" } } } },
+          "Ŏ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "east", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "ŏ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_firewood", "Properties": { "count": "9", "facing": "east" } } } },
-          "Ő": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "east", "part": "head" } } } },
+          "Ő": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "east", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
           "ő": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chair", "Properties": { "facing": "north" } } } },
           "Œ": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "west", "half": "top", "shape": "inner_right" } } }
           },
-          "œ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "south", "part": "head" } } } },
-          "Ŕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
+          "œ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
+          "Ŕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
           "ŕ": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "east", "half": "top", "shape": "inner_left" } } }
           },
@@ -8241,12 +8241,12 @@
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "north", "half": "bottom", "open": "true" } } }
           },
           "!": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_fence", "Properties": { "east": "true", "west": "true" } } } },
-          "%": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "south", "part": "head" } } } },
-          "&": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
+          "%": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          "&": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "(": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:gneiss_bricks" } } },
           "*": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:chimney" } } },
-          "+": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "head" } } } },
-          ",": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "foot" } } } },
+          "+": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          ",": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "north", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "-": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_table" } } },
           ":": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_stool" } } },
           ";": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:candle", "Properties": { "candles": "3", "lit": "true" } } } },
@@ -8329,8 +8329,8 @@
           "c": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_slab", "Properties": { "type": "bottom" } } } },
           "d": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_litter", "Properties": { "segment_amount": "3" } } } },
           "f": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_planks" } } },
-          "i": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "north", "part": "head" } } } },
-          "j": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "north", "part": "foot" } } } },
+          "i": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "north", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
+          "j": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "north", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
           "l": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_firewood", "Properties": { "count": "9", "facing": "west" } } } },
           "m": {
             "block": {
@@ -8393,8 +8393,8 @@
           },
           "Ù": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:water_cauldron", "Properties": { "level": "2" } } } },
           "Ú": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chopping_block" } } },
-          "Ü": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "north", "part": "head" } } } },
-          "Ý": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "north", "part": "foot" } } } },
+          "Ü": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "north", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          "Ý": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_shelf", "Properties": { "facing": "north", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "Þ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_table" } } },
           "ß": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "north", "part": "head" } } } },
           "à": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_bench", "Properties": { "facing": "north", "part": "foot" } } } },
@@ -8433,8 +8433,8 @@
           "ó": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "east", "half": "bottom", "shape": "straight" } } }
           },
-          "ô": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "head" } } } },
-          "õ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "ô": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
+          "õ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "ö": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:blue_wall_banner", "Properties": { "facing": "south" } } },
             "data": {
@@ -8471,9 +8471,9 @@
           "đ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_firewood", "Properties": { "count": "9", "facing": "south" } } } },
           "Ē": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "lower" } } } },
           "ē": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_door", "Properties": { "facing": "north", "half": "upper" } } } },
-          "Ĕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
+          "Ĕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
           "ĕ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:oak_chair", "Properties": { "facing": "east" } } } },
-          "Ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "head" } } } },
+          "Ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
           "ė": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:iron_bars", "Properties": { "west": "true", "east": "true" } } } },
           "Ę": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_trapdoor", "Properties": { "facing": "east", "half": "bottom", "open": "true" } } }
@@ -8484,14 +8484,14 @@
               "state": { "Name": "epos:leaded_glass_casement", "Properties": { "facing": "east", "hinge": "left", "open": "false", "part": "single" } }
             }
           },
-          "Ě": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "west", "part": "head" } } } },
-          "ě": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "Ě": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
+          "ě": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
           "Ĝ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "east", "part": "head" } } } },
-          "ĝ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "west", "part": "head" } } } },
-          "Ğ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
-          "ğ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
+          "ĝ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
+          "Ğ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
+          "ğ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_stores" },
           "Ġ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:straw_bed", "Properties": { "facing": "east", "part": "foot" } } } },
-          "ġ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "south", "part": "head" } } } },
+          "ġ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_stores" },
           "Ģ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_bench", "Properties": { "facing": "north", "part": "head" } } } },
           "ģ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "head" } } } },
           "Ĥ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_bench", "Properties": { "facing": "north", "part": "foot" } } } },
@@ -8499,8 +8499,8 @@
           "Ħ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_bench", "Properties": { "facing": "north", "part": "foot" } } } },
           "ħ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:spruce_bench", "Properties": { "facing": "north", "part": "foot" } } } },
           "Ĩ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:birch_chair", "Properties": { "facing": "north" } } } },
-          "ĩ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "foot" } } } },
-          "Ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "head" } } } },
+          "ĩ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "foot" } } }, "loot": "epos:furniture/castle_chamber" },
+          "Ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:maple_shelf", "Properties": { "facing": "south", "part": "head" } } }, "loot": "epos:furniture/castle_chamber" },
           "ī": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:dirt_path_slab", "Properties": { "type": "bottom" } } } },
           "Ĭ": {
             "block": {
@@ -8517,10 +8517,10 @@
           "į": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:spruce_stairs", "Properties": { "facing": "west", "half": "top", "shape": "inner_left" } } }
           },
-          "İ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "foot" } } } },
+          "İ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "foot" } } }, "loot": "epos:furniture/castle_guard" },
           "ı": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_chair", "Properties": { "facing": "north" } } } },
           "Ĳ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "east", "part": "head" } } } },
-          "ĳ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "head" } } } },
+          "ĳ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_shelf", "Properties": { "facing": "west", "part": "head" } } }, "loot": "epos:furniture/castle_guard" },
           "Ĵ": { "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "epos:pine_bench", "Properties": { "facing": "east", "part": "foot" } } } },
           "ĵ": {
             "block": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:oak_stairs", "Properties": { "facing": "west", "half": "bottom", "shape": "straight" } } }

@@ -25,6 +25,8 @@ public final class ClientSettings {
     public static boolean menuNotes = true;
     public static boolean mainMenu = true;
     public static boolean stationLean = true;
+    public static boolean speechBubbles = true;
+    public static boolean voices = true;
     public static boolean gradeLook = true;
     public static boolean wornSoiling = true;
     public static boolean smoke = true;
@@ -70,6 +72,8 @@ public final class ClientSettings {
             notice.chosen = flag(properties, notice.property, notice.chosen);
         }
         stationLean = flag(properties, "station_lean", stationLean);
+        speechBubbles = flag(properties, "speech_bubbles", speechBubbles);
+        voices = flag(properties, "voices", voices);
         gradeLook = flag(properties, "grade_look", gradeLook);
         wornSoiling = flag(properties, "worn_soiling", wornSoiling);
         smoke = flag(properties, "smoke", smoke);
@@ -97,6 +101,8 @@ public final class ClientSettings {
             properties.setProperty(notice.property, Boolean.toString(notice.chosen));
         }
         properties.setProperty("station_lean", Boolean.toString(stationLean));
+        properties.setProperty("speech_bubbles", Boolean.toString(speechBubbles));
+        properties.setProperty("voices", Boolean.toString(voices));
         properties.setProperty("grade_look", Boolean.toString(gradeLook));
         properties.setProperty("worn_soiling", Boolean.toString(wornSoiling));
         properties.setProperty("smoke", Boolean.toString(smoke));

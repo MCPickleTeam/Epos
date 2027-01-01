@@ -1,0 +1,44 @@
+{
+  "outfit": [
+    {
+      "slot": "tabard",
+      "chance": 0.7,
+      "options": [
+        {
+          "item": "epos:shoulder_mantle",
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "helmet",
+      "chance": 0.9,
+      "options": [
+        {
+          "item": "epos:felt_hat",
+          "palette": "drab"
+        }
+      ]
+    },
+    {
+      "slot": "shoes",
+      "chance": 0.9,
+      "options": [
+        {
+          "item": "epos:leather_shoes",
+          "weight": 2,
+          "palette": "leather"
+        },
+        {
+          "item": "epos:straw_sandals",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "item": "epos:haft"
+    }
+  ]
+}

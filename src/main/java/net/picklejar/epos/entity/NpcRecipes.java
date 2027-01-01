@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -27,16 +28,42 @@ import net.picklejar.epos.Epos;
 import net.picklejar.epos.entity.behavior.Behavior;
 import net.picklejar.epos.equipment.EquipmentSlotKind;
 import net.picklejar.epos.equipment.Layering;
+import net.picklejar.epos.skills.Build;
 import org.jspecify.annotations.Nullable;
 
 public final class NpcRecipes {
     private static final Map<Identifier, Recipe> RECIPES = new HashMap<>();
+    private static volatile Set<Identifier> lands = Set.of();
 
     private NpcRecipes() {
     }
 
     public static Recipe get(Identifier id) {
         return RECIPES.get(id);
+    }
+
+    public static boolean land(Identifier land) {
+        return lands.contains(land);
+    }
+
+    public static @Nullable Identifier local(Identifier land, Identifier profession) {
+        Identifier id = NpcParents.id(land, profession);
+        return RECIPES.containsKey(id) ? id : null;
+    }
+
+    public static Identifier graded(Identifier kind, RandomSource random) {
+        Recipe recipe = RECIPES.get(kind);
+        if (recipe == null || recipe.mastery().others().isEmpty()) {
+            return kind;
+        }
+        int roll = random.nextInt(recipe.mastery().weight() + recipe.mastery().others().values().stream().mapToInt(Integer::intValue).sum());
+        for (Map.Entry<Identifier, Integer> other : recipe.mastery().others().entrySet()) {
+            roll -= other.getValue();
+            if (roll < 0 && RECIPES.containsKey(other.getKey())) {
+                return other.getKey();
+            }
+        }
+        return kind;
     }
 
     public static Map<Identifier, Recipe> all() {
@@ -60,6 +87,17 @@ public final class NpcRecipes {
         }
     }
 
+    public record Mastery(int rank, float purse, int weight, Map<Identifier, Integer> others) {
+        private static Mastery parse(JsonObject json) {
+            Map<Identifier, Integer> others = new java.util.TreeMap<>();
+            if (json.has("others")) {
+                json.getAsJsonObject("others").entrySet().forEach(one -> others.put(Identifier.parse(one.getKey()), one.getValue().getAsInt()));
+            }
+            return new Mastery(json.has("rank") ? json.get("rank").getAsInt() : 1, json.has("purse") ? json.get("purse").getAsFloat() : 1,
+                    json.has("weight") ? json.get("weight").getAsInt() : 1, java.util.Collections.unmodifiableMap(others));
+        }
+    }
+
     record Option(String item, String arms, int weight, String palette, float wornMin, float wornMax) {
     }
 
@@ -69,7 +107,8 @@ public final class NpcRecipes {
     public record Recipe(List<Identifier> faces, float heightMin, float heightMax, Map<String, List<Integer>> palettes,
             List<Slot> outfit, List<Option> weapons, float offhandChance, List<Option> offhand, float[] layerDrops,
             float weaponDrop, Identifier behavior, boolean novice, double health, double speed, Spawn spawn, @Nullable Fear fear,
-            @Nullable Identifier faction, float worth, Map<Identifier, Double> attributes, boolean outlaw) {
+            @Nullable Identifier faction, float worth, Map<Identifier, Double> attributes, boolean outlaw, Identifier dialogue, @Nullable Identifier trade,
+            Build.Ranges levels, @Nullable String title, Mastery mastery) {
         public Person roll(RandomSource random) {
             Identifier face = faces.isEmpty() ? null : faces.get(random.nextInt(faces.size()));
             float height = heightMin + random.nextFloat() * (heightMax - heightMin);
@@ -97,7 +136,20 @@ public final class NpcRecipes {
             Option weapon = pick(weapons, random);
             Option held = random.nextFloat() < offhandChance ? pick(offhand, random) : null;
             return new Person(face, height, worn, weapon == null ? ItemStack.EMPTY : make(weapon, random),
-                    held == null ? ItemStack.EMPTY : make(held, random));
+                    held == null ? ItemStack.EMPTY : make(held, random), levels.roll(random));
+        }
+
+        public ItemStack piece(Set<String> places, RandomSource random) {
+            List<Slot> fit = outfit.stream().filter(slot -> slot.chance() > 0 && places.contains(slot.kind().ghost())).toList();
+            float roll = random.nextFloat() * (float) fit.stream().mapToDouble(Slot::chance).sum();
+            for (Slot slot : fit) {
+                roll -= slot.chance();
+                if (roll < 0) {
+                    Option option = pick(slot.options(), random);
+                    return option == null ? ItemStack.EMPTY : make(option, random);
+                }
+            }
+            return ItemStack.EMPTY;
         }
 
         private ItemStack make(Option option, RandomSource random) {
@@ -133,7 +185,7 @@ public final class NpcRecipes {
     }
 
     public record Person(Identifier face, float height, Map<EquipmentSlotKind, ItemStack> worn, ItemStack weapon,
-            ItemStack offhand) {
+            ItemStack offhand, Build build) {
     }
 
     private static Recipe parse(JsonObject json) {
@@ -148,7 +200,7 @@ public final class NpcRecipes {
         } else if (facesJson != null && facesJson.isJsonArray()) {
             facesJson.getAsJsonArray().forEach(face -> faces.add(Identifier.parse(face.getAsString())));
         }
-        float[] height = {1.0F, 1.0F};
+        float[] height = {0.98F, 1.02F};
         if (json.has("height")) {
             JsonArray h = json.getAsJsonArray("height");
             height = new float[] {h.get(0).getAsFloat(), h.get(1).getAsFloat()};
@@ -204,7 +256,10 @@ public final class NpcRecipes {
                 json.has("fears") ? Fear.parse(json.getAsJsonObject("fears")) : null,
                 json.has("faction") ? Identifier.parse(json.get("faction").getAsString()) : null,
                 json.has("worth") ? json.get("worth").getAsFloat() : 10.0F, attributes(json),
-                json.has("outlaw") && json.get("outlaw").getAsBoolean());
+                json.has("outlaw") && json.get("outlaw").getAsBoolean(),
+                json.has("dialogue") ? Identifier.parse(json.get("dialogue").getAsString()) : net.picklejar.epos.talk.Dialogue.COMMON,
+                json.has("trade") ? Identifier.parse(json.get("trade").getAsString()) : null,
+                Build.Ranges.parse(json.getAsJsonObject("levels")), json.has("title") ? json.get("title").getAsString() : null, Mastery.parse(json));
     }
 
     private static Identifier behavior(JsonObject json) {
@@ -240,38 +295,44 @@ public final class NpcRecipes {
         return options;
     }
 
-    public static final class Loader extends SimplePreparableReloadListener<Map<Identifier, Recipe>> {
+    record Loaded(Map<Identifier, Recipe> recipes, Set<Identifier> lands) {
+    }
+
+    public static final class Loader extends SimplePreparableReloadListener<Loaded> {
         public static final Identifier ID = Identifier.fromNamespaceAndPath(Epos.MODID, "npc_recipes");
 
         @Override
-        protected Map<Identifier, Recipe> prepare(ResourceManager resources, ProfilerFiller profiler) {
-            Map<Identifier, JsonObject> raw = new HashMap<>();
+        protected Loaded prepare(ResourceManager resources, ProfilerFiller profiler) {
+            NpcParents parts = new NpcParents(new HashMap<>(), new HashMap<>(), new HashMap<>(), new HashMap<>());
+            Map<String, Map<Identifier, JsonObject>> folders = Map.of("land/", parts.lands(), "profession/", parts.professions(), "gear/", parts.gear());
             for (var file : resources.listResources("npc", path -> path.getPath().endsWith(".json")).entrySet()) {
                 String path = file.getKey().getPath();
-                Identifier id = Identifier.fromNamespaceAndPath(file.getKey().getNamespace(),
-                        path.substring("npc/".length(), path.length() - ".json".length()));
+                String name = path.substring("npc/".length(), path.length() - ".json".length());
+                String folder = folders.keySet().stream().filter(name::startsWith).findFirst().orElse("");
+                Identifier id = Identifier.fromNamespaceAndPath(file.getKey().getNamespace(), name.substring(folder.length()));
                 try (Reader reader = file.getValue().openAsReader()) {
-                    raw.put(id, JsonParser.parseReader(reader).getAsJsonObject());
+                    folders.getOrDefault(folder, parts.people()).put(id, JsonParser.parseReader(reader).getAsJsonObject());
                 } catch (Exception exception) {
                     Epos.LOGGER.warn("Bad npc recipe " + file.getKey() + ": " + exception.getMessage());
                 }
             }
             Map<Identifier, Recipe> found = new HashMap<>();
-            for (Identifier id : raw.keySet()) {
+            for (Map.Entry<Identifier, JsonObject> person : parts.all().entrySet()) {
                 try {
-                    found.put(id, parse(NpcParents.whole(raw, id)));
+                    found.put(person.getKey(), parse(person.getValue()));
                 } catch (Exception exception) {
-                    Epos.LOGGER.warn("Bad npc recipe " + id + ": " + exception.getMessage());
+                    Epos.LOGGER.warn("Bad npc recipe " + person.getKey() + ": " + exception.getMessage());
                 }
             }
-            return found;
+            return new Loaded(found, Set.copyOf(parts.lands().keySet()));
         }
 
         @Override
-        protected void apply(Map<Identifier, Recipe> loaded, ResourceManager resources, ProfilerFiller profiler) {
+        protected void apply(Loaded loaded, ResourceManager resources, ProfilerFiller profiler) {
             RECIPES.clear();
-            RECIPES.putAll(loaded);
-            Epos.LOGGER.info("NPC recipes: " + loaded.keySet());
+            RECIPES.putAll(loaded.recipes());
+            lands = loaded.lands();
+            Epos.LOGGER.info("NPC recipes: " + loaded.recipes().size() + " people of " + loaded.lands().size() + " lands");
         }
     }
 }
