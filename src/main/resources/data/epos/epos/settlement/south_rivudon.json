@@ -1777,7 +1777,7 @@
     },
     "crops": [
       {
-        "weight": 6,
+        "weight": 2,
         "grain": true,
         "rows": 9,
         "density": 1,
@@ -1789,6 +1789,38 @@
             { "weight": 1, "data": { "Name": "minecraft:wheat", "Properties": { "age": "5" } } },
             { "weight": 2, "data": { "Name": "minecraft:wheat", "Properties": { "age": "6" } } },
             { "weight": 5, "data": { "Name": "minecraft:wheat", "Properties": { "age": "7" } } }
+          ]
+        }
+      },
+      {
+        "weight": 2,
+        "grain": true,
+        "rows": 9,
+        "density": 1,
+        "soil": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:farmland", "Properties": { "moisture": "7" } } },
+        "furrow": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dirt_path" } },
+        "plant": {
+          "type": "minecraft:weighted_state_provider",
+          "entries": [
+            { "weight": 1, "data": { "Name": "epos:rye", "Properties": { "age": "5" } } },
+            { "weight": 2, "data": { "Name": "epos:rye", "Properties": { "age": "6" } } },
+            { "weight": 5, "data": { "Name": "epos:rye", "Properties": { "age": "7" } } }
+          ]
+        }
+      },
+      {
+        "weight": 2,
+        "grain": true,
+        "rows": 9,
+        "density": 1,
+        "soil": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:farmland", "Properties": { "moisture": "7" } } },
+        "furrow": { "type": "minecraft:simple_state_provider", "state": { "Name": "minecraft:dirt_path" } },
+        "plant": {
+          "type": "minecraft:weighted_state_provider",
+          "entries": [
+            { "weight": 1, "data": { "Name": "epos:oat", "Properties": { "age": "5" } } },
+            { "weight": 2, "data": { "Name": "epos:oat", "Properties": { "age": "6" } } },
+            { "weight": 5, "data": { "Name": "epos:oat", "Properties": { "age": "7" } } }
           ]
         }
       },
