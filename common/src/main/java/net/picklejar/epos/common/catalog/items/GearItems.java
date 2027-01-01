@@ -6,7 +6,6 @@ import dev.theroer.datacraft.common.spec.CraftingRecipeSpec;
 import dev.theroer.datacraft.common.spec.ItemEntry;
 import java.util.List;
 import java.util.Locale;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class GearItems {
     private GearItems() {
@@ -111,7 +110,6 @@ public final class GearItems {
                 .stack(1)
                 .durability(durability)
                 .dyeable(dyeable)
-                .tab(CatalogTabs.EQUIPMENT_EPOS)
                 
                 .name("en_us", english)
                 .name("uk_ua", ukrainian);

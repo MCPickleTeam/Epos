@@ -10,7 +10,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class MasonryBlocks {
     private static final List<String> VANILLA = List.of("bricks", "stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks", "mud_bricks",
@@ -31,7 +30,7 @@ public final class MasonryBlocks {
         @Override
         public BlockEntry toEntry() {
             return BlockEntry.builder(id()).factory("epos:masonry").ownModel().baseBlock(brick.startsWith("epos:") ? "minecraft:stone_bricks" : brick)
-                    .strength(2.0F, 6.0F).mineableWith(MineableTool.PICKAXE).dropSelf().creativeTab(CatalogTabs.STONE_EPOS)
+                    .strength(2.0F, 6.0F).mineableWith(MineableTool.PICKAXE).dropSelf()
                     .craftingRecipe(CraftingRecipeSpec.shapeless(List.of(CraftingRecipeSpec.IngredientSpec.item(brick)),
                             CraftingRecipeSpec.ItemStackSpec.of("epos:" + id()))).build();
         }

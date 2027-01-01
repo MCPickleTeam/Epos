@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class FireBlocks {
     private static final int HEAP = 8;
@@ -58,7 +57,7 @@ public final class FireBlocks {
         @Override
         public BlockEntry toEntry() {
             return BlockEntry.builder(id).factory(factory).ownModel().baseBlock(base).strength(hardness, hardness)
-                    .mineableWith(tool).creativeTab(CatalogTabs.MATERIALS_EPOS).build();
+                    .mineableWith(tool).build();
         }
     }
 

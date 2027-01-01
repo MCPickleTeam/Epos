@@ -1,5 +1,7 @@
 package net.picklejar.epos.registry;
 
+import dev.theroer.datacraft.neoforge.registry.ItemTabs;
+import net.picklejar.epos.smithing.ModularTools;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.function.Function;
@@ -35,6 +37,7 @@ public final class ModCatalogContent {
             EposCatalogs.bootstrap();
             adapter = new NeoForgeCatalogAdapter(Epos.MODID);
             adapter.registerCatalogs();
+            ItemTabs.byKind(ModularTools::tabKinds);
         }
         return adapter;
     }

@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class GroundBlocks {
     public enum Entry implements BlockDefinition {
@@ -20,8 +19,7 @@ public final class GroundBlocks {
 
         Entry(String id, String factory, String base, boolean crafted) {
             BlockEntry.Builder builder = BlockEntry.builder(id).factory(factory).ownModel().baseBlock(base).strength(0.5F, 0.5F)
-                    .mineableWith(MineableTool.SHOVEL).blockTag("minecraft:slabs").itemTag("minecraft:slabs")
-                    .creativeTab(CatalogTabs.NATURE_EPOS);
+                    .mineableWith(MineableTool.SHOVEL).blockTag("minecraft:slabs").itemTag("minecraft:slabs");
             if (crafted) {
                 builder.craftingRecipe(CraftingRecipeSpec.shaped(List.of("GGG"), Map.of('G', CraftingRecipeSpec.IngredientSpec.item(base)),
                         new CraftingRecipeSpec.ItemStackSpec("epos:" + id, 6)));

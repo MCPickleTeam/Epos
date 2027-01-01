@@ -18,30 +18,25 @@ public final class ModCreativeModeTabs {
     private static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TAB =
             DeferredRegister.create(Objects.requireNonNull(Registries.CREATIVE_MODE_TAB), Epos.MODID);
 
-    public static final Supplier<CreativeModeTab> STONE = tab("epos_stone_tab", "stone", "alabaster_polished", null);
-    public static final Supplier<CreativeModeTab> WOOD = tab("epos_wood_tab", "wood", "aspen_planks", "epos_stone_tab");
-    public static final Supplier<CreativeModeTab> NATURE = tab("epos_nature_tab", "nature", "lavender", "epos_wood_tab");
-    public static final Supplier<CreativeModeTab> METALS = tab("epos_ores_tab", "ores", "raw_tin", "epos_nature_tab");
-    public static final Supplier<CreativeModeTab> SMITHING = tab("epos_smithing_tab", "smithing", "smithing_anvil", "epos_ores_tab");
-    public static final Supplier<CreativeModeTab> MATERIALS =
-            tab("epos_ingredients_tab", "ingredients", "cordage", "epos_smithing_tab");
-    public static final Supplier<CreativeModeTab> FOOD = tab("epos_food_tab", "food", "cattail_root", "epos_ingredients_tab");
-    public static final Supplier<CreativeModeTab> WEAPONS =
-            tab("epos_weapons_tab", "weapons", "iron_long_sword_blade", "epos_food_tab");
-    public static final Supplier<CreativeModeTab> EQUIPMENT =
-            tab("epos_equipment_tab", "equipment", "iron_mail_hauberk", "epos_weapons_tab");
-    public static final Supplier<CreativeModeTab> TRAVEL = tab("epos_travel_tab", "travel", "map_scroll", "epos_equipment_tab");
-    public static final Supplier<CreativeModeTab> CREATURES = tab("epos_creatures_tab", "creatures", "cancer_spawn_egg", "epos_travel_tab");
+    public static final Supplier<CreativeModeTab> BUILDING = tab("building_blocks", "red_slate_bricks", null);
+    public static final Supplier<CreativeModeTab> COLORED = tab("colored_blocks", "red_wool_stairs", "building_blocks");
+    public static final Supplier<CreativeModeTab> NATURAL = tab("natural_blocks", "scorched_grass", "colored_blocks");
+    public static final Supplier<CreativeModeTab> FUNCTIONAL = tab("functional_blocks", "assembly_bench", "natural_blocks");
+    public static final Supplier<CreativeModeTab> TOOLS = tab("tools_and_utilities", "stone_hammer", "functional_blocks");
+    public static final Supplier<CreativeModeTab> COMBAT = tab("combat", "iron_helmet", "tools_and_utilities");
+    public static final Supplier<CreativeModeTab> FOOD = tab("food_and_drinks", "raspberries", "combat");
+    public static final Supplier<CreativeModeTab> INGREDIENTS = tab("ingredients", "bronze_ingot", "food_and_drinks");
+    public static final Supplier<CreativeModeTab> EGGS = tab("spawn_eggs", "deer_spawn_egg", "ingredients");
 
     private ModCreativeModeTabs() {
     }
 
-    private static Supplier<CreativeModeTab> tab(String id, String title, String icon, String after) {
+    private static Supplier<CreativeModeTab> tab(String id, String icon, String after) {
         return CREATIVE_MODE_TAB.register(id, () -> {
             CreativeModeTab.Builder builder = CreativeModeTab.builder()
                     .icon(() -> new ItemStack(BuiltInRegistries.ITEM.getValue(
                             Identifier.fromNamespaceAndPath(Epos.MODID, icon))))
-                    .title(ensureComponent("creativetab.epos." + title));
+                    .title(ensureComponent("creativetab.epos." + id));
             if (after != null) {
                 builder.withTabsBefore(Identifier.fromNamespaceAndPath(Epos.MODID, after));
             }

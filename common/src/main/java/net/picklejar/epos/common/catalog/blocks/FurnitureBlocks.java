@@ -10,7 +10,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class FurnitureBlocks {
     private static final String[] SIDES = {"north", "east", "south", "west"};
@@ -39,7 +38,7 @@ public final class FurnitureBlocks {
     private static BlockDefinition definition(ShelfBlocks.Wood wood, Piece piece) {
         String id = piece.id(wood);
         BlockEntry entry = BlockEntry.builder(id).factory("epos:" + piece.type()).ownModel().baseBlock("minecraft:oak_planks")
-                .strength(1.5F, 3.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20).creativeTab(CatalogTabs.WOOD_EPOS).build();
+                .strength(1.5F, 3.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20).build();
         return new BlockDefinition() {
             @Override
             public String id() {

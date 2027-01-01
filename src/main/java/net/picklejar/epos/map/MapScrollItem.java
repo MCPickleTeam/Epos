@@ -54,7 +54,7 @@ public final class MapScrollItem extends Item {
     }
 
     private static void fillCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (ModCreativeModeTabs.is(event.getTabKey(), "epos_travel_tab")) {
+        if (ModCreativeModeTabs.is(event.getTabKey(), "tools_and_utilities")) {
             for (String pack : MapPackInfo.all().keySet()) {
                 event.accept(of(pack));
             }

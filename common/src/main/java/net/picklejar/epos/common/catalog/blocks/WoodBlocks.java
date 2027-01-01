@@ -17,7 +17,6 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class WoodBlocks {
     public static final String FIREWOOD = "epos:firewood";
@@ -135,33 +134,31 @@ public final class WoodBlocks {
         for (Wood wood : woods()) {
             String stump = wood.id() + "_chopping_block";
             blocks.add(block(stump, BlockEntry.builder(stump).factory("epos:chopping_block").ownModel().baseBlock("minecraft:oak_log")
-                    .strength(2.0F, 2.0F).mineableWith(MineableTool.AXE).dropSelf().creativeTab(CatalogTabs.WOOD_EPOS).build()));
+                    .strength(2.0F, 2.0F).mineableWith(MineableTool.AXE).dropSelf().build()));
             String beam = wood.id() + "_beam";
             blocks.add(block(beam, BlockEntry.builder(beam).pillarTextures(beam, beam + "_top").baseBlock("minecraft:oak_log")
-                    .strength(2.0F, 2.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 5).creativeTab(CatalogTabs.WOOD_EPOS).build()));
+                    .strength(2.0F, 2.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 5).build()));
             String firewood = wood.id() + "_firewood";
             BlockEntry.Builder split = BlockEntry.builder(firewood).factory("epos:firewood").ownModel().baseBlock("minecraft:oak_log")
-                    .strength(0.6F, 1.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20).blockTag("epos:gathered").creativeTab(CatalogTabs.WOOD_EPOS);
+                    .strength(0.6F, 1.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20).blockTag("epos:gathered");
             blocks.add(block(firewood, (wood.charred() ? split : split.itemTag(FIREWOOD)).build()));
             if (!wood.charred()) {
                 String bark = wood.id() + "_bark";
                 blocks.add(block(bark, BlockEntry.builder(bark).factory("epos:firewood").ownModel().baseBlock("minecraft:oak_log").strength(0.4F, 0.6F)
-                        .mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20).blockTag("epos:gathered").blockTag("epos:leaves_ash").creativeTab(CatalogTabs.WOOD_EPOS).build()));
+                        .mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20).blockTag("epos:gathered").blockTag("epos:leaves_ash").build()));
             }
         }
         return blocks.toArray(BlockDefinition[]::new);
     }
 
     public static ItemDefinition[] planks() {
-        return woods().stream().map(wood -> (ItemDefinition) () -> ItemEntry.builder(wood.id() + "_plank").ownModel(false)
-                .tab(CatalogTabs.MATERIALS_EPOS).build()).toArray(ItemDefinition[]::new);
+        return woods().stream().map(wood -> (ItemDefinition) () -> ItemEntry.builder(wood.id() + "_plank").ownModel(false).tag("epos:planks").build()).toArray(ItemDefinition[]::new);
     }
 
     public static void contribute() {
         List<String> planks = woods().stream().map(wood -> "epos:" + wood.id() + "_plank").toList();
         List<String> stacked = new ArrayList<>(planks);
         woods().forEach(wood -> stacked.add("epos:" + wood.id() + "_firewood"));
-        PackContributions.itemTag("epos:planks", planks);
         PackContributions.itemTag("epos:bark", woods().stream().filter(wood -> !wood.charred()).map(wood -> "epos:" + wood.id() + "_bark").toList());
         PackContributions.itemTag("epos:shelf/stacked", stacked);
     }

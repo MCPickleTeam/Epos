@@ -1,24 +1,89 @@
 package net.picklejar.epos.common.catalog;
 
+import dev.theroer.datacraft.common.data.TabRules;
 import dev.theroer.datacraft.common.spec.CreativeTabEntry;
 
+/** The tabs of the game, with the things of Epos: one line is one group, and the groups stand in this order. */
 public final class CatalogTabs {
-    private CatalogTabs() {}
+    private CatalogTabs() {
+    }
 
-    public static final CreativeTabEntry STONE_EPOS = new CreativeTabEntry("epos:epos_stone_tab");
-    public static final CreativeTabEntry WOOD_EPOS = new CreativeTabEntry("epos:epos_wood_tab");
-    public static final CreativeTabEntry NATURE_EPOS = new CreativeTabEntry("epos:epos_nature_tab");
-    public static final CreativeTabEntry METALS_EPOS = new CreativeTabEntry("epos:epos_ores_tab");
-    public static final CreativeTabEntry SMITHING_EPOS = new CreativeTabEntry("epos:epos_smithing_tab");
-    public static final CreativeTabEntry MATERIALS_EPOS = new CreativeTabEntry("epos:epos_ingredients_tab");
-    public static final CreativeTabEntry FOOD_EPOS = new CreativeTabEntry("epos:epos_food_tab");
-    public static final CreativeTabEntry WEAPONS_EPOS = new CreativeTabEntry("epos:epos_weapons_tab");
-    public static final CreativeTabEntry EQUIPMENT_EPOS = new CreativeTabEntry("epos:epos_equipment_tab");
-    public static final CreativeTabEntry TRAVEL_EPOS = new CreativeTabEntry("epos:epos_travel_tab");
-    public static final CreativeTabEntry CREATURES_EPOS = new CreativeTabEntry("epos:epos_creatures_tab");
+    private static void group(String tab, String... kinds) {
+        TabRules.put(new CreativeTabEntry("epos:" + tab), kinds);
+    }
 
-    public static final CreativeTabEntry BLOCKS_EPOS = STONE_EPOS;
-    public static final CreativeTabEntry ORES_EPOS = METALS_EPOS;
-    public static final CreativeTabEntry INGREDIENTS_EPOS = MATERIALS_EPOS;
-    public static final CreativeTabEntry COMBAT_EPOS = WEAPONS_EPOS;
+    public static void byKind() {
+        group("building_blocks", "type:log", "type:planks", "minecraft:oak_planks");
+        group("building_blocks", "minecraft:oak_log", "minecraft:spruce_log", "#epos:log_walls");
+        group("building_blocks", "block");
+        group("building_blocks", "epos:column");
+        group("building_blocks", "epos:masonry");
+        group("building_blocks", "epos:daub", "minecraft:packed_mud", "minecraft:hay_block");
+
+        group("colored_blocks", "#minecraft:wool");
+        group("colored_blocks", "epos:leaded_glass_pane");
+        group("colored_blocks", "epos:casement");
+        group("colored_blocks", "mosaic");
+
+        group("natural_blocks", "epos:scorched_grass", "epos:dirt_slab", "epos:dirt_path_slab", "minecraft:gravel", "type:falling",
+                "type:quicksand");
+        group("natural_blocks", "type:budding", "type:crystal");
+        group("natural_blocks", "type:sapling");
+        group("natural_blocks", "type:leaves");
+        group("natural_blocks", "#minecraft:leaves", "epos:creeping_berries");
+        group("natural_blocks", "type:plant", "epos:dead_grass", "epos:creeper", "epos:hanging_strands");
+        group("natural_blocks", "type:water_based_plant", "type:submerged_plant");
+        group("natural_blocks", "epos:ground_litter");
+        group("natural_blocks", "minecraft:raw_iron_block");
+        group("natural_blocks", "type:ore");
+
+        group("functional_blocks", "epos:assembly_bench", "epos:work_frame", "epos:fiber_rack", "epos:millstone", "epos:vat", "epos:kettle");
+        group("functional_blocks", "epos:forge", "epos:bellows", "epos:smithing_anvil", "epos:bloomery", "epos:ingot_mould");
+        group("functional_blocks", "epos:hearth", "epos:ember", "epos:charcoal_pile", "epos:ash_layer", "epos:chimney", "epos:brick_chimney");
+        group("functional_blocks", "epos:bench_crate");
+        group("functional_blocks", "epos:chopping_block");
+        group("functional_blocks", "epos:table");
+        group("functional_blocks", "epos:chair");
+        group("functional_blocks", "epos:stool");
+        group("functional_blocks", "epos:bench");
+        group("functional_blocks", "epos:shelf");
+        group("functional_blocks", "epos:straw_bed", "epos:straw_litter");
+
+        group("tools_and_utilities", "#c:tools/hammer", "epos:tongs", "epos:drawplate");
+        group("tools_and_utilities", "part:tool");
+        group("tools_and_utilities", "part:handle");
+        group("tools_and_utilities", "epos:crucible");
+        group("tools_and_utilities", "epos:liquid_bucket");
+        group("tools_and_utilities", "epos:fire_drill", "epos:bandage");
+        group("tools_and_utilities", "epos:info_book", "epos:lore_book", "epos:fencing_manual", "epos:blueprint");
+
+        for (String weapon : new String[] {"dagger", "hunting_sword", "short_sword", "long_sword", "spear", "cudgel", "mace", "war_hammer"}) {
+            group("combat", "part:" + weapon);
+        }
+        group("combat", "part:weapon", "weapon");
+        group("combat", "part:guard");
+        group("combat", "epos:shield");
+        group("combat", "epos:equipment", "equip");
+
+        group("food_and_drinks", "food", "epos:food", "epos:grain");
+
+        group("ingredients", "#epos:raw_materials");
+        group("ingredients", "bloom");
+        group("ingredients", "#c:ingots");
+        group("ingredients", "#c:nuggets");
+        group("ingredients", "plate");
+        group("ingredients", "rod");
+        group("ingredients", "wire");
+        group("ingredients", "nails");
+        group("ingredients", "chains", "forged");
+        group("ingredients", "armor_plate", "moremian_armor_plate", "helmet_bowl", "breastplate", "backplate", "vambrace_tube", "greave_shell",
+                "gauntlet_plates", "mail_sheet");
+        group("ingredients", "item");
+        group("ingredients", "rock");
+        group("ingredients", "#epos:planks");
+        group("ingredients", "epos:firewood");
+        group("ingredients", "#epos:leaves_ash");
+
+        group("spawn_eggs", "epos:spawn_egg", "epos:npc_egg");
+    }
 }

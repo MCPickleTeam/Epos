@@ -1,9 +1,7 @@
 package net.picklejar.epos.common.catalog.items;
 
-import dev.theroer.datacraft.common.spec.CreativeTabEntry;
 import dev.theroer.datacraft.common.catalog.items.ItemDefinition;
 import dev.theroer.datacraft.common.spec.ItemEntry;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class SmithingItems {
     private SmithingItems() {
@@ -68,24 +66,20 @@ public final class SmithingItems {
             return id;
         }
 
-        private CreativeTabEntry tab() {
-            if (id.startsWith("stony_") || id.startsWith("small_stony_")) {
-                return CatalogTabs.METALS_EPOS;
-            }
-            if (java.util.Set.of("slag", "ash", "charcoal_dust", "plant_fiber", "dried_fiber").contains(id)) {
-                return CatalogTabs.MATERIALS_EPOS;
-            }
-            return CatalogTabs.SMITHING_EPOS;
-        }
-
         @Override
         public ItemEntry toItemEntry() {
             ItemEntry.Builder builder = ItemEntry.builder(id).name("en_us", english).name("uk_ua", ukrainian);
-            if (!id.equals("stone_shovel_head")) {
-                builder = builder.tab(tab());
+            if (id.equals("stone_shovel_head")) {
+                builder = builder.hidden();
+            }
+            if (id.endsWith("_bloom") || id.equals("forged_blank")) {
+                builder = builder.kind("bloom");
+            }
+            if (id.endsWith("_ore")) {
+                builder = builder.tag("epos:raw_materials");
             }
             if (id.equals("modular_tool")) {
-                builder = builder.factory("epos:modular_tool").stack(1).ownItemModel();
+                builder = builder.factory("epos:modular_tool").hidden().stack(1).ownItemModel();
             }
             if (id.endsWith("_crucible")) {
                 builder = builder.factory("epos:crucible").stack(1).ownModel(false).modelWhen("epos:crucible_filled", id + "_filled");

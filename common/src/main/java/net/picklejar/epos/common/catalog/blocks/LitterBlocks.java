@@ -2,7 +2,6 @@ package net.picklejar.epos.common.catalog.blocks;
 
 import dev.theroer.datacraft.common.spec.BlockEntry;
 import dev.theroer.datacraft.common.catalog.blocks.BlockDefinition;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 import java.util.Arrays;
 import java.util.List;
@@ -67,18 +66,18 @@ public final class LitterBlocks {
         public BlockEntry toEntry() {
             if (LEAFY.equals(base)) {
                 return BlockEntry.builder(id).factory(plant).ownModel().baseBlock(base).strength(0.2f, 0.2f).dropSelf()
-                        .blockTag("minecraft:leaves").creativeTab(CatalogTabs.NATURE_EPOS).build();
+                        .blockTag("minecraft:leaves").build();
             }
             if (plant != null) {
                 BlockEntry.Builder growing = BlockEntry.builder(id).factory(plant).ownModel().baseBlock(base).strength(0, 0).dropSelf();
-                return (shown ? growing.creativeTab(CatalogTabs.NATURE_EPOS) : growing).build();
+                return (shown ? growing : growing.hidden()).build();
             }
             if (base == null) {
                 return BlockEntry.builder(id).factory("epos:ground_litter").onStones().template("epos:pebble").itemTag("epos:pebbles").blockTag("epos:gathered")
-                        .strength(0, 0).creativeTab(CatalogTabs.MATERIALS_EPOS).build();
+                        .strength(0, 0).build();
             }
             BlockEntry.Builder builder = BlockEntry.builder(id).factory("epos:ground_litter").ownModel().baseBlock(base).strength(0, 0).dropSelf().blockTag("epos:gathered");
-            return (shown ? builder.creativeTab(CatalogTabs.MATERIALS_EPOS) : builder).build();
+            return (shown ? builder : builder.hidden()).build();
         }
     }
 }

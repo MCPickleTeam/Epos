@@ -5,7 +5,6 @@ import dev.theroer.datacraft.common.catalog.items.ItemDefinition;
 import dev.theroer.datacraft.common.spec.BlockEntry;
 import dev.theroer.datacraft.common.spec.ItemEntry;
 import dev.theroer.datacraft.common.spec.MineableTool;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -54,7 +53,7 @@ public final class VatBlocks {
         @Override
         public BlockEntry toEntry() {
             return BlockEntry.builder(id).factory(factory).ownModel().baseBlock(base).strength(hardness, hardness * 2)
-                    .mineableWith(tool).dropSelf().creativeTab(CatalogTabs.MATERIALS_EPOS).build();
+                    .mineableWith(tool).dropSelf().build();
         }
     }
 
@@ -77,7 +76,7 @@ public final class VatBlocks {
 
         @Override
         public ItemEntry toItemEntry() {
-            return ItemEntry.builder(id + "_bucket").factory("epos:liquid_bucket").stack(1).ownItemModel().tab(CatalogTabs.MATERIALS_EPOS)
+            return ItemEntry.builder(id + "_bucket").factory("epos:liquid_bucket").stack(1).ownItemModel()
                     .name("en_us", english).name("uk_ua", ukrainian).build();
         }
     }

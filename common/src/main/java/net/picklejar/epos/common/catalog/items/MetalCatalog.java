@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class MetalCatalog {
     private static List<MetalCatalog> all;
@@ -376,9 +375,12 @@ public final class MetalCatalog {
                         && part != MAIL_SHEET && !SHAPED.contains(part);
                 definitions.add(() -> {
                     ItemEntry.Builder builder = ItemEntry.builder(id)
-                            .tab(part == INGOT || part == NUGGET ? CatalogTabs.METALS_EPOS : CatalogTabs.SMITHING_EPOS)
+                            .kind(part.suffix())
                             .name("en_us", english)
                             .name("uk_ua", ukrainian);
+                    if (part == INGOT || part == NUGGET) {
+                        builder = builder.tag("c:" + part.suffix() + "s");
+                    }
                     if (part.single()) {
                         builder = builder.stack(1);
                     }

@@ -58,6 +58,28 @@ The lands of the mod's deposits are the biome tags `epos:ore_land/<deposit>`. Ad
 its name on the map is `deposit.<namespace>.<file name>`, in lower case, as it comes after "Large deposit:" or "Small deposit:". Small veins of the ores in the block tag `epos:scattered_ores` follow `mode` in `ores.yml`,
 ores of other mods stay as they are.
 
+## Blocks and items
+
+A block or an item is one line: its id and what it is. DataCraft, which comes inside the Epos jar, makes the rest: models, loot, tags, recipes, an English name and the creative tab.
+
+```java
+new Catalog("myaddon")
+        .block("frost_log", LOG)
+        .block("glow_log", LOG, log -> log.factory("myaddon:glowing").without(DOOR, TRAPDOOR))
+        .item("frost_resin");
+```
+
+| Word | What it does |
+|---|---|
+| `LOG`, `PLANKS`, `NATURAL_STONE`, `ORE`, `PLANT`... | what the block is (`BlockType`). The id can be anything |
+| `only(...)`, `without(...)` | what to make from it: `STRIPPED`, `PLANKS`, `SLAB`, `STAIRS`, `FENCE`, `DOOR`... `only()` makes nothing |
+| `woodName("frost")` | the name for the planks and the stripped log, if the id does not suit |
+| `factory("myaddon:glowing")` | your own class, registered in `BlockFactories` or `ItemFactories` |
+| `notOn("minecraft:deepslate")`, `noVanillaStones()` | an ore with `dropItem` gets a variant on every stone, of other mods too. This turns some of them off |
+| `hidden()` | not in the creative tabs |
+
+A log gives a stripped log, planks and everything made of planks. Textures: `<id>_side`, `<id>_top`, `stripped_<id>_side`, `stripped_<id>_top`, `<name>_planks`, `<name>_planks_door_top` and so on; `packGen` lists the missing ones.
+
 ## Guidebook, info and knowledge
 
 An addon puts these files in its own folder. A modpack puts them in a datapack (`data`) or a resource pack (`assets`); a file with the same path replaces ours.

@@ -2,8 +2,8 @@ package net.picklejar.epos.common.catalog.blocks;
 
 import dev.theroer.datacraft.common.catalog.blocks.BlockDefinition;
 import dev.theroer.datacraft.common.spec.BlockEntry;
+import dev.theroer.datacraft.common.spec.BlockType;
 import dev.theroer.datacraft.common.spec.ToolTier;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class StonyOreBlocks {
     private StonyOreBlocks() {
@@ -30,7 +30,7 @@ public final class StonyOreBlocks {
         @Override
         public BlockEntry toEntry() {
             return BlockEntry.builder(id).baseBlock("minecraft:cobblestone").strength(3.0F, 3.0F).needsTool(ToolTier.STONE)
-                    .dropSelf().creativeTab(CatalogTabs.METALS_EPOS).build();
+                    .dropSelf().blockType(BlockType.ORE).build();
         }
     }
 }

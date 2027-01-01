@@ -7,17 +7,14 @@ import dev.theroer.datacraft.common.data.OverlayHost;
 import dev.theroer.datacraft.common.data.OverlayHostSpec;
 import dev.theroer.datacraft.common.data.OverlayHosts;
 import dev.theroer.datacraft.common.spec.BlockEntry;
-import dev.theroer.datacraft.common.spec.CreativeTabEntry;
+import dev.theroer.datacraft.common.spec.BlockType;
 import dev.theroer.datacraft.common.spec.ToolTier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import lombok.NonNull;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class OreBlocks {
-    private static final List<CreativeTabEntry> TABS = List.of(CatalogTabs.METALS_EPOS);
-
     private OreBlocks() {
     }
 
@@ -77,7 +74,7 @@ public final class OreBlocks {
         public BlockEntry toEntry() {
             BlockEntry.Builder builder = (vanilla ? BlockPresets.ore(id, withoutVanillaBlock()) : BlockPresets.ore(id))
                     .dropItem(drop);
-            builder.creativeTabs(TABS);
+            builder.blockType(BlockType.ORE);
             if (HARD.contains(drop)) {
                 builder.needsTool(ToolTier.IRON);
             }

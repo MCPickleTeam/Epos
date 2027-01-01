@@ -10,7 +10,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class ColumnBlocks {
     private static final int MADE = 2;
@@ -32,7 +31,7 @@ public final class ColumnBlocks {
 
         Entry(String id, String stone) {
             entry = BlockEntry.builder(id).factory("epos:column").ownModel().baseBlock("minecraft:stone").strength(2.0F, 6.0F)
-                    .mineableWith(MineableTool.PICKAXE).dropSelf().creativeTab(CatalogTabs.STONE_EPOS)
+                    .mineableWith(MineableTool.PICKAXE).dropSelf()
                     .craftingRecipe(CraftingRecipeSpec.shaped(List.of("S", "S"), Map.of('S', CraftingRecipeSpec.IngredientSpec.item("epos:" + stone)),
                             new CraftingRecipeSpec.ItemStackSpec("epos:" + id, MADE))).build();
         }

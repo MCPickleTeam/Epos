@@ -4,7 +4,6 @@ import dev.theroer.datacraft.common.catalog.blocks.BlockDefinition;
 import dev.theroer.datacraft.common.catalog.items.RecipePresets;
 import dev.theroer.datacraft.common.spec.BlockEntry;
 import dev.theroer.datacraft.common.spec.MineableTool;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 import java.util.List;
 
@@ -44,7 +43,7 @@ public final class VillageBlocks {
         private final BlockEntry entry;
 
         Entry(BlockEntry.Builder builder) {
-            this.entry = builder.creativeTab(CatalogTabs.STONE_EPOS).build();
+            this.entry = builder.build();
         }
 
         @Override

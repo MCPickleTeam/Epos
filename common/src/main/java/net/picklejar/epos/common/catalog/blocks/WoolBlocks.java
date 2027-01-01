@@ -10,7 +10,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class WoolBlocks {
     static final List<String> COLORS = List.of("white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
@@ -25,7 +24,7 @@ public final class WoolBlocks {
         String id = color + "_wool_" + shape;
         String tag = shape.equals("slab") ? "minecraft:slabs" : "minecraft:stairs";
         BlockEntry entry = BlockEntry.builder(id).factory("epos:" + shape).ownModel().baseBlock(wool).strength(0.8F, 0.8F)
-                .flammable(30, 60).blockTag(tag).blockTag("minecraft:wool").itemTag(tag).creativeTab(CatalogTabs.STONE_EPOS)
+                .flammable(30, 60).blockTag(tag).blockTag("minecraft:wool").itemTag(tag)
                 .craftingRecipe(CraftingRecipeSpec.shaped(pattern, Map.of('W', CraftingRecipeSpec.IngredientSpec.item(wool)),
                         new CraftingRecipeSpec.ItemStackSpec("epos:" + id, count))).build();
         return new BlockDefinition() {

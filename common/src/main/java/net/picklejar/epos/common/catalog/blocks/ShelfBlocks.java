@@ -10,7 +10,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class ShelfBlocks {
     public record Wood(String id, String planks, String log, String logTop, String rail, String slab) {
@@ -50,8 +49,7 @@ public final class ShelfBlocks {
             @Override
             public BlockEntry toEntry() {
                 return BlockEntry.builder(wood.id()).factory("epos:shelf").ownModel().baseBlock("minecraft:oak_planks")
-                        .strength(1.5F, 3.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20)
-                        .creativeTab(CatalogTabs.WOOD_EPOS).build();
+                        .strength(1.5F, 3.0F).mineableWith(MineableTool.AXE).dropSelf().flammable(5, 20).build();
             }
         }).toArray(BlockDefinition[]::new);
     }

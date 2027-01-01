@@ -3,44 +3,29 @@ package net.picklejar.epos.common.catalog.items;
 import dev.theroer.datacraft.common.catalog.items.ItemDefinition;
 import dev.theroer.datacraft.common.catalog.items.RecipePresets;
 import dev.theroer.datacraft.common.spec.CraftingRecipeSpec;
-import dev.theroer.datacraft.common.spec.CreativeTabEntry;
 import dev.theroer.datacraft.common.spec.ItemEntry;
 import dev.theroer.datacraft.common.spec.ToolTier;
 import dev.theroer.datacraft.common.spec.WeaponForm;
 import java.util.List;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class CoreItems {
-    private static final CreativeTabEntry TAB_INGREDIENTS = CatalogTabs.INGREDIENTS_EPOS;
-    private static final CreativeTabEntry TAB_COMBAT = CatalogTabs.COMBAT_EPOS;
-    private static final CreativeTabEntry TAB_FOOD_EPOS = CatalogTabs.FOOD_EPOS;
-
-    private static final List<CreativeTabEntry> MATERIAL_TABS = List.of(TAB_INGREDIENTS);
-    private static final List<CreativeTabEntry> COMBAT_TABS = List.of(TAB_COMBAT);
-    private static final List<CreativeTabEntry> METAL_TABS = List.of(CatalogTabs.METALS_EPOS);
-
-    private static boolean isMetal(String id) {
-        return id.matches(".*_(ingot|nugget|plate|chains|wire|spring)") || id.equals("rivets");
-    }
-    private static final List<CreativeTabEntry> FOOD_TABS = List.of(TAB_FOOD_EPOS);
-
     private CoreItems() {
     }
 
     public enum Entry implements ItemDefinition {
-        STEEL_INGOT("steel_ingot", Category.MATERIAL),
-        STEEL_SPRING("steel_spring", Category.MATERIAL),
-        IRON_SPRING("iron_spring", Category.MATERIAL),
-        TIN_INGOT("tin_ingot", Category.MATERIAL),
-        TIN_NUGGET("tin_nugget", Category.MATERIAL),
-        SILVER_INGOT("silver_ingot", Category.MATERIAL),
-        SILVER_NUGGET("silver_nugget", Category.MATERIAL),
+        STEEL_INGOT("steel_ingot", Category.INGOT),
+        STEEL_SPRING("steel_spring", Category.FORGED),
+        IRON_SPRING("iron_spring", Category.FORGED),
+        TIN_INGOT("tin_ingot", Category.INGOT),
+        TIN_NUGGET("tin_nugget", Category.NUGGET),
+        SILVER_INGOT("silver_ingot", Category.INGOT),
+        SILVER_NUGGET("silver_nugget", Category.NUGGET),
         DEFAULT_KEY("default_key", Category.MATERIAL),
         SALT_SHARD("salt_shard", Category.MATERIAL),
-        RIVETS("rivets", Category.MATERIAL),
-        BLACK_STEEL_INGOT("black_steel_ingot", Category.MATERIAL),
-        BLACK_STEEL_PLATE("black_steel_plate", Category.MATERIAL),
-        BLACK_STEEL_ARMOR_PLATE("black_steel_armor_plate", Category.MATERIAL),
+        RIVETS("rivets", Category.FORGED),
+        BLACK_STEEL_INGOT("black_steel_ingot", Category.INGOT),
+        BLACK_STEEL_PLATE("black_steel_plate", Category.FORGED),
+        BLACK_STEEL_ARMOR_PLATE("black_steel_armor_plate", Category.FORGED),
         FIBER_TWINE("fiber_twine", Category.MATERIAL),
         CORDAGE("cordage", Category.MATERIAL),
         CATTAIL_ROOT("cattail_root", Category.FOOD, 2.0f, 0.2f, false),
@@ -49,15 +34,25 @@ public final class CoreItems {
         CURRANTS("currants", Category.FOOD, 2.0f, 0.1f, false),
         WILD_STRAWBERRIES("wild_strawberries", Category.FOOD, 2.0f, 0.1f, false),
         ALABASTER_BRICK("alabaster_brick", Category.MATERIAL),
-        ALABASTER_ROCK("alabaster_rock", Category.MATERIAL),
+        ALABASTER_ROCK("alabaster_rock", Category.ROCK),
         RED_SLATE_BRICK("red_slate_brick", Category.MATERIAL),
         AUTUMN_SLATE_BRICK("autumn_slate_brick", Category.MATERIAL),
         GREY_GRANITE_BRICK("grey_granite_brick", Category.MATERIAL);
 
         private enum Category {
             MATERIAL,
+            INGOT("c:ingots"),
+            NUGGET("c:nuggets"),
+            FORGED,
+            ROCK,
             WEAPON,
-            FOOD
+            FOOD;
+
+            private final List<String> tags;
+
+            Category(String... tags) {
+                this.tags = List.of(tags);
+            }
         }
 
         private final String id;
@@ -109,19 +104,14 @@ public final class CoreItems {
 
         public String id() { return id; }
         @Override public ItemEntry toItemEntry() {
-            List<CreativeTabEntry> tabs = switch (category) {
-                case WEAPON -> COMBAT_TABS;
-                case FOOD -> FOOD_TABS;
-                case MATERIAL -> isMetal(id) ? METAL_TABS : MATERIAL_TABS;
-            };
             ItemEntry.WeaponSpec weapon = category == Category.WEAPON
                     ? new ItemEntry.WeaponSpec(tier, attackDamage, attackSpeed, form)
                     : null;
             ItemEntry.FoodSpec food = category == Category.FOOD
                     ? new ItemEntry.FoodSpec((int) nutrition, saturation, false)
                     : null;
-            return new ItemEntry(id, texture, category == Category.WEAPON, tabs, List.of(), 1.0f, weapon, food)
-                    .withRecipes(recipes(id));
+            return new ItemEntry(id, texture, category == Category.WEAPON, List.of(), category.tags, 1.0f, weapon, food)
+                    .withKind(category == Category.FORGED ? "forged" : category == Category.ROCK ? "rock" : null).withRecipes(recipes(id));
         }
 
         private static List<CraftingRecipeSpec> recipes(String id) {

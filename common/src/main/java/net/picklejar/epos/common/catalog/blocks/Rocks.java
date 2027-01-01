@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class Rocks {
     private static final int PER_BLOCK = 4;
@@ -46,7 +45,7 @@ public final class Rocks {
 
     public static ItemDefinition[] items() {
         return stones().stream().map(Stone::rock).filter(rock -> !rock.equals(READY))
-                .map(rock -> (ItemDefinition) () -> ItemEntry.builder(rock).tab(CatalogTabs.MATERIALS_EPOS).build())
+                .map(rock -> (ItemDefinition) () -> ItemEntry.builder(rock).kind("rock").build())
                 .toArray(ItemDefinition[]::new);
     }
 

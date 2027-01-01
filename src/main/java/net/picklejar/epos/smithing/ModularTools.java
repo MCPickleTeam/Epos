@@ -365,6 +365,20 @@ public final class ModularTools {
         return TongsItem.held(stack).isEmpty() && (isTool(stack) || slotOf(module) != null && slotOf(module).starts());
     }
 
+    public static List<String> tabKinds(Item item) {
+        if (item instanceof net.minecraft.world.item.SpawnEggItem) {
+            return List.of("epos:spawn_egg");
+        }
+        Module part = MODULES.get(BuiltInRegistries.ITEM.getKey(item).toString());
+        if (part == null || part.slot().equals(ToolSlots.BINDING)) {
+            return List.of();
+        }
+        if (part.slot().equals(ToolSlots.HEAD)) {
+            return List.of("part:" + part.kind(), isWeapon(part.kind()) ? "part:weapon" : "part:tool");
+        }
+        return List.of("part:" + part.slot(), "part:tool");
+    }
+
     public static boolean isBlade(String kind) {
         return HeadKinds.of(kind).blade();
     }

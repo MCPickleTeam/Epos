@@ -18,7 +18,7 @@ import dev.theroer.datacraft.neoforge.registry.ItemFactories;
 
 public final class CreatureEggs {
     private static final Identifier EGG = Identifier.fromNamespaceAndPath(Epos.MODID, "creature_spawn_egg");
-    private static final Identifier TAB = Identifier.fromNamespaceAndPath(Epos.MODID, "epos_creatures_tab");
+    private static final Identifier TAB = Identifier.fromNamespaceAndPath(Epos.MODID, "spawn_eggs");
 
     private CreatureEggs() {
     }

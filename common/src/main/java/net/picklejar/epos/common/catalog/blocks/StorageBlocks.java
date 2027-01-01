@@ -4,12 +4,8 @@ import net.picklejar.epos.common.catalog.items.RawOreItems;
 import dev.theroer.datacraft.common.catalog.blocks.BlockDefinition;
 import dev.theroer.datacraft.common.catalog.blocks.BlockPresets;
 import dev.theroer.datacraft.common.spec.BlockEntry;
-import dev.theroer.datacraft.common.spec.CreativeTabEntry;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class StorageBlocks {
-    private static final CreativeTabEntry TAB_EPOS_ORES = CatalogTabs.ORES_EPOS;
-
     private StorageBlocks() {
     }
 
@@ -33,7 +29,6 @@ public final class StorageBlocks {
         @Override
         public BlockEntry toEntry() {
             return BlockPresets.storage(id, ingredient.id())
-                    .creativeTab(TAB_EPOS_ORES)
                     .build();
         }
     }

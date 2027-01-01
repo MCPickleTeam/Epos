@@ -1,14 +1,10 @@
 package net.picklejar.epos.common.catalog.blocks;
 
-import net.picklejar.epos.common.catalog.CatalogTabs;
 import dev.theroer.datacraft.common.catalog.blocks.BlockDefinition;
 import dev.theroer.datacraft.common.spec.BlockEntry;
-import dev.theroer.datacraft.common.spec.CreativeTabEntry;
 import dev.theroer.datacraft.common.spec.MineableTool;
 
 public final class SmithingBlocks {
-    private static final CreativeTabEntry SMITHING = CatalogTabs.SMITHING_EPOS;
-
     private SmithingBlocks() {
     }
 
@@ -47,8 +43,7 @@ public final class SmithingBlocks {
         @Override
         public BlockEntry toEntry() {
             return BlockEntry.builder(id).factory(factory).ownModel().baseBlock(base).strength(hardness, hardness * 2)
-                    .mineableWith(tool).dropSelf().creativeTab(SMITHING)
-                    .build();
+                    .mineableWith(tool).dropSelf().build();
         }
     }
 }

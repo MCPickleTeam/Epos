@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 import dev.theroer.datacraft.common.data.PackContributions;
 import net.picklejar.epos.common.catalog.items.MetalCatalog;
 
@@ -40,8 +39,7 @@ public final class GlassBlocks {
     }
 
     private static BlockDefinition definition(String id, String factory, String base) {
-        BlockEntry entry = BlockEntry.builder(id).factory(factory).ownModel().baseBlock(base).strength(0.3F, 0.3F).dropSelf()
-                .creativeTab(CatalogTabs.STONE_EPOS).build();
+        BlockEntry entry = BlockEntry.builder(id).factory(factory).ownModel().baseBlock(base).strength(0.3F, 0.3F).dropSelf().build();
         return new BlockDefinition() {
             @Override
             public String id() {
@@ -65,8 +63,7 @@ public final class GlassBlocks {
     }
 
     public static ItemDefinition[] mosaics() {
-        return tints().stream().map(tint -> (ItemDefinition) () -> ItemEntry.builder(tint + "glass_mosaic")
-                .tab(CatalogTabs.MATERIALS_EPOS).build()).toArray(ItemDefinition[]::new);
+        return tints().stream().map(tint -> (ItemDefinition) () -> ItemEntry.builder(tint + "glass_mosaic").kind("mosaic").build()).toArray(ItemDefinition[]::new);
     }
 
     public static void contribute() {

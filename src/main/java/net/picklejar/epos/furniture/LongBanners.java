@@ -27,7 +27,7 @@ import java.util.List;
 
 public final class LongBanners {
     private static final ResourceKey<CreativeModeTab> TAB = ResourceKey.create(Registries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(Epos.MODID, "epos_wood_tab"));
+            Identifier.fromNamespaceAndPath(Epos.MODID, "colored_blocks"));
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Epos.MODID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Epos.MODID);
     private static final List<DeferredBlock<LongBannerBlock>> BANNERS = new ArrayList<>();

@@ -4,16 +4,11 @@ import java.util.List;
 
 import dev.theroer.datacraft.common.catalog.items.ItemDefinition;
 import dev.theroer.datacraft.common.spec.BlockEntry.Builder;
-import dev.theroer.datacraft.common.spec.CreativeTabEntry;
 import dev.theroer.datacraft.common.spec.CraftingRecipeSpec.ItemStackSpec;
 import dev.theroer.datacraft.common.spec.ItemEntry;
-import net.picklejar.epos.common.catalog.CatalogTabs;
 
 public final class RawOreItems {
     private RawOreItems() {}
-
-    private static final List<CreativeTabEntry> TABS = List.of(
-            CatalogTabs.METALS_EPOS);
 
     public enum Entry implements ItemDefinition {
         RAW_TIN("raw_tin", "epos:tin_ingot", 0.7f, 200, 100),
@@ -51,7 +46,7 @@ public final class RawOreItems {
         }
 
         @Override public ItemEntry toItemEntry() {
-            return new ItemEntry(id, id, false, TABS, List.of("epos:raw_materials"));
+            return new ItemEntry(id, id, false, List.of(), List.of("epos:raw_materials"));
         }
     }
 }
