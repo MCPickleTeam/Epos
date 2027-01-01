@@ -662,6 +662,9 @@ public final class ModularTools {
         if (in(tool, ToolSlots.HEAD) == null && !isPair(tool) || in(tool, ToolSlots.HANDLE) == null) {
             return false;
         }
+        if (SimpleSmithing.on() && !isPair(tool)) {
+            return true;
+        }
         for (ToolSlots.Slot slot : ToolSlots.all()) {
             if (slot.required() && in(tool, slot.id()) == null && open(tool, slot.id())) {
                 return false;
@@ -734,7 +737,7 @@ public final class ModularTools {
             }
         }
         for (ToolSlots.Slot slot : ToolSlots.all()) {
-            ToolSlots.Factors factors = in(tool, slot.id()) == null && open(tool, slot.id()) ? slot.missing() : null;
+            ToolSlots.Factors factors = !SimpleSmithing.on() && in(tool, slot.id()) == null && open(tool, slot.id()) ? slot.missing() : null;
             if (factors != null) {
                 durability *= factors.durability();
                 damage *= factors.damage();

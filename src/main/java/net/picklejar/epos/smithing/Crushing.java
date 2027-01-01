@@ -43,6 +43,9 @@ public final class Crushing {
     }
 
     public record Crush(String block, float strikes, List<Drop> drops) {
+        public float strikes() {
+            return SimpleSmithing.blows(strikes);
+        }
     }
 
     public static boolean crushes(BlockState state) {

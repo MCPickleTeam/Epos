@@ -29,6 +29,10 @@ public final class AnvilWork {
 
     public record Work(String input, String form, int inputCount, String result, int count, int countMax, float strikes, boolean cold,
             String with, int withCount, int scrap, int burnt, String refine) {
+        public float strikes() {
+            return SimpleSmithing.blows(strikes);
+        }
+
         public ItemStack make() {
             return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(result)), count);
         }

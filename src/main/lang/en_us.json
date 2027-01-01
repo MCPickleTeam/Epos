@@ -2083,6 +2083,7 @@
   "settings.epos.feature.guide": "Guide quests on the server",
   "settings.epos.feature.start_kit": "Starting clothes and bread",
   "settings.epos.feature.simple_crafts": "Simple crafts in the grid: leather, cloth, clay, small metal parts",
+  "settings.epos.feature.simple_smithing": "Simple smithing: half the blows, no spoilt parts, a head and a handle are enough",
   "settings.epos.guide": "Guide for new players",
   "key.epos.skills_page": "Skills",
   "key.epos.quests": "Quests",

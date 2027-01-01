@@ -31,9 +31,10 @@ class FeaturesTest {
     }
 
     @Test
-    void simpleCraftsWaitToBeAskedFor() {
+    void simpleWaysWaitToBeAskedFor() {
         Features.apply(Map.of());
         assertFalse(Features.on(Feature.SIMPLE_CRAFTS));
+        assertFalse(Features.on(Feature.SIMPLE_SMITHING));
     }
 
     @Test

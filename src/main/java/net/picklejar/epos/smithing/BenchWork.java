@@ -34,6 +34,10 @@ public final class BenchWork {
     }
 
     public record Act(String id, String kind, List<ItemRules.Rule> parts, Motion motion, int pause, Target.Spec target) {
+        public Target.Spec target() {
+            return SimpleSmithing.target(target);
+        }
+
         int closeness() {
             return parts.stream().mapToInt(rule -> rule.item().replace("*", "").length()).min().orElse(0);
         }

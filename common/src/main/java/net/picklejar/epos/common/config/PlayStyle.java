@@ -44,6 +44,7 @@ public enum PlayStyle {
         features.put("smithing_aim", one(false, false, true));
         features.put("smithing_heat", one(false, false, true));
         features.put("simple_crafts", one(true, false, false));
+        features.put("simple_smithing", one(true, false, false));
         return features;
     }
 

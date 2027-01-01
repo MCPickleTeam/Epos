@@ -248,6 +248,9 @@ public class AssemblyBenchBlockEntity extends BlockEntity {
     }
 
     private boolean ruined(ServerPlayer player, BenchWork.Act act) {
+        if (SimpleSmithing.on()) {
+            return false;
+        }
         spoilt++;
         if (act.motion() == BenchWork.Motion.PULL || spoilt <= forgiven(act)) {
             spoilt = Math.min(spoilt, forgiven(act));
