@@ -5,7 +5,7 @@ To start an addon, take [Epos: Addon template](https://github.com/MCPickleTeam/E
 ## Configs
 
 Each world keeps its own `gameplay.yml`, `timing.yml` and `ores.yml` in `<world>/serverconfig/epos/`, copied from
-`config/epos/` when the world is made. Modpacks put their defaults there. In `gameplay.yml`
+`config/epos/` when the world is made. Modpacks put their defaults there. The play style a player picks in the main menu writes over some of them. In `gameplay.yml`
 `vanilla_changes`, `terrumbra`, `vanilla_substitutes`, `block_stack_size`, `hearth_light` and the food tints, are read only from `config/`.
 
 `/epos config reload` and `/epos interaction reload` read the world's files again.

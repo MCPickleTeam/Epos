@@ -41,6 +41,7 @@ public final class ModConfigs {
     public static void init(ConfigManager configManager, Platform configPlatform) {
         manager = configManager;
         platform = configPlatform;
+        boolean fresh = WORLD_FILES.stream().noneMatch(name -> Files.exists(platform.configDir().resolve(name)));
         installOres = configManager.register(OreConfig.class);
         List<String> warnings = new ArrayList<>(validate(installOres));
         configManager.save(installOres);
@@ -48,8 +49,19 @@ public final class ModConfigs {
         configManager.save(installTiming);
         install = configManager.register(GameplayConfig.class);
         configManager.save(install);
+        if (fresh) {
+            pick(PlayStyle.STANDARD);
+        }
         warnings.addAll(validate(install, installTiming));
         startupWarnings = List.copyOf(warnings);
+    }
+
+    /** Makes the style the start of every new world. */
+    public static void pick(PlayStyle style) {
+        style.write(install, installTiming, installOres);
+        manager.save(install);
+        manager.save(installTiming);
+        manager.save(installOres);
     }
 
     public static WorldGameplayConfig getGameplay() {

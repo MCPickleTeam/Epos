@@ -3790,6 +3790,10 @@
   "info.epos.clothes.7": "Animals give raw hides. Stretch a hide on a frame, scrape it with flint or a blade, and leave it in a vat of tannin from bark and water: it comes out as leather.",
   "guide.epos.first_tools.stump": "Hew a lone log into a chopping block",
   "guide.epos.first_tools.boards": "Split a log, then split the pieces into planks",
+  "menu.epos.play_style.info": "Style and difficulty of the default settings",
+  "menu.epos.play_style.casual": "Casual",
+  "menu.epos.play_style.standard": "Standard",
+  "menu.epos.play_style.realistic": "Realistic",
   "menu.epos.land": "Terrumbra",
   "settings.epos.main_menu": "Epos main menu"
 }

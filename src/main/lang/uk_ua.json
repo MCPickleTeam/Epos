@@ -3790,6 +3790,10 @@
   "info.epos.clothes.7": "Тварини дають сирі шкури. Напни шкуру на раму, вишкрябай кременем чи клинком і поклади в діжку з дубильним розчином із кори й води: вийде шкіра.",
   "guide.epos.first_tools.stump": "Витеши пеньок з окремої колоди",
   "guide.epos.first_tools.boards": "Розколи колоду, а тоді черенки на дошки",
+  "menu.epos.play_style.info": "Стиль та складність налаштувань по замовчуванню",
+  "menu.epos.play_style.casual": "Казуальний",
+  "menu.epos.play_style.standard": "Стандартний",
+  "menu.epos.play_style.realistic": "Реалістичний",
   "menu.epos.land": "Терумбра",
   "settings.epos.main_menu": "Головне меню Epos"
 }

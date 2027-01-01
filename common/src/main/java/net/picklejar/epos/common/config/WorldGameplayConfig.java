@@ -12,6 +12,14 @@ import lombok.Setter;
 @ConfigFile("epos/gameplay.yml")
 public class WorldGameplayConfig {
 
+    @ConfigValue("play_style")
+    @Comment("""
+            The style picked in the main menu: casual, standard or realistic. Picking one writes the settings it needs into
+            these files for new worlds. Changing the word here changes nothing else.
+            """)
+    @Setter
+    private String playStyle = "standard";
+
     @ConfigValue("inventory")
     @Comment("""
             How much a body carries:
@@ -50,10 +58,12 @@ public class WorldGameplayConfig {
 
     @ConfigValue("hearth_go_out_chance")
     @Comment("Chance a smouldering hearth goes out, by how much brushwood it has (1, 2, 3, 4).")
+    @Setter
     private java.util.List<Double> hearthGoOutChance = new java.util.ArrayList<>(java.util.List.of(0.75, 0.5, 0.25, 0.0));
 
     @ConfigValue("hearth_cooking_multiplier")
     @Comment("How many times longer food cooks on a hearth than on a vanilla campfire.")
+    @Setter
     private double hearthCookingMultiplier = 3.5;
 
     @ConfigValue("hearth_food_seconds")
@@ -88,6 +98,7 @@ public class WorldGameplayConfig {
               vanilla - as in the plain game
             Making charcoal works the same either way.
             """)
+    @Setter
     private String fireSpread = "embers";
 
     @ConfigValue("fire_reach")
@@ -108,6 +119,7 @@ public class WorldGameplayConfig {
 
     @ConfigValue("exposure_strength")
     @Comment("How much cold and heat weaken a player: slower stamina, walking and work. 1 as the mod means it, 0.5 half of that, 0 only the icons.")
+    @Setter
     private double exposureStrength = 1.0;
 
     @ConfigValue("living_catch_chance")
@@ -168,6 +180,7 @@ public class WorldGameplayConfig {
 
     @ConfigValue("charcoal_seconds")
     @Comment("How long covered split logs smoulder before they are charcoal. A game day is 1200.")
+    @Setter
     private int charcoalSeconds = 1200;
 
     @ConfigValue("firewood_per_charcoal")
@@ -244,6 +257,7 @@ public class WorldGameplayConfig {
 
     @ConfigValue("vat_time")
     @Comment("Multiplies the time of everything that waits in a vat or boils in a kettle.")
+    @Setter
     private double vatTime = 1.0;
 
     @ConfigValue("tar_yield")

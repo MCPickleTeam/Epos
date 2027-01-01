@@ -38,6 +38,8 @@ public final class EposTitleScreen extends Screen {
     private static final int BRANDING_HEIGHT = 22;
     private static final int BUTTON_GAP = 8;
 
+    private final PlayStylePicker styles = new PlayStylePicker();
+
     public EposTitleScreen() {
         super(Component.literal("Epos"));
     }
@@ -78,6 +80,7 @@ public final class EposTitleScreen extends Screen {
                 () -> minecraft.setScreen(new ModListScreen(this))));
         addRenderableWidget(new MenuButton(width - 80, height - 24, 72, 16,
                 Component.translatable("menu.quit"), null, minecraft::stop));
+        styles.place((width - LOGO_WIDTH) / 2 + 20, buttonX, this::addRenderableWidget);
         if (ClientSettings.menuNotes) {
             MenuPaper.beside(this, buttonX + BUTTON_WIDTH, () -> showNotes(false)).ifPresent(this::addRenderableWidget);
         } else if (!MenuNotes.all().isEmpty()) {
@@ -99,6 +102,7 @@ public final class EposTitleScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        styles.draw(graphics);
 
         int ornamentX = (width - ORNAMENT_WIDTH) / 2;
         int firstButtonY = firstButtonY();
