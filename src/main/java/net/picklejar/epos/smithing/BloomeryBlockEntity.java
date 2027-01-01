@@ -1,5 +1,6 @@
 package net.picklejar.epos.smithing;
 
+import net.picklejar.epos.common.config.ModConfigs;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.Reader;
@@ -60,7 +61,11 @@ public class BloomeryBlockEntity extends BlockEntity {
             Yield yield = stack.isEmpty() ? null : YIELDS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
             ticks += yield == null ? 0 : yield.time();
         }
-        return ticks;
+        return time(ticks);
+    }
+
+    public static int time(int ticks) {
+        return (int) Math.max(20, Math.round(ticks * ModConfigs.getTiming().getBloomeryTime()));
     }
 
     public List<ItemStack> made() {

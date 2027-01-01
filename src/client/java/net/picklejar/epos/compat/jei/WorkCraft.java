@@ -14,6 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.picklejar.epos.craft.SimpleCraft;
 import net.picklejar.epos.smithing.QuickTool;
 import net.picklejar.epos.vat.Vats;
 import net.picklejar.epos.wood.Woodwork;
@@ -111,6 +112,14 @@ final class WorkCraft extends Craft<WorkCraft.Step> {
                     .map(need -> need.items().map(item -> new ItemStack(item.value())).toList()).toList();
             ItemStack made = tool.make();
             found.add(new Step("quick:" + made.getHoverName().getString(), needs, List.of(), made, "", "jei.epos.quick.note"));
+        }
+        if (SimpleCraft.on()) {
+            for (SimpleCraft craft : Vats.simpleCrafts(level)) {
+                List<List<ItemStack>> needs = craft.ingredients().stream()
+                        .map(need -> need.items().map(item -> new ItemStack(item.value())).toList()).toList();
+                ItemStack made = craft.make();
+                found.add(new Step("simple:" + needs.size() + needs.getFirst().getFirst() + made, needs, List.of(), made, made.getCount() > 1 ? "×" + made.getCount() : "", "jei.epos.simple.note"));
+            }
         }
         return found;
     }

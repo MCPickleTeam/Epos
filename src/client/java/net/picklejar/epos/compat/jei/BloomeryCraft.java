@@ -50,7 +50,7 @@ final class BloomeryCraft extends Craft<BloomeryBlockEntity.Yield> {
         fire(graphics, LEFT + 2, RIGHT - 2, BOTTOM - 3);
         graphics.fill(LEFT - 7, BOTTOM - 3, RIGHT + 7, BOTTOM, 0xFF7A7A7A);
         hammer(graphics, RIGHT + 8, 60);
-        centered(graphics, time(yield.time()), (LEFT + RIGHT) / 2, BOTTOM + 4);
+        centered(graphics, time(BloomeryBlockEntity.time(yield.time())), (LEFT + RIGHT) / 2, BOTTOM + 4);
         if (yield.share() > 0) {
             centered(graphics, percent(yield.share()), 132, 34);
         }

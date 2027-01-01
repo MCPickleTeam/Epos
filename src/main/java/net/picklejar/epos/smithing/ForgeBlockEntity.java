@@ -1,5 +1,6 @@
 package net.picklejar.epos.smithing;
 
+import net.picklejar.epos.common.config.ModConfigs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -73,6 +74,10 @@ public class ForgeBlockEntity extends BlockEntity {
         return ash;
     }
 
+    private static int burnTicks() {
+        return (int) Math.max(20, Math.round(BURN_TICKS * ModConfigs.getTiming().getForgeCharcoalTime()));
+    }
+
     private int bed() {
         return fuel + ash + (burn > 0 ? 1 : 0);
     }
@@ -123,7 +128,7 @@ public class ForgeBlockEntity extends BlockEntity {
             return false;
         }
         fuel--;
-        burn = BURN_TICKS;
+        burn = burnTicks();
         vigour = 0.5F;
         changed();
         return true;
@@ -198,7 +203,7 @@ public class ForgeBlockEntity extends BlockEntity {
                 forge.ash++;
                 if (forge.fuel > 0) {
                     forge.fuel--;
-                    forge.burn += BURN_TICKS;
+                    forge.burn += burnTicks();
                 }
                 forge.changed();
             }

@@ -139,6 +139,21 @@ public final class TimingConfig {
     @Comment("Each strength level adds this part to blow damage and takes it from blow time.")
     private double breakStrengthPerLevel = 0.03;
 
+    @ConfigValue("bloomeryTime")
+    @Comment("How long a bloomery smelts (1.0 = normal, 2.0 = twice as long).")
+    @Setter
+    private double bloomeryTime = 1.0;
+
+    @ConfigValue("forgeCharcoalTime")
+    @Comment("How long one charcoal burns in a forge (1.0 = normal, 2.0 = twice as long).")
+    @Setter
+    private double forgeCharcoalTime = 1.0;
+
+    @ConfigValue("fiberDryTime")
+    @Comment("How long fiber dries on a rack (1.0 = normal, 2.0 = twice as long).")
+    @Setter
+    private double fiberDryTime = 1.0;
+
     @ConfigValue("craftingEnabled")
     @Comment("Crafting takes time: the arrow fills, closing the screen cancels. When false, vanilla crafting.")
     @Setter

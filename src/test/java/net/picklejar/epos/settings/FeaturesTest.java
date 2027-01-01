@@ -31,6 +31,12 @@ class FeaturesTest {
     }
 
     @Test
+    void simpleCraftsWaitToBeAskedFor() {
+        Features.apply(Map.of());
+        assertFalse(Features.on(Feature.SIMPLE_CRAFTS));
+    }
+
+    @Test
     void nothingLeaksFromTheLastWorld() {
         Features.apply(Map.of("skills", false));
         Features.apply(Map.of("wounds", false));

@@ -191,3 +191,13 @@ From code, use `net.picklejar.epos.api`:
 - `EposEvents`: hits, guards, wounds, skill gains, knowledge, forged pieces
 
 Timed interactions are in `net.picklejar.epos.timing.api.TimerBindings`. Everything else may change without notice.
+
+## Simple crafts for casual play
+
+A recipe of the type `epos:simple_craft` works only while `simple_crafts` is on, which the casual play style does. Use it for a short way around your own station:
+
+```json
+{ "type": "epos:simple_craft", "ingredients": ["epos:raw_hide", "#epos:bark", "#epos:bark"], "result": { "id": "minecraft:leather", "count": 1 } }
+```
+
+It is shapeless, 1 to 9 ingredients. Addon metals get nails, wire and rings this way by themselves.

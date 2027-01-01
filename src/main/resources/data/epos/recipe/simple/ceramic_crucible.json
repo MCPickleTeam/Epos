@@ -1,0 +1,17 @@
+{
+  "type": "epos:simple_craft",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "epos:ceramic_crucible",
+    "count": 1
+  }
+}

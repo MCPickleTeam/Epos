@@ -40,6 +40,12 @@ public final class MetalData {
                 "{ \"input\": \"%s\", \"form\": \"%s\", \"result\": \"%s\", \"count\": %s, \"strikes\": %d }", input, form, result, count, strikes));
     }
 
+    /** A small part made in the plain grid while simple crafts are on. */
+    private static void simple(Path resources, String name, String from, String result, int count) throws IOException {
+        write(resources.resolve("data/epos/recipe/simple/" + name + ".json"), String.format(
+                "{ \"type\": \"epos:simple_craft\", \"ingredients\": [\"%s\"], \"result\": { \"id\": \"%s\", \"count\": %d } }", from, result, count));
+    }
+
     public static void generate(Path resources) throws IOException {
         generate(resources, metal -> !metal.addon, "metals", true);
     }
@@ -155,6 +161,18 @@ public final class MetalData {
                 write(smithing.resolve("drawing/" + metal.id + ".json"), String.format(
                         "{ \"input\": \"epos:%s_rod\", \"result\": \"epos:%s_wire\", \"count\": 3, \"passes\": 4, \"max\": { \"width\": 6, \"thickness\": 6 } }",
                         metal.id, metal.id));
+            }
+            if (metal.rustedFrom == null) {
+                String id = "epos:" + metal.id;
+                if (metal.kind.forge) {
+                    simple(resources, metal.id + "_nail", metal.nugget(), id + "_nails", 1);
+                }
+                if (metal.kind.wire) {
+                    simple(resources, metal.id + "_wire", id + "_rod", id + "_wire", 3);
+                }
+                if (metal.kind.mail) {
+                    simple(resources, metal.id + "_chains", id + "_wire", id + "_chains", 3);
+                }
             }
             noForging = false;
             List<String> parts = metal.parts().stream().map(part -> "\"" + part.suffix() + "\"").toList();

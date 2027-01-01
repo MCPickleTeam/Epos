@@ -43,6 +43,7 @@ public enum PlayStyle {
         features.put("body_aim", one(false, false, true));
         features.put("smithing_aim", one(false, false, true));
         features.put("smithing_heat", one(false, false, true));
+        features.put("simple_crafts", one(true, false, false));
         return features;
     }
 
@@ -64,6 +65,9 @@ public enum PlayStyle {
         timing.setGlobalMultiplier(one(0.5, 1.0, 1.5));
         timing.setBreakingMultiplier(one(0.5, 1.0, 1.5));
         timing.setCraftingMultiplier(one(0.5, 1.0, 2.0));
+        timing.setBloomeryTime(one(0.5, 1.0, 2.0));
+        timing.setForgeCharcoalTime(one(2.0, 1.0, 1.0));
+        timing.setFiberDryTime(one(0.33, 1.0, 2.0));
         ores.setMode(one("light", "epos", "epos"));
     }
 }

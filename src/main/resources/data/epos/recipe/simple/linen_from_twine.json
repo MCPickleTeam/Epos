@@ -1,0 +1,15 @@
+{
+  "type": "epos:simple_craft",
+  "ingredients": [
+    "epos:fiber_twine",
+    "epos:fiber_twine",
+    "epos:fiber_twine",
+    "epos:fiber_twine",
+    "epos:fiber_twine",
+    "epos:fiber_twine"
+  ],
+  "result": {
+    "id": "epos:linen_cloth",
+    "count": 2
+  }
+}

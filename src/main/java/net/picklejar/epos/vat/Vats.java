@@ -1,6 +1,7 @@
 package net.picklejar.epos.vat;
 
 import java.util.stream.Stream;
+import net.picklejar.epos.craft.SimpleCraft;
 import net.picklejar.epos.smithing.QuickTool;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -126,6 +127,10 @@ public final class Vats {
 
     public static List<VatRecipe> vatRecipes(Level level) {
         return recipes(level, VAT_RECIPE.get());
+    }
+
+    public static List<SimpleCraft> simpleCrafts(Level level) {
+        return recipes(RecipeType.CRAFTING, level).filter(SimpleCraft.class::isInstance).map(SimpleCraft.class::cast).toList();
     }
 
     public static List<QuickTool> quickTools(Level level) {

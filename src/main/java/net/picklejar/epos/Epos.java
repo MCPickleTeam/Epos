@@ -204,6 +204,7 @@ public class Epos {
         net.picklejar.epos.equipment.Patching.register(modEventBus);
         net.picklejar.epos.item.BrokenStone.register(modEventBus);
         net.picklejar.epos.smithing.QuickTool.register(modEventBus);
+        net.picklejar.epos.craft.SimpleCraft.register(modEventBus);
         Layering.register();
         ModEntities.register(modEventBus);
         net.picklejar.epos.entity.behavior.Acts.register(modEventBus);

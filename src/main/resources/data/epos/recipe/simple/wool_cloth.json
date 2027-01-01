@@ -1,0 +1,10 @@
+{
+  "type": "epos:simple_craft",
+  "ingredients": [
+    "#minecraft:wool"
+  ],
+  "result": {
+    "id": "epos:wool_cloth",
+    "count": 2
+  }
+}

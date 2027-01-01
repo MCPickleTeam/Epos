@@ -24,7 +24,8 @@ public final class Features {
         MAP_FOG,
         WEAPON_BLOOD,
         GUIDE,
-        START_KIT;
+        START_KIT,
+        SIMPLE_CRAFTS;
 
         public String key() {
             return name().toLowerCase(Locale.ROOT);
@@ -52,7 +53,7 @@ public final class Features {
     }
 
     public static boolean chosen(Feature feature) {
-        return chosen.getOrDefault(feature, true);
+        return chosen.getOrDefault(feature, feature != Feature.SIMPLE_CRAFTS);
     }
 
     public static boolean available(Feature feature) {

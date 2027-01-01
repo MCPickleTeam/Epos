@@ -1,0 +1,12 @@
+{
+  "type": "epos:simple_craft",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:string",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "epos:linen_cloth",
+    "count": 1
+  }
+}

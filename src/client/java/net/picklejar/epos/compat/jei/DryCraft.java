@@ -37,6 +37,6 @@ final class DryCraft extends Craft<DryCraft.Dry> {
             graphics.item(stack(i < dried ? dry.result() : dry.input(), 1), -8, 0);
             graphics.pose().popMatrix();
         }
-        centered(graphics, time(FiberRackBlockEntity.DRY_TICKS), 74, 48);
+        centered(graphics, time(FiberRackBlockEntity.dryTicks()), 74, 48);
     }
 }

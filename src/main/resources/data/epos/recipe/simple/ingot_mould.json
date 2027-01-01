@@ -1,0 +1,15 @@
+{
+  "type": "epos:simple_craft",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "epos:ingot_mould",
+    "count": 1
+  }
+}

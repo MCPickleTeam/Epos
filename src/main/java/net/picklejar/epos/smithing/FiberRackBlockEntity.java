@@ -1,5 +1,6 @@
 package net.picklejar.epos.smithing;
 
+import net.picklejar.epos.common.config.ModConfigs;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -21,7 +22,7 @@ import net.picklejar.epos.furniture.StockedBlockEntity;
 
 public class FiberRackBlockEntity extends StockedBlockEntity {
     public static final int PEGS = 3;
-    public static final int DRY_TICKS = 3600;
+    private static final int DRY_TICKS = 3600;
 
     private final NonNullList<ItemStack> hung = NonNullList.withSize(PEGS, ItemStack.EMPTY);
     private final int[] drying = new int[PEGS];
@@ -30,6 +31,10 @@ public class FiberRackBlockEntity extends StockedBlockEntity {
 
     public FiberRackBlockEntity(BlockPos pos, BlockState state) {
         super(Smithing.FIBER_RACK_ENTITY.get(), pos, state);
+    }
+
+    public static int dryTicks() {
+        return (int) Math.max(20, Math.round(DRY_TICKS * ModConfigs.getTiming().getFiberDryTime()));
     }
 
     public NonNullList<ItemStack> hung() {
@@ -96,7 +101,7 @@ public class FiberRackBlockEntity extends StockedBlockEntity {
                 continue;
             }
             rack.drying[i] += step;
-            if (rack.drying[i] >= DRY_TICKS) {
+            if (rack.drying[i] >= dryTicks()) {
                 rack.hung.set(i, item("dried_fiber"));
                 rack.drying[i] = 0;
                 rack.changed();

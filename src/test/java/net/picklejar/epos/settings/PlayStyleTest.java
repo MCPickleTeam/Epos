@@ -14,7 +14,8 @@ class PlayStyleTest {
         for (PlayStyle style : PlayStyle.values()) {
             style.features().keySet().forEach(key -> assertNotNull(Feature.byKey(key), key));
         }
-        assertTrue(PlayStyle.REALISTIC.features().values().stream().allMatch(on -> on));
+        PlayStyle.REALISTIC.features().forEach((key, on) -> assertEquals(!key.equals("simple_crafts"), on, key));
+        assertTrue(PlayStyle.CASUAL.features().get("simple_crafts"));
     }
 
     @Test

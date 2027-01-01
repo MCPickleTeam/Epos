@@ -1,0 +1,12 @@
+{
+  "type": "epos:simple_craft",
+  "ingredients": [
+    "epos:raw_hide",
+    "#epos:bark",
+    "#epos:bark"
+  ],
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1
+  }
+}
